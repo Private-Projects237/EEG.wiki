@@ -4,6 +4,9 @@
 
 https://www.brainproducts.com/downloads/cap-montages/
 
+Download 'actiCAP_Xpress_Twist.zip' for the dry-EEG workspace.
+
+# Insert Smt ehre
 
 Open BrainVision Recorder.
 - Make sure that the amplifier is connected to the battery
