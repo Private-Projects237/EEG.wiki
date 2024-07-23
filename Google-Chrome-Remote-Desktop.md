@@ -12,6 +12,8 @@ For our purposes we will use 'LeoRemote237@gmail.com'
 
 ## Download Google Chrome
 
+Google it and download it. 
+
 ## Download Chrome Remote Desktop 
 
 Open your Chrome Browse and search 'Chrome Remote Desktop'. 
