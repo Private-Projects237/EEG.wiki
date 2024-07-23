@@ -24,6 +24,4 @@ Go the [BrainProducts website](https://www.brainproducts.com/downloads/recorder/
 You must be logged in to be allowed access to install it. A zip file will be saved onto your computer. Extract the information from the zip file. Afterwards, click on the 'VideoRecorderInstaller' file. 
 
 
-## Plug in the license dongle
-
 
