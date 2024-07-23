@@ -1,7 +1,7 @@
 Welcome to the EEG wiki!
 
-## Installing Brain Vision Recorder
-
+## Installing BrainVision Recorder
+- A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
 
 ## Creating a workspace (Brain Vision Recorder)
 
