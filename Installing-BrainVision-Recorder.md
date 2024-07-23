@@ -8,7 +8,9 @@ Go the [BrainProducts website](https://www.brainproducts.com/downloads/recorder/
 
 You must be logged in to be allowed access to install it. A 'haspdinst_67635...' zip file will be downloaded. Save this zip file in your preferred directory then extract the files. Click on 'install_haspdinst_67635' to install the latest dongle driver. 
 
-[http://localhost:1947/_int_/config_network.html](http://localhost:1947/_int_/config_network.html)
+Go to the following website and have it match the following under the **Network** tab [http://localhost:1947/_int_/config_network.html](http://localhost:1947/_int_/config_network.html)
+
+<img width="874" alt="Screenshot 2024-07-22 202234" src="https://github.com/user-attachments/assets/60099b76-1f96-4da0-aaf2-88548908e989">
 
 
 ## Installing the latest BrainVision Recorder Version
