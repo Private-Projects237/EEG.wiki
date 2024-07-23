@@ -18,6 +18,11 @@ Open your Chrome Browse and search 'Chrome Remote Desktop'.
 
 Click on the first link and then 'Access my Computer'. Afterwards login to the 'LeoRemote237@gmail.account'. Afterwards download the plugin. 
 
+## Set up computers
+
+After downloading the plugin you will need to name you local computer and then set a pin/password that needs to be inserted to remote into that computer. For Mac many permissions will need to be added to allow this. For Windows it is much more lenient. Do this for every single computer that you would want to remote into.
+
+
 
 
 
