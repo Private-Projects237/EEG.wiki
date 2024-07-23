@@ -19,9 +19,9 @@ Instructions for installing BrainVision Recorder
 
 ## Installing the latest BrainVision Recorder Version
 
-Go the [BrainProducts website](https://www.brainproducts.com/downloads/recorder/#419cf4c258498db6e) and install the current version.
+Go the [BrainProducts website](https://www.brainproducts.com/downloads/recorder/#419cf4c258498db6e) and install the previous version 'BrainVision Recorder 1.26.0001'. 
 
-You must be logged in to be allowed access to install it. A zip file will be saved onto your computer. Extract the information from the zip file. Afterwards, click on the 'VideoRecorderInstaller' file. 
+Just like before, you must be logged into Brain Products for this to work. Save the zip file in the directory of your choosing and extract the files. Then download BrainVision Recorder. 
 
 
 
