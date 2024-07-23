@@ -10,9 +10,13 @@ You must be logged in to be allowed access to install it. A 'haspdinst_67635...'
 
 Go to the following website and have it match the following under the **Network** tab [http://localhost:1947/_int_/config_network.html](http://localhost:1947/_int_/config_network.html)
 
-<img width="874" alt="Screenshot 2024-07-22 202234" src="https://github.com/user-attachments/assets/60099b76-1f96-4da0-aaf2-88548908e989">
+<img width="700" alt="Screenshot 2024-07-22 202234" src="https://github.com/user-attachments/assets/60099b76-1f96-4da0-aaf2-88548908e989">
 
 Next go here: [https://mylicense.brainproducts.com/ems/customerLogin.html](https://mylicense.brainproducts.com/ems/customerLogin.html)
+
+Switch to the "License Update" tab and click 'Update Licenses'
+
+<img width="405" alt="updateLicense" src="https://github.com/user-attachments/assets/cfbe553a-0c55-4671-94f3-33a21da937e9">
 
 
 ## Installing the latest BrainVision Recorder Version
