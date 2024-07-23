@@ -12,6 +12,8 @@ Go to the following website and have it match the following under the **Network*
 
 <img width="874" alt="Screenshot 2024-07-22 202234" src="https://github.com/user-attachments/assets/60099b76-1f96-4da0-aaf2-88548908e989">
 
+Next go here: [https://mylicense.brainproducts.com/ems/customerLogin.html](https://mylicense.brainproducts.com/ems/customerLogin.html)
+
 
 ## Installing the latest BrainVision Recorder Version
 
