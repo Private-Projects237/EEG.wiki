@@ -15,3 +15,9 @@ For our purposes we will use 'LeoRemote237@gmail.com'
 ## Download Chrome Remote Desktop 
 
 Open your Chrome Browse and search 'Chrome Remote Desktop'. 
+
+Click on the first link and then 'Access my Computer'. Afterwards login to the 'LeoRemote237@gmail.account'. Afterwards download the plugin. 
+
+
+
+
