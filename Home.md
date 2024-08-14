@@ -14,5 +14,5 @@ Welcome to the EEG wiki!
 
 ## 62 Electrode Cleaning Pipeline
 
-- This page is comprised of studies of **adolescents or adults** that cleaned 62 wet EEG: [62 Electrode Wet EEG Preprocessing Pipeline]
+- This page is comprised of studies of **adolescents or adults** that cleaned 62 wet EEG: [62 Electrode Wet EEG Preprocessing Pipeline](https://github.com/Private-Projects237/EEG/wiki/62-Electrode-Wet-EEG-Preprocessing-Pipeline)
 
