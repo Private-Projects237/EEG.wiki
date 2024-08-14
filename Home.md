@@ -10,3 +10,9 @@ Welcome to the EEG wiki!
 ## Google Chrome Remote Desktop
 
 - View how to remote desktop to any computer using Google Chrome: [Google Chrome Remote Desktop](https://github.com/Private-Projects237/EEG/wiki/Google-Chrome-Remote-Desktop)
+
+
+## 62 Electrode Cleaning Pipeline
+
+- This page is comprised of studies of **adolescents or adults** that cleaned 62 wet EEG: [62 Electrode Wet EEG Preprocessing Pipeline]
+
