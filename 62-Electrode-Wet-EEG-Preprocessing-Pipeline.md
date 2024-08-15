@@ -61,6 +61,8 @@ Only 'upper' alpha was analyzed
 - ICA for eye blinks and 'scalp muscle activity'
 - 'interpolated using super-fast spherical interpolation.'
 
+## Snyder et al., 2021
+
 
 ## References
 
@@ -69,3 +71,5 @@ Scally, B., Burke, M. R., Bunce, D., & Delvenne, J. F. (2018). Resting-state EEG
 Rogala, J., Kublik, E., Krauz, R., & Wróbel, A. (2020). Resting-state EEG activity predicts frontoparietal network reconfiguration and improved attentional performance. Scientific reports, 10(1), 5064.
 
 Moezzi, B., Pratti, L. M., Hordacre, B., Graetz, L., Berryman, C., Lavrencic, L. M., ... & Goldsworthy, M. R. (2019). Characterization of young and old adult brains: An EEG functional connectivity analysis. Neuroscience, 422, 230-239.
+
+Snyder, D. B., Schmit, B. D., Hyngstrom, A. S., & Beardsley, S. A. (2021). Electroencephalography resting‐state networks in people with Stroke. Brain and behavior, 11(5), e02097.
