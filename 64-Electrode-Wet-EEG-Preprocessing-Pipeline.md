@@ -63,6 +63,22 @@ Only 'upper' alpha was analyzed
 
 ## Snyder et al., 2021
 
+- 64 channels actiCap
+- 3 minutes Eyes-Closed
+- Electrodes arranged in 10-20 system
+- Reference at FCz and ground at AFz
+- Impedance left lower than 10 kOhms
+- Filtered from 0.1 - 200 Hz
+- Notch filtered at 60 Hz
+- Band pass filter of 1-50 Hz (Butterworth Filter)
+- 2 second epochs (not overlapping)
+- 90 epochs per participant
+- Bad channels and epochs removed using Field Trip
+- Interpolated bad channels
+- 'average number channels/epochs removed, 0.8/10.4, per subject'
+- ICA to remove muscle noise
+- re-referenced to common average
+
 
 ## References
 
