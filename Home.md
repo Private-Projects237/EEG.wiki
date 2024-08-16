@@ -16,3 +16,6 @@ Welcome to the EEG wiki!
 
 - This page is comprised of studies of **adolescents or adults** that cleaned 64 wet EEG: [64 Electrode Wet EEG Preprocessing Pipeline](https://github.com/Private-Projects237/EEG/wiki/64-Electrode-Wet-EEG-Preprocessing-Pipeline)
 
+## EEG Papers to Read
+
+- A list of papers that are highly recommended to read: [EEG Concept Papers](https://github.com/Private-Projects237/EEG/wiki/EEG-Concept-Papers)
