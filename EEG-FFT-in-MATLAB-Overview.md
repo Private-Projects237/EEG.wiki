@@ -2,8 +2,9 @@
 
 The goal of this page is to explain what the process of running FFT on signal data look like in MATLAB. 
 
-
 # Part 1: Running FFT on a simple sinusoid wave (Ignoring Amplitude/Power)
+
+The information for this section is based on the following MATLAB video after 16:25 [Understanding the Discrete Fourier Transform and the FF](https://www.youtube.com/watch?v=QmgJmh2I3Fw)
 
 ## Creating a 3 Hz sinusoid wave
 
