@@ -94,7 +94,7 @@ title("One-Sided Absolute Value of FFt on Xn");
 
 #### 4. (freq, abs(Y(1:(N/2)+1)))
 
-- Adds more value to the graph by correctly labeling the output of Y based on the frequency (Hz) on X. 
+- Adds more value to the graph by correctly labeling the frequency (Hz) on X-axis. 
 
 ```
 k = 0:N/2;
