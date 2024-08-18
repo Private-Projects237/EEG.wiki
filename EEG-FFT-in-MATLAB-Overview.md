@@ -106,3 +106,8 @@ title("One-Sided Absolute Value of FFT of Xn");
 xlabel("Frequency (Hz)")
 ```
 ![Screenshot 2024-08-18 at 12 56 14 PM](https://github.com/user-attachments/assets/526e071f-cc66-44e3-a717-ce4ccba590ff)
+
+# Part 2: Running FFT on a sinusoid wave to obtain power
+
+To be continued with: 
+- [Understanding Power Spectral Density and the Power Spectrum](https://www.youtube.com/watch?v=pfjiwxhqd1M)
