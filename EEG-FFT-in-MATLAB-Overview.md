@@ -94,7 +94,7 @@ title("One-Sided Absolute Value of FFt on Xn");
 
 #### 4. (freq, abs(Y(1:(N/2)+1)))
 
-- Adds more value to the graph by correctly labeling the frequency (Hz) on X-axis. 
+- Adds more value to the graph by correctly labeling the frequency (Hz) on X-axis. However, the actual Y-value in this graph is not to scale. Thus, we can determine that this is a 3 Hz wave but we do not know for certain its power!
 
 ```
 k = 0:N/2;
