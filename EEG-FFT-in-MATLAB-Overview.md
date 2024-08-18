@@ -52,7 +52,49 @@ ylabel('Xn(t)')
 
 ## Running FFT on a 3 Hz wave
 
-sdfsdf
-sdfsdf
+MATLAB contains the `fft()` function that will run FFT on the signal. It might be tempting to just run it and call it a day but we need to transform the output several times before we can get it in a format we want. Below we will post side by side what plotting FFT after different transformations looks like. We can plot by using either the 'plot()' or 'stem()' function, since the latter is traditionally used to plot time-series data, that is what we will be using. 
 
-sdfsdf
+Save the output of FFT on Xn as Y.
+
+```
+Y = fft(Xn);
+``
+
+#### 1. FFT(Xn)            
+
+```
+figure
+stem(Y)
+title("FFT on Xn")
+```
+![Screenshot 2024-08-18 at 12 52 36 PM](https://github.com/user-attachments/assets/f46de671-c9e6-4216-8ea2-9914cc801dcd)
+
+#### 2. abs(FFT(Xn))
+
+```
+stem(abs(Y));
+title("Absolute Value of FFT on Xn")
+```
+![Screenshot 2024-08-18 at 12 53 11 PM](https://github.com/user-attachments/assets/8509c406-2b07-4b8e-b0d7-c0d83914ee62)
+
+#### 3. abs(Y(1:(N/2)+1))
+
+```
+stem(abs(Y(1:(N/2)+1)));
+title("One-Sided Absolute Value of FFt on Xn");
+```
+
+![Screenshot 2024-08-18 at 12 53 21 PM](https://github.com/user-attachments/assets/a261b37b-950a-4600-a026-4d365695829d)
+
+#### 4. (freq, abs(Y(1:(N/2)+1)))
+
+```
+k = 0:N/2;
+freq = k*fs/N;
+
+figure
+stem(freq, abs(Y(1:(N/2)+1)));
+title("One-Sided Absolute Value of FFT of Xn");
+xlabel("Frequency (Hz)")
+```
+![Screenshot 2024-08-18 at 12 56 14 PM](https://github.com/user-attachments/assets/526e071f-cc66-44e3-a717-ce4ccba590ff)
