@@ -52,15 +52,17 @@ ylabel('Xn(t)')
 
 ## Running FFT on a 3 Hz wave
 
-MATLAB contains the `fft()` function that will run FFT on the signal. It might be tempting to just run it and call it a day but we need to transform the output several times before we can get it in a format we want. Below we will post side by side what plotting FFT after different transformations looks like. We can plot by using either the 'plot()' or 'stem()' function, since the latter is traditionally used to plot time-series data, that is what we will be using. 
+MATLAB contains the `fft()` function that will run FFT on the signal. It might be tempting to just run it and call it a day but we need to transform the output several times before we can get it in a format we want. Below we will post side by side what plotting FFT after different transformations looks like. We can plot by using either the `plot()` or `stem()` function, since the latter is traditionally used to plot time-series data, that is what we will be using. 
 
 Save the output of FFT on Xn as Y.
 
 ```
 Y = fft(Xn);
-``
+```
 
 #### 1. FFT(Xn)            
+
+- Runs FFT on Xn, shows the output as both real and imaginary numbers. 
 
 ```
 figure
@@ -71,6 +73,8 @@ title("FFT on Xn")
 
 #### 2. abs(FFT(Xn))
 
+- Takes the absolute value of the FFT on Xn output to remove all of the imaginary numbers. However, we now have redundancy in the data.  
+
 ```
 stem(abs(Y));
 title("Absolute Value of FFT on Xn")
@@ -78,6 +82,8 @@ title("Absolute Value of FFT on Xn")
 ![Screenshot 2024-08-18 at 12 53 11 PM](https://github.com/user-attachments/assets/8509c406-2b07-4b8e-b0d7-c0d83914ee62)
 
 #### 3. abs(Y(1:(N/2)+1))
+
+- Solve the issue of the redundancy by saving only the first half of the data. 
 
 ```
 stem(abs(Y(1:(N/2)+1)));
@@ -87,6 +93,8 @@ title("One-Sided Absolute Value of FFt on Xn");
 ![Screenshot 2024-08-18 at 12 53 21 PM](https://github.com/user-attachments/assets/a261b37b-950a-4600-a026-4d365695829d)
 
 #### 4. (freq, abs(Y(1:(N/2)+1)))
+
+- Adds more value to the graph by correctly labeling the output of Y based on the frequency (Hz) on X. 
 
 ```
 k = 0:N/2;
