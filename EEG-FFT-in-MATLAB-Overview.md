@@ -3,7 +3,9 @@
 The goal of this page is to explain what the process of running FFT on signal data look like in MATLAB. 
 
 
-## Part 1: Running FFT on a simple sinusoid wave (Ignoring Amplitude/Power)
+# Part 1: Running FFT on a simple sinusoid wave (Ignoring Amplitude/Power)
+
+## Creating a 3 Hz sinusoid wave
 
 The code below is creating a vector that represents time (t) in 1 second (this is fixed). This time vector contains 40 values (because of the value N that represents the length of the signal), and each value will **eventually** represent the amplitude of a sinusoid wave during a specific point in time. As of right now these values do not represent that. Instead, they represent time in seconds from 0 all the way to 1 (or a value close to 1). This value increases by T, which is just the sampling frequency divided from 1. The reason `(0:N-1)` is present below in the creation of t is because we need to: 
 
@@ -45,3 +47,10 @@ ylabel('Xn(t)')
 ```
 
 ![Screenshot 2024-08-18 at 12 05 34 PM](https://github.com/user-attachments/assets/636548d5-4501-45f3-beb9-17ee3d9236a4)
+
+## Running FFT on a 3 Hz wave
+
+sdfsdf
+sdfsdf
+
+sdfsdf
