@@ -19,3 +19,7 @@ Welcome to the EEG wiki!
 ## EEG Papers to Read
 
 - A list of papers that are highly recommended to read: [EEG Concept Papers](https://github.com/Private-Projects237/EEG/wiki/EEG-Concept-Papers)
+
+## EEG FFT
+
+- Some background information on FFT: [EEG FFT in MATLAB Overview](https://github.com/Private-Projects237/EEG/wiki/EEG-FFT-in-MATLAB-Overview)
