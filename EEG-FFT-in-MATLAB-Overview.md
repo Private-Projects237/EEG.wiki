@@ -1,1 +1,47 @@
-asdfasdf
+# Overview
+
+The goal of this page is to explain what the process of running FFT on signal data look like in MATLAB. 
+
+
+## Part 1: Running FFT on a simple sinusoid wave (Ignoring Amplitude/Power)
+
+The code below is creating a vector that represents time (t) in 1 second (this is fixed). This time vector contains 40 values (because of the value N that represents the length of the signal), and each value will **eventually** represent the amplitude of a sinusoid wave during a specific point in time. As of right now these values do not represent that. Instead, they represent time in seconds from 0 all the way to 1 (or a value close to 1). This value increases by T, which is just the sampling frequency divided from 1. The reason `(0:N-1)` is present below in the creation of t is because we need to: 
+
+1. start the time vector at 0 and
+2. have it end at the value 40 (N)
+
+Since starting at 0 adds an additional value to this new vector (t), we remove the last value of N to keep t the same size as N.  
+
+```
+fs = 40;            % Sampling frequency
+T = 1/fs;           % Sampling period
+N = 40;             % Length of signal
+t = (0:N-1)* T';    % Time Vector
+```
+![Screenshot 2024-08-18 at 12 32 18 PM](https://github.com/user-attachments/assets/def8ee9b-3ac8-4f82-bb80-e1b8fe87eac6)
+
+Now that we have created t, we need to populate it with information from a sinusoid. To create this wave there is notation to memorize that will be placed below. The sinusoid wave (signal) is created by taking the desired Amplitude and multiplying it by sine of a wave that contains the following information: 
+
+![Screenshot 2024-08-18 at 12 24 23 PM](https://github.com/user-attachments/assets/0d0b9b84-1abc-48f0-a427-24d6dda4614d)
+
+With this in mind, we can create a 3 Hz wave (with a default amplitude of 1) by taking 2 and multiplying it by pi (this is standard for all sinusoids) and then multiplying that by 3 (transforms it into a 3 Hz wave). This value sin(2*pi*3) will then be multiplied to each value of t (representing a point in time between 0 and 1) to create a new vector (Xn) where we can obtain the amplitude of the sinusoid wave depending on a specific point in time. 
+
+```
+Xn = sin(2*pi*3*t);   % 3 Hz signal
+
+```
+
+Below we can see the created vector and see that the sinusoid wave is limited to an amplitude of +/- 1 because we did not assign any to it in the code. 
+
+![Screenshot 2024-08-18 at 12 33 35 PM](https://github.com/user-attachments/assets/15450744-7974-46cb-9d95-0a76140a0241)
+
+Now using MATLAB functions we can graph what this vector looks like. Since it is a 3 Hz wave, we expect it to have 3 oscillations in a 1 second time span. Just as mentioned, we also expect the range in the plot to be within +/- 1. 
+
+```
+plot(t, Xn, '.-', 'MarkerSize', 20);
+title('Signal')
+xlabel('t')
+ylabel('Xn(t)')
+```
+
+![Screenshot 2024-08-18 at 12 05 34 PM](https://github.com/user-attachments/assets/636548d5-4501-45f3-beb9-17ee3d9236a4)
