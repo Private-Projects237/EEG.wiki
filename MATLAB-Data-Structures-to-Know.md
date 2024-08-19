@@ -55,8 +55,33 @@ Cell arrays essentially function the same way lists do in R. A cell array (objec
 :-------------------------:|:-------------------------:|
 ![CellArray_WorkSpace](https://github.com/user-attachments/assets/0bb770b8-fd26-4bb6-8a69-a051a71fa8d7) | ![CellArray_CellArray](https://github.com/user-attachments/assets/f67a2049-a63e-456f-a1c8-bbf40b25c857)
 
+## 3. Structures
 
+```
+% Creating a structure
+student.name = 'John Doe';
+student.age = 21;
+student.grades = [90, 85, 92];
 
+% Accessing structure fields
+name = student.name;
+grades = student.grades;
 
+% Modifying structure fields
+student.age = 22;
 
+% Creating an array of structures
+students(1) = struct('name', 'John Doe', 'age', 21, 'grades', [90, 85, 92]);
+students(2) = struct('name', 'Jane Smith', 'age', 23, 'grades', [88, 91, 79]);
+
+% Accessing array of structures
+second_student_name = students(2).name;
+```
+These function to a list and data frame hybrid. They look like data frame because an object is created that has variables that are filled with values. What make them list like is the elements inside these variables do not have to be the same length. For example, the struct 'student' has three variables (called fields) of which two have one element each and one has three elements. 
+
+Additionally, we can stack structs on top of other structs if they seem to have the same name. This seems to be another way of nesting data.
+
+ WorkSpace | 1x1 Struct     | 1x2 Struct
+:-------------------------:|:-------------------------:|:-------------------------:|
+![Structures_WorkSpace](https://github.com/user-attachments/assets/74809b9a-6361-48f7-85ec-c8d4c5f007f6) | ![Structures_Student](https://github.com/user-attachments/assets/358e0873-d9bc-4e21-9e63-97623cad0b1d) | ![Structures_Students](https://github.com/user-attachments/assets/131eb6b3-b7a5-41a6-b63f-4a2e0db8a36b)
 
