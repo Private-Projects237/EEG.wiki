@@ -20,6 +20,10 @@ Welcome to the EEG wiki!
 
 - A list of papers that are highly recommended to read: [EEG Concept Papers](https://github.com/Private-Projects237/EEG/wiki/EEG-Concept-Papers)
 
+## MATLAB (Overview)
+
+- Data structures in MATLAB you should be familiar with so you can write adequate code for the preprocessing pipeline: [MATLAB Data Structures to Know](https://github.com/Private-Projects237/EEG/wiki/MATLAB-Data-Structures-to-Know)
+
 ## EEG FFT
 
 - Some background information on FFT: [EEG FFT in MATLAB Overview](https://github.com/Private-Projects237/EEG/wiki/EEG-FFT-in-MATLAB-Overview)
