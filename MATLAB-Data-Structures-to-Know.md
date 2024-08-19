@@ -85,3 +85,23 @@ Additionally, we can stack structs on top of other structs if they seem to have 
 :-------------------------:|:-------------------------:|:-------------------------:|
 ![Structures_WorkSpace](https://github.com/user-attachments/assets/74809b9a-6361-48f7-85ec-c8d4c5f007f6) | ![Structures_Student](https://github.com/user-attachments/assets/358e0873-d9bc-4e21-9e63-97623cad0b1d) | ![Structures_Students](https://github.com/user-attachments/assets/131eb6b3-b7a5-41a6-b63f-4a2e0db8a36b)
 
+## 4. Table
+
+```
+% Creating a table
+names = {'Alice', 'Bob', 'Charlie'};
+ages = [23, 25, 22];
+heights = [65, 70, 68];
+
+% Combine into a table
+T = table(names', ages', heights', 'VariableNames', {'Name', 'Age', 'Height'});
+
+% Accessing table data
+firstRow = T(1, :);  % Accessing the first row
+```
+This is the closest data structure to a tibble in MATLAB. Tables are comprised of rows and columns and the columns are all named. Each row represents data from the same person or entity. 
+
+
+ WorkSpace  | Table      | Table (first row)
+:-------------------------:|:-------------------------:|:-------------------------:|
+ ![Table_WorkSpace](https://github.com/user-attachments/assets/5e3d5ce7-b718-4f1c-a2c7-0b2e6940d1b0) | ![Table_Table](https://github.com/user-attachments/assets/6eeafbc3-f5eb-4dcc-91ba-b0a95ea4de8d) | ![Table_firstRow](https://github.com/user-attachments/assets/a251a842-8e76-4bac-ba0e-7446b1649634)
