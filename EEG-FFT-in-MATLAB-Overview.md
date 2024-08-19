@@ -111,3 +111,14 @@ xlabel("Frequency (Hz)")
 
 To be continued with: 
 - [Understanding Power Spectral Density and the Power Spectrum](https://www.youtube.com/watch?v=pfjiwxhqd1M)
+
+
+Let's first start by creating a new sinusoid wave using the same rule as above. We will again create this in MATLAB. First we will assign `fs` which traditionally is the sampling frequency. `t` is the time vector and in this notation the '0' represents the starting point of zero, the '1/fs' represents the unit of increment increase (or decrease) and the '5-1/fs' represents the stoping value. The ':' in between these values gives each one the respective role. 
+
+```
+fs = 500
+t = 0:1/fs:5-1/fs;
+freq = 0:fs/length(t):fs-1/fs;
+A = [1 4];       % Amplitude
+f = [100; 110];  % Frequency
+```
