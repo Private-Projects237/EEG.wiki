@@ -5,6 +5,8 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 - Data structures in MATLAB you should be familiar with so you can write adequate code for the preprocessing pipeline: [MATLAB Data Structures to Know](https://github.com/Private-Projects237/EEG/wiki/MATLAB-Data-Structures-to-Know)
 
+- Indexing from MATLAB data structures is critical to extract and/or manipulate EEG data information correctly: [MATLAB Indexing from Data Structures](https://github.com/Private-Projects237/EEG/wiki/MATLAB-Indexing-from-Data-Structures)
+
 ## Installing BrainVision Recorder
 - A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
 
