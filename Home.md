@@ -1,4 +1,9 @@
-Welcome to the EEG wiki!
+Welcome to the MATLAB/EEG Concepts wiki!
+
+
+## MATLAB (Overview)
+
+- Data structures in MATLAB you should be familiar with so you can write adequate code for the preprocessing pipeline: [MATLAB Data Structures to Know](https://github.com/Private-Projects237/EEG/wiki/MATLAB-Data-Structures-to-Know)
 
 ## Installing BrainVision Recorder
 - A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
@@ -20,9 +25,7 @@ Welcome to the EEG wiki!
 
 - A list of papers that are highly recommended to read: [EEG Concept Papers](https://github.com/Private-Projects237/EEG/wiki/EEG-Concept-Papers)
 
-## MATLAB (Overview)
 
-- Data structures in MATLAB you should be familiar with so you can write adequate code for the preprocessing pipeline: [MATLAB Data Structures to Know](https://github.com/Private-Projects237/EEG/wiki/MATLAB-Data-Structures-to-Know)
 
 ## EEG FFT
 
