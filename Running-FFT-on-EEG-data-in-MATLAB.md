@@ -123,7 +123,7 @@ ylabel("Power")
 
 ![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power](https://github.com/user-attachments/assets/ebd2d280-4053-4883-95a5-16e3f2346450)
 
-#### Option 3 (Recommended). Calculating Power (dB)
+#### Option 3. Calculating Power (dB)
 
 ```
 xk = (1/N^2)*abs(fft(xn)).^2; % Two-sided power
