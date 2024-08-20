@@ -39,7 +39,8 @@ xn = A(1,:,1);
 plot(xn)
 ```
 
-![Plotting_firstSegment](https://github.com/user-attachments/assets/566d24f9-c8a4-4e78-ba21-136e71495940)
+![Plotting_firstSegment_Channel](https://github.com/user-attachments/assets/40c7b803-7198-48de-9c8f-4c5ee7725885)
+
 
 # 3. Running FFT
 
@@ -50,7 +51,8 @@ xn = A(1,:,1);
 Y = fft(xn);
 plot(Y)
 ```
-![Plotting_firstSegmentFFT](https://github.com/user-attachments/assets/7c92d695-36e1-48b7-88c9-16f8b7a921db)
+
+![Plotting_firstSegment_ChannelFFT](https://github.com/user-attachments/assets/dfd083aa-dde9-4ad1-8c69-40ba3a8150b7)
 
 Now we can plot it after taking the absolute power to remove the imaginary numbers.
 
@@ -59,7 +61,8 @@ xn = A(1,:,1);
 Y = fft(xn);
 plot(abs(Y))
 ```
-![Plotting_firstSegmentFFT_ABS](https://github.com/user-attachments/assets/8b50563a-53b4-4bc2-a8fb-273e6c15387a)
+
+![Plotting_firstSegment_ChannelFFT_ABS](https://github.com/user-attachments/assets/e6849bf5-40ff-4e58-b836-c8e1d5aa096a)
 
 This plot is better but has some redundancies. We only need the first half or first window of this information.
 
@@ -70,8 +73,8 @@ xk= abs(Y);
 plot(xk(1:N/2+1));
 
 ```
-![Plotting_firstSegmentFFT_ABS_firstHalf](https://github.com/user-attachments/assets/a7e13b23-9881-463d-9e6e-247a9b596cb8)
 
+![Plotting_firstSegment_ChannelFFT_ABS_firstHalf](https://github.com/user-attachments/assets/a97185b0-9f2c-4e92-88e9-6d34a1fc4f17)
 
 #### Option 1: Calculating Amplitude
 
@@ -86,5 +89,5 @@ title("Amplitude Using FFT")
 ylabel("Amplitude")
 ```
 
-![Plotting_firstSegmentFFT_ABS_firstHalf_Amplitude](https://github.com/user-attachments/assets/7326e7ee-6d2d-41b4-98bf-50c76c89c0d5)
+![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Amplitude](https://github.com/user-attachments/assets/8c4acb44-7770-4139-93ba-f51e01ef4278)
 
