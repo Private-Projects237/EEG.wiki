@@ -33,7 +33,7 @@ size(A,2)
 size(A,3)
 ``` 
 
-These are additional objects to create which will become important later. 
+These are additional objects to create which will become important later. `fs` is common notation for the sampling rate and `N` is for the number of samples in a segment signal. The `freq` will be the x-axis of plots in Hz. 
 
 ```
 fs = EEG.srate;
