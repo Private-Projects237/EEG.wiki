@@ -32,10 +32,11 @@ size(A,1)
 size(A,2)
 size(A,3)
 ``` 
-Now that the correct dimensions have been confirmed, we can plot the brain activity of the first segment.
+Now that the correct dimensions have been confirmed, we can plot the brain activity of **a single channel** from the first segment.
 
 ```
-plot(A(:,:,1))
+xn = A(1,:,1);
+plot(xn)
 ```
 
 ![Plotting_firstSegment](https://github.com/user-attachments/assets/566d24f9-c8a4-4e78-ba21-136e71495940)
@@ -45,7 +46,8 @@ plot(A(:,:,1))
 Now we can run FFT and plot the outcome of it. It should follow something similar to what we found when we created our own sinusoid waves: [Running FFT on a sinusoid wave to obtain power](https://github.com/Private-Projects237/EEG/wiki/FFT-in-MATLAB-Calculating-Power-(dB))
 
 ```
-Y = fft(A(:,:,1));
+xn = A(1,:,1);
+Y = fft(xn);
 plot(Y)
 ```
 ![Plotting_firstSegmentFFT](https://github.com/user-attachments/assets/7c92d695-36e1-48b7-88c9-16f8b7a921db)
@@ -53,6 +55,8 @@ plot(Y)
 Now we can plot it after taking the absolute power to remove the imaginary numbers.
 
 ```
+xn = A(1,:,1);
+Y = fft(xn);
 plot(abs(Y))
 ```
 ![Plotting_firstSegmentFFT_ABS](https://github.com/user-attachments/assets/8b50563a-53b4-4bc2-a8fb-273e6c15387a)
@@ -60,6 +64,8 @@ plot(abs(Y))
 This plot is better but has some redundancies. We only need the first half or first window of this information.
 
 ```
+xn = A(1,:,1);
+Y = fft(xn);
 xk= abs(Y);
 plot(xk(1:N/2+1));
 
@@ -70,6 +76,7 @@ plot(xk(1:N/2+1));
 #### Option 1: Calculating Amplitude
 
 ```
+xk = abs(fft(xn))/N; % Two-sided amplitude
 xk = xk(1:N/2+1); % One-sided
 xk(2:end-1) = 2*xk(2:end-1) % Double values except for DC and Nyuist
 
