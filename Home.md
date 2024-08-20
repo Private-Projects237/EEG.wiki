@@ -31,8 +31,8 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 ## EEG FFT
 
-- Some background information on FFT: [EEG FFT in MATLAB Overview](https://github.com/Private-Projects237/EEG/wiki/EEG-FFT-in-MATLAB-Overview)
+- Some background information on FFT: [FFT in MATLAB Overview](https://github.com/Private-Projects237/EEG/wiki/FFT-in-MATLAB-Overview)
 
-- How to use FFT to calculate amplitude, power, and power (dB): [EEG FFT in MATLAB Calculating Power (dB)](https://github.com/Private-Projects237/EEG/wiki/EEG-FFT-in-MATLAB-Calculating-Power-(dB))
+- How to use FFT to calculate amplitude, power, and power (dB): [FFT in MATLAB Calculating Power (dB)](https://github.com/Private-Projects237/EEG/wiki/FFT-in-MATLAB-Calculating-Power-(dB))
 
 - Running FFT on EEG data [Running FFT on EEG data in MATLAB](https://github.com/Private-Projects237/EEG/wiki/Running-FFT-on-EEG-data-in-MATLAB)
