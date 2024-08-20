@@ -109,15 +109,24 @@ This is the closest data structure to a tibble in MATLAB. Tables are comprised o
 ## 5. three-dimensional array (3D array)
 
 ```
-% Create a 10x100x20 array with random values
-A = rand(10, 100, 20);
+% Create segmented EEG data (5 segments) with 32 channels
+EEG = rand(32, 100, 5);
+
+% Extract a value
+value = EEG(5, 50, 2);
+
+% Extract all information from the first segment
+firstSegment = EEG(:, :, 1);
+
+% Extract all information from the first 16 channels in the first segment
+firstSegment16Channels = EEG(1:16,:,1);
 ```
 
+ WorkSpace | 3D array     | 
+:-------------------------:|:-------------------------:|
+![3D_WorkSpace](https://github.com/user-attachments/assets/bf57607a-5984-4fa5-9c9a-709ec80f92a6) | ![3D_InsideObject](https://github.com/user-attachments/assets/ecfb4bb6-8b9f-4c54-b61e-cc3469247909)
 
-
-
-
-## 6. three-dimensional array (EEG)
+Here is a visualization of what the data looks like while segmented. The x-axis represents time, so it will be equal to the sampling rate * the seconds of the segment length. The y-axis will represent the channels present in the data. The values inside the 2-dimensional segment represents the amplitudes of the complex EEG signals. The z-axis represents a whole segment. 
 
 ![3 dimensional array](https://github.com/user-attachments/assets/d7755c39-f157-4465-a1a8-b975d4be8635)
 
