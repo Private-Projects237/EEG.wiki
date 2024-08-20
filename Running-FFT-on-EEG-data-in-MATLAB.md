@@ -69,6 +69,7 @@ plot(xk(1:N/2+1));
 Next we can double the power to convert the y-scale back into amplitude
 
 ```
+xk = xk(1:N/2+1); % One-sided
 xk(2:end-1) = 2*xk(2:end-1) % Double values except for DC and Nyuist
 
 plot(xk)
@@ -76,3 +77,6 @@ grid on
 title("Amplitude Using FFT")
 ylabel("Amplitude")
 ```
+
+![Plotting_firstSegmentFFT_ABS_firstHalf_Amplitude](https://github.com/user-attachments/assets/7326e7ee-6d2d-41b4-98bf-50c76c89c0d5)
+
