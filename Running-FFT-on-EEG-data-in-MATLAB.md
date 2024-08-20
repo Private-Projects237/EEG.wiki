@@ -32,7 +32,21 @@ size(A,1)
 size(A,2)
 size(A,3)
 ``` 
-Now that the correct dimensions have been confirmed, we can plot the brain activity of **a single channel** from the first segment.
+
+These are additional objects to create which will become important later. 
+
+```
+fs = EEG.srate;
+
+Channel_Num = size(A,1);
+N = size(A,2);
+Segment_Num = size(A,3);
+
+freq = 0:fs/N:fs-1/fs;
+```
+
+
+Now that the correct dimensions have been confirmed, we can plot the brain activity of **a single channel** from the first segment. We will save all signals that we want to run through FFT as `xn`.
 
 ```
 xn = A(1,:,1);
@@ -64,7 +78,7 @@ plot(abs(Y))
 
 ![Plotting_firstSegment_ChannelFFT_ABS](https://github.com/user-attachments/assets/e6849bf5-40ff-4e58-b836-c8e1d5aa096a)
 
-This plot is better but has some redundancies. We only need the first half or first window of this information.
+This plot is better but has some redundancies. We only need the first half or first window of this information. Additionally we want to add a one at the end, thus we are getting the first half of the data + 1 (More information look up keeping Nyquist frequency in ChatGPT). 
 
 ```
 xn = A(1,:,1);
@@ -81,7 +95,7 @@ plot(xk(1:N/2+1));
 ```
 xk = abs(fft(xn))/N; % Two-sided amplitude
 xk = xk(1:N/2+1); % One-sided
-xk(2:end-1) = 2*xk(2:end-1) % Double values except for DC and Nyuist
+xk(2:end-1) = 2*xk(2:end-1) % Double values except for DC and Nyquist
 
 plot(xk)
 grid on
@@ -109,7 +123,7 @@ ylabel("Power")
 
 ![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power](https://github.com/user-attachments/assets/ebd2d280-4053-4883-95a5-16e3f2346450)
 
-#### Option 3. Calculating Power (dB)
+#### Option 3 (Recommended). Calculating Power (dB)
 
 ```
 xk = (1/N^2)*abs(fft(xn)).^2; % Two-sided power
