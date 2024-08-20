@@ -139,3 +139,22 @@ ylabel("Power (dB)")
 ```
 
 ![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power(dB)](https://github.com/user-attachments/assets/98ab7b05-9161-45c7-84aa-0ce8104f86fa)
+
+
+We can rewrite the code from above to the following so that the data can be transformed into dB without using an argument available only for plots. This is how the data will be transformed in the for loops of the actual script running FFT on EEG data. 
+
+```
+xk = (1/N^2)*abs(fft(xn)).^2; % Two-sided power
+xk = xk(1:N/2+1); % One-sided
+xk(2:end-1) = 2*xk(2:end-1); % Double values except for DC and Nyquist
+    
+% Convert power to dB
+xk_dB = 10 * log10(xk);
+
+figure
+plot(freq(1:N/2+1), xk_dB, 'LineWidth',3)
+grid on
+title("Power Using FFT")
+xlabel("Frequency (Hz)")
+ylabel("Power (dB)")
+``` 
