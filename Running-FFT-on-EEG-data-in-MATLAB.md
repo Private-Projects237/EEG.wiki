@@ -14,7 +14,7 @@ The signal amplitudes for 4 seconds will be the size of 62 x sampling rate * 4 s
 
 ![3 dimensional array](https://github.com/user-attachments/assets/f0320062-574e-40ee-8a3e-97f3954e2ac3)
 
-In terms of indexing this type of data, if the structure was saved as the object `A`, then we would use the `( )` along with `,` to index the data `A(:,:,:)`. For example, if I wanted all of the amplitudes for all channels for the first 4 second segment, I would type in `A(:,:,1)`. However, when we FFT a signal, we only want to do it to one signal at a time (I think), so instead we will index the data with `A(1,:,1)`, which means bring forward the brain activity of the first channel in the first segment. We will save this into the object `xn`.
+In terms of indexing this type of data, if the structure was saved as the object `A`, then we would use the `( )` along with `,` to index the data `A(:,:,:)`. For example, if I wanted all of the amplitudes for all channels for the first 4 second segment, I would type in `A(:,:,1)`. However, when we FFT a signal, we only want to do it to one signal at a time (I think), so instead we will index the data with `A(1,:,1)`, which will call forward the data of the first channel in the first segment. We will save this into the object `xn`.
 
 # 2. Visualizing the first segment
 
