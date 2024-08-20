@@ -105,3 +105,19 @@ This is the closest data structure to a tibble in MATLAB. Tables are comprised o
  WorkSpace  | Table      | Table (first row)
 :-------------------------:|:-------------------------:|:-------------------------:|
  ![Table_WorkSpace](https://github.com/user-attachments/assets/5e3d5ce7-b718-4f1c-a2c7-0b2e6940d1b0) | ![Table_Table](https://github.com/user-attachments/assets/6eeafbc3-f5eb-4dcc-91ba-b0a95ea4de8d) | ![Table_firstRow](https://github.com/user-attachments/assets/a251a842-8e76-4bac-ba0e-7446b1649634)
+
+## 5. three-dimensional array (3D array)
+
+```
+% Create a 10x100x20 array with random values
+A = rand(10, 100, 20);
+```
+
+
+
+
+
+## 6. three-dimensional array (EEG)
+
+![3 dimensional array](https://github.com/user-attachments/assets/d7755c39-f157-4465-a1a8-b975d4be8635)
+
