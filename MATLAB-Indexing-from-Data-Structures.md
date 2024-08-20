@@ -46,3 +46,9 @@ person(2).scores.math % Output: 85
 {person.name} % Output: {'Alice', 'David'}
 [person.age] % Output: [28, 34]
 ```
+### e. Indexing from logical notation
+
+```
+olderThan30 = person([person.age] > 30) % % Output: struct for 'David'
+```
+
