@@ -2,7 +2,7 @@
 
 The goal of this page is to explain what the process of running FFT on signal data look like in MATLAB. 
 
-# Part 1: Running FFT on a simple sinusoid wave (Ignoring Amplitude/Power)
+# Running FFT on a simple sinusoid wave (Ignoring Amplitude/Power)
 
 The information for this section is based on the following MATLAB video after 16:25: 
 - [Understanding the Discrete Fourier Transform and the FFT](https://www.youtube.com/watch?v=QmgJmh2I3Fw)
@@ -107,22 +107,3 @@ xlabel("Frequency (Hz)")
 ```
 ![Screenshot 2024-08-18 at 12 56 14 PM](https://github.com/user-attachments/assets/526e071f-cc66-44e3-a717-ce4ccba590ff)
 
-# Part 2: Running FFT on a sinusoid wave to obtain power
-
-To be continued with: 
-- [Understanding Power Spectral Density and the Power Spectrum](https://www.youtube.com/watch?v=pfjiwxhqd1M)
-
-
-Let's first start by creating a new sinusoid wave using the same rule as above. We will again create this in MATLAB. First we will assign `fs` which traditionally is the sampling frequency. `t` is the time vector and in this notation the '0' represents the starting point of zero, the '1/fs' represents the unit of increment increase (or decrease) and the '5-1/fs' represents the stoping value. The ':' in between these values gives each one the respective role. The `freq` object is also vector that is the same length as `t`. This variable also starts at '0' but goes up in increments of 'fs/length' and ends in the value 'fs-1/fs'.
-
-Now then what do these values mean? For `t`, it is a vector that starts at 0 and increases by 0.002 until it reaches 4.998 (which takes 2,500 values). `freq` also starts at 0 and increases by 0.2 until it reaches the value 499.998. Therefore, both of these vectors are similar to each other except `freq` has the same values x 100 (kinda). 
-
-
-
-```
-fs = 500
-t = 0:1/fs:5-1/fs;
-freq = 0:fs/length(t):fs-1/fs;
-A = [1 4];       % Amplitude
-f = [100; 110];  % Frequency
-```
