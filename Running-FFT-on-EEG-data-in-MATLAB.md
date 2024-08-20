@@ -107,6 +107,21 @@ ylabel("Power")
 
 ```
 
-![Uploading Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power.PNG…]()
+![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power](https://github.com/user-attachments/assets/ebd2d280-4053-4883-95a5-16e3f2346450)
 
+#### Option 3. Calculating Power (dB)
 
+```
+xk = (1/N^2)*abs(fft(xn)).^2; % Two-sided power
+xk = xk(1:N/2+1); % One-sided
+xk(2:end-1) = 2*xk(2:end-1) % Double values except for DC and Nyquist
+
+figure
+plot(freq(1:N/2+1), pow2db(xk), 'LineWidth',3)
+grid on
+title("Power Using FFT")
+xlabel("Frequency (Hz)")
+ylabel("Power (dB)")
+```
+
+![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power(dB)](https://github.com/user-attachments/assets/98ab7b05-9161-45c7-84aa-0ce8104f86fa)
