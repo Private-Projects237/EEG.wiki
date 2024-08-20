@@ -66,7 +66,8 @@ plot(xk(1:N/2+1));
 ```
 ![Plotting_firstSegmentFFT_ABS_firstHalf](https://github.com/user-attachments/assets/a7e13b23-9881-463d-9e6e-247a9b596cb8)
 
-Next we can double the power to convert the y-scale back into amplitude
+
+#### Option 1: Calculating Amplitude
 
 ```
 xk = xk(1:N/2+1); % One-sided
