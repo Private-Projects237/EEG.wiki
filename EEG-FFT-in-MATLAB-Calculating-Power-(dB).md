@@ -1,4 +1,4 @@
-# Part 2: Running FFT on a sinusoid wave to obtain power
+# Running FFT on a sinusoid wave to obtain power
 
 To be continued with: 
 - [Understanding Power Spectral Density and the Power Spectrum](https://www.youtube.com/watch?v=pfjiwxhqd1M)
@@ -9,7 +9,7 @@ Let's first start by creating a new sinusoid wave using the same rule as above. 
 Now then what do these values mean? For `t`, it is a vector that starts at 0 and increases by 0.002 until it reaches 4.998 (which takes 2,500 values). `freq` also starts at 0 and increases by 0.2 until it reaches the value 499.998. Therefore, both of these vectors are similar to each other except `freq` has the same values x 100 (kinda). 
 
 
-### 1. Create a time signal
+## 1. Create a time signal
 
 ```
 fs = 500
@@ -23,7 +23,11 @@ N = length(xn);
 ```
 ![CreatedSignal](https://github.com/user-attachments/assets/5073d73a-add8-4c44-8f0c-82ff9035b974)
 
-### 2. Run FFT to calculate Amplitude
+## 2. Run FFT to calculate Amplitude
+
+|  _   |
+|:----:|
+![ChatGPT_Amplitude](https://github.com/user-attachments/assets/8dbe255b-d6a1-4e51-a322-1c111267877c)
 
 ```
 xk = abs(fft(xn))/N; % Two-sided amplitude
@@ -38,9 +42,13 @@ xlabel("Frequency (Hz)")
 ylabel("Amplitude")
 
 ```
+![FFTAmplitude](https://github.com/user-attachments/assets/d7e28312-f259-4822-8939-66e20046f3c6)
 
+## 3. Run FFT to calculate Power
 
-### 3. Run FFT to calculate Power
+|  _   |
+|:----:|
+![ChatGPT_Power](https://github.com/user-attachments/assets/2812c82e-b656-4294-aaa8-6019b91e72dc)
 
 ```
 xk = (1/N^2)*abs(fft(xn)).^2; % Two-sided power
@@ -55,8 +63,14 @@ xlabel("Frequency (Hz)")
 ylabel("Power")
 ```
 
+![FFTPower](https://github.com/user-attachments/assets/4bab333a-cd70-4ba1-8831-31128b634e89)
+
 
 ### 4. Run FFT to calculate Power (dB)
+
+|  _   |
+|:----:|
+![ChatGPT_Power(dB)](https://github.com/user-attachments/assets/0b21dfa5-33c9-4251-92ba-10dd40679573)
 
 ```
 xk = (1/N^2)*abs(fft(xn)).^2; % Two-sided power
@@ -70,3 +84,11 @@ title("Power Using FFT")
 xlabel("Frequency (Hz)")
 ylabel("Power (dB)")
 ```
+
+![FFTPowerDecibel](https://github.com/user-attachments/assets/5489d688-4287-49dc-a43a-9c0a7b719d2f)
+
+## Which one of these scaled should be used for rs-EEG research?
+
+|  _   |
+|:----:|
+![UsePowerSpectrum(dB)](https://github.com/user-attachments/assets/a4c1b68d-47b7-4ff5-81bb-7bd3fd43a1d0)
