@@ -158,3 +158,7 @@ title("Power Using FFT")
 xlabel("Frequency (Hz)")
 ylabel("Power (dB)")
 ``` 
+
+![Plotting_firstSegment_ChannelFFT_ABS_firstHalf_Power(dB)2](https://github.com/user-attachments/assets/2a8a6f5a-b2d3-496d-9763-f088b20f81dc)
+
+
