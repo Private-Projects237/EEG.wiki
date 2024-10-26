@@ -37,6 +37,8 @@ CompRejsStr(end-1:end) = []; % Remove the trailing comma and space
 
 ## MARA
 
+- This script just removes artifacts in general, not really sure what artifacts it is identifying, we can also modify the threshold to consider a component and artifact, which below is at 50%. 
+
 ```
 % Run ICA
 EEG = pop_runica(EEG, 'icatype', 'runica', 'extended',1,'pca',PCA_number,'interrupt','on');
