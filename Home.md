@@ -28,6 +28,10 @@ Welcome to the MATLAB/EEG Concepts wiki!
 - A list of papers that are highly recommended to read: [EEG Concept Papers](https://github.com/Private-Projects237/EEG/wiki/EEG-Concept-Papers)
 
 
+## Using ICA and IC Label/MARA
+
+- The code to run IC Label or MARA after ICA: [MARA and IC Label](https://github.com/Private-Projects237/EEG/wiki/MARA-and-IC-Label)
+
 
 ## EEG FFT
 
