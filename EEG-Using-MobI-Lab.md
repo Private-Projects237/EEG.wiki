@@ -2,6 +2,16 @@
 
 There have been several issues occurring recently using functions from MoBI Lab. These functions are important for embedding the markers onto the EEG data. The function of this wiki is to report potential situations which causes MoBI Lab functions to not operate as intended.
 
+## Prerequisites
+
+- Due to several failed MoBI Lab function attempts, the following guide was produced with the following parameters:
+- MATLAB: 9.11 (R2021b)
+- EEGLAB: V2022.0
+- MoBILAB: 20210924
+- Process was done through the GUI
+- .xdf file was saved on the Desktop (No Symbolic Link)
+- The full pathway to the .xdf file (including it) was **48** characters
+
 
 ## Installing MoBI Lab
 
@@ -35,8 +45,8 @@ toc
 <img width="421" alt="Screenshot 2024-11-20 at 10 56 43 PM" src="https://github.com/user-attachments/assets/cb1df71e-87f6-40f2-827c-bb8c190103f0">
 
 ```
-\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf
-\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG
+C:Users\lledesma.TIMES\Desktop\001_Day1_GnG.xdf
+C:Users\lledesma.TIMES\Desktop\001_Day1_GnG
 ```
 
 
@@ -59,10 +69,27 @@ toc
 
 - When it comes to the Workspace, you will see a mobilabApplication object called mobilab. Inside of it you will see a 1x6 dataSourceXDF object that contains information about each stream within the 'item' field. Here we can get information about the stream and even view the data saved in the 'data' field. However, do to its size, it will not open up entirely.
 
-|actiCHamp Item |
-| ------------- |
-| 
-
-
- |
+|actiCHamp Item | Markers Item| Eye Tracking Item | Left Hand Item | Head Item|
+| ------------- |------ |------ |---- |---- |
+| <img width="279" alt="Screenshot 2024-11-20 at 11 22 51 PM" src="https://github.com/user-attachments/assets/6763eebb-0f2e-4ab2-9979-cadbd262e1ac"> | <img width="279" alt="Screenshot 2024-11-20 at 11 23 47 PM" src="https://github.com/user-attachments/assets/f7007ab1-23ea-4395-a7d4-be84616680f9"> | <img width="279" alt="Screenshot 2024-11-20 at 11 24 43 PM" src="https://github.com/user-attachments/assets/f447199a-40c0-469c-b1c6-d56aa3fe5f95"> | <img width="279" alt="Screenshot 2024-11-20 at 11 26 01 PM" src="https://github.com/user-attachments/assets/1ce39a15-d34a-4c91-9173-cbabb92d476a"> |<img width="279" alt="Screenshot 2024-11-20 at 11 26 53 PM" src="https://github.com/user-attachments/assets/a2ffd672-3322-439a-bf5f-818319f27d7d">|
  
+### Merging/embedding the markers onto the EEG
+
+- Here we manually tell MoBI Lab which of the streams on the left is the EEG data and which of the streams of the right is the markers. It then takes this information and embeds the markers onto the EEG while discarding information from other streams, 
+
+<img width="514" alt="Screenshot 2024-11-20 at 11 28 16 PM" src="https://github.com/user-attachments/assets/b22f8d11-65a2-44d6-a300-b947cdb113d4">
+
+### Merging/embedding the markers onto the EEG outcome
+
+- Here we see an output indicating that a new .set file (EEG file) was created in the folder that was created earlier by MoBILAB.
+
+<img width="950" alt="Screenshot 2024-11-20 at 11 43 27 PM" src="https://github.com/user-attachments/assets/769d29c8-7367-4fff-90ad-ee66e8e83c63">
+
+- We can verify that this file exists by going to the directory from above.
+
+<img width="585" alt="Screenshot 2024-11-20 at 11 48 56 PM" src="https://github.com/user-attachments/assets/4188b3e1-dd81-4aa2-8ebf-99dd7c0f8470">
+
+- Visual inspection of the EEG data shows that the markers were embedded onto the EEG data. However, notice that this recording only saved the EEG channels but did not save any of the aux channels. This is problematic since we will need to verify that the markers are directly on top of photo sensor activation in the full EEG recordings.
+
+<img width="627" alt="Screenshot 2024-11-20 at 11 54 20 PM" src="https://github.com/user-attachments/assets/c716fe19-0e2d-43e5-a8e6-86b0ee39d22b">
+
