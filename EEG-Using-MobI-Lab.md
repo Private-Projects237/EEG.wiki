@@ -57,4 +57,12 @@ toc
 | ------------- |
 |<img width="303" alt="Screenshot 2024-11-20 at 11 15 19 PM" src="https://github.com/user-attachments/assets/b4777e4a-1067-4ebd-b403-63997d0fa7f7">|
 
+- When it comes to the Workspace, you will see a mobilabApplication object called mobilab. Inside of it you will see a 1x6 dataSourceXDF object that contains information about each stream within the 'item' field. Here we can get information about the stream and even view the data saved in the 'data' field. However, do to its size, it will not open up entirely.
 
+|actiCHamp Item |
+| ------------- |
+| 
+
+
+ |
+ 
