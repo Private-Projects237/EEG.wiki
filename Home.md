@@ -29,7 +29,7 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 ## MoBI Lab
 
-- The following page will taking a deep look into MoBILab 
+- The following page will taking a deep look into MoBILab [EEG Using MobI Lab]() 
 
 
 ## Using ICA and IC Label/MARA
