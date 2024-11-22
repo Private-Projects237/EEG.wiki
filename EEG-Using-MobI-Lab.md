@@ -153,8 +153,16 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 |  Full TIMES Pathway | 24.2 (R2024b) | 2022.0 | 20210924 | No   |  Yes   |  `C:\Users\lledesma.TIMES\Documents\GitHub\ONR_MBAP\TimesServer\RAW_DATA\MoBI\001_Day1_GnG.xdf`   | 94 |  9.9  | No  |
 
 
+### Error Messages
 
-<img width="287" alt="Screenshot 2024-11-22 at 1 47 47 PM" src="https://github.com/user-attachments/assets/ad4f0b54-38f5-4d46-bfd8-6f73b1b12934">
+
+| Failed to Load Objects|
+|-----------------------|
+|<img width="287" alt="Screenshot 2024-11-22 at 1 47 47 PM" src="https://github.com/user-attachments/assets/ad4f0b54-38f5-4d46-bfd8-6f73b1b12934">|
+
+|Failed to Load Streams|
+|----------------------|
+| <img width="372" alt="Screenshot 2024-11-22 at 2 08 11 PM" src="https://github.com/user-attachments/assets/e14e8711-21f5-4b32-8de2-4565678ab2d5"> |
 
 
 
