@@ -131,11 +131,18 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 - As mentioned, there have been several instances where this process has turned out unsuccessful. We will now be testing different ways to run these functions to identify what circumstances may be causing problems.
 
 
-
+*Pathway Lengths*
 | Test Description | MATLAB Version  | EEGLAB Version  | MoBILAB Version|  Used the GUI  | Used Code| File Pathway | File Path Char Num |Time Elapsed?| Successful?|
 |-----------------|------------------|-----------------|----------------|----------------|----------|--------------|--------|------|-|
 |  Regular GUI | 9.11 (R2021b) | 2022.0 | 20210924 | Yes   |  No   |  `M:\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  | 43  |  - |Yes  |
 |  Using Code  | 9.11 (R2021b) | 2022.0 | 20210924 |  No   |  Yes   |  `M:\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  | 43  |  7.1 min |Yes|
 |  Medium Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\001_Day1_GnG.xdf`  | 85 | 6.9 min |  Yes|
 |  Long Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\AnotherFolderWithAReallyLongName\ThisIsAFolderWithALongNameToo\001_Day1_GnG.xdf`  | 161 | 6.8 min |  Yes|
-|  Very Long Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\AnotherFolderWithAReallyLongName\ThisIsAFolderWithALongNameToo\LetsGetRidiculousWith\MakeThisPathwaySuperLongIntotheTwoHundreds\001_Day1_GnG.xdf`  | 239 | 7.2 min |  Yes|      
+|  Very Long Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\AnotherFolderWithAReallyLongName\ThisIsAFolderWithALongNameToo\LetsGetRidiculousWith\MakeThisPathwaySuperLongIntotheTwoHundreds\001_Day1_GnG.xdf`  | 239 | 7.2 min |  Yes|  
+
+*Different Pathways*
+| Test Description | MATLAB Version  | EEGLAB Version  | MoBILAB Version|  Used the GUI  | Used Code| File Pathway | File Path Char Num |Time Elapsed?| Successful?|
+|-----------------|------------------|-----------------|----------------|----------------|----------|--------------|--------|------|-|
+|  Full TIMES Pathway | 9.11 (R2021b) | 2022.0 | 20210924 | No   |  Yes   |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  | 89 |  10.2 |Yes  |
+|  Symbolic Link TIMES Pathway | 9.11 (R2021b) | 2022.0 | 20210924 | No   |  Yes   |  `C:\Users\lledesma.TIMES\Documents\GitHub\ONR_MBAP\TimesServer\RAW_Data\Mobi\001_Day1_GnG.xdf`  | 104 |  9.6 |Yes  |
+    
