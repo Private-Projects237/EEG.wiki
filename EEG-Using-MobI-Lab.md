@@ -146,3 +146,15 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 |  Full TIMES Pathway | 9.11 (R2021b) | 2022.0 | 20210924 | No   |  Yes   |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  | 89 |  10.2 |Yes  |
 |  Symbolic Link TIMES Pathway | 9.11 (R2021b) | 2022.0 | 20210924 | No   |  Yes   |  `C:\Users\lledesma.TIMES\Documents\GitHub\ONR_MBAP\TimesServer\RAW_Data\Mobi\001_Day1_GnG.xdf`  | 104 |  9.6 |Yes  |
     
+*Different Versions*
+| Test Description | MATLAB Version  | EEGLAB Version  | MoBILAB Version|  Used the GUI  | Used Code| File Pathway | File Path Char Num |Time Elapsed?| Successful?|
+|-----------------|------------------|-----------------|----------------|----------------|----------|--------------|--------|------|-|
+|  Full TIMES Pathway | 9.11 (R2021b) | 2024.2 | 20210924 | No   |  Yes   |  `C:\Users\lledesma.TIMES\Documents\GitHub\ONR_MBAP\TimesServer\RAW_DATA\MoBI\001_Day1_GnG.xdf`   | 94 |  5.2 |Yes  |
+|  Full TIMES Pathway | 24.2 (R2024b) | 2022.0 | 20210924 | No   |  Yes   |  `C:\Users\lledesma.TIMES\Documents\GitHub\ONR_MBAP\TimesServer\RAW_DATA\MoBI\001_Day1_GnG.xdf`   | 94 |  9.9  | No  |
+
+
+
+<img width="287" alt="Screenshot 2024-11-22 at 1 47 47 PM" src="https://github.com/user-attachments/assets/ad4f0b54-38f5-4d46-bfd8-6f73b1b12934">
+
+
+
