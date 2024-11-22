@@ -8,18 +8,24 @@ There have been several issues occurring recently using functions from MoBI Lab.
 - MATLAB: 9.11 (R2021b)
 - EEGLAB: V2022.0
 - MoBILAB: 20210924
-- Process was done through the GUI
-- .xdf file was saved on the Desktop (No Symbolic Link)
-- The full pathway to the .xdf file (including it) was **48** characters
+- Functions were used through the GUI
+- .xdf file was saved on the server and access without a Symbolic Link nor the full '\\times.files.uh.edu\' pathway
+- The full pathway to the .xdf file (including it) was **43** characters
+
+
+| MATLAB Version  | EEGLAB Version | MoBILAB Version |
+| ------------- | ------------- | ---------- |
+| <img width="642" alt="Screenshot 2024-11-21 at 3 53 15 PM" src="https://github.com/user-attachments/assets/88d232d7-0b6f-4a59-a445-69f26830cc60"> |  <img width="368" alt="Screenshot 2024-11-21 at 3 54 01 PM" src="https://github.com/user-attachments/assets/67c02784-1c5a-436a-840c-9e24cb7652e6"> |  <img width="309" alt="Screenshot 2024-11-21 at 3 56 36 PM" src="https://github.com/user-attachments/assets/676aa56f-016c-482e-8054-f0732174096c"> |
+
 
 
 ## Installing MoBI Lab
 
 First open EEGLAB and click on File > Manage EEGLAB Extensions. It will take a few seconds for a new window to appear. Afterwards, search for 'MoBi' and download the latest version (ex: Mobilab)
 
-## Operating MoBILab within the Gui
+## Operating MoBILab within the GUI
 
-- We see that a successful installation lead to a new drop down menu. The only functions we will be using from MoBI is 'Import XDF file' and 'Export to EEGLAB'
+- We see that a successful installation results in a new drop down menu. The only functions we will be using from MoBI is 'Import XDF file' and 'Export to EEGLAB'
 
 <img width="482" alt="Screenshot 2024-11-20 at 10 52 19 PM" src="https://github.com/user-attachments/assets/4133a176-fce1-423b-8797-f887f0e02eef">
 
@@ -42,11 +48,14 @@ toc
 
 - **Before** you run the code or the function below, make sure that no folder with stream information already exists. As of right now it may be possible that this can interfere with how the function works.  
 
-<img width="421" alt="Screenshot 2024-11-20 at 10 56 43 PM" src="https://github.com/user-attachments/assets/cb1df71e-87f6-40f2-827c-bb8c190103f0">
+![Screenshot 2024-11-21 at 2 38 13 PM](https://github.com/user-attachments/assets/8b8a430b-00a6-4f36-9d70-8b5417c6da1b)
 
 ```
-C:Users\lledesma.TIMES\Desktop\001_Day1_GnG.xdf
-C:Users\lledesma.TIMES\Desktop\001_Day1_GnG
+% File Name
+M:\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf
+
+% MoBI folder
+M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 ```
 
 
@@ -67,7 +76,7 @@ C:Users\lledesma.TIMES\Desktop\001_Day1_GnG
 | ------------- |
 |<img width="303" alt="Screenshot 2024-11-20 at 11 15 19 PM" src="https://github.com/user-attachments/assets/b4777e4a-1067-4ebd-b403-63997d0fa7f7">|
 
-- When it comes to the Workspace, you will see a mobilabApplication object called mobilab. Inside of it you will see a 1x6 dataSourceXDF object that contains information about each stream within the 'item' field. Here we can get information about the stream and even view the data saved in the 'data' field. However, do to its size, it will not open up entirely.
+- When it comes to the Workspace, you will see a mobilabApplication object called mobilab. Inside of it you will see a 1x6 dataSourceXDF object that contains information about each stream within the 'item' field. Here we can get information about the stream and even view the data saved in the 'data' field. However, due to its size, it will not open up entirely.
 
 |actiCHamp Item | Markers Item| Eye Tracking Item | Left Hand Item | Head Item|
 | ------------- |------ |------ |---- |---- |
@@ -75,7 +84,7 @@ C:Users\lledesma.TIMES\Desktop\001_Day1_GnG
  
 ### Merging/embedding the markers onto the EEG
 
-- Here we manually tell MoBI Lab which of the streams on the left is the EEG data and which of the streams of the right is the markers. It then takes this information and embeds the markers onto the EEG while discarding information from other streams, 
+- Here we manually tell MoBI Lab which of the streams on the left is the EEG data and which of the streams of the right is the markers. It then takes this information and embeds the markers onto the EEG while discarding information from other streams. This window should appear automatically but it can also be manually opened (after reading in streams) by clicking 'Export to EEGLAB'.
 
 <img width="514" alt="Screenshot 2024-11-20 at 11 28 16 PM" src="https://github.com/user-attachments/assets/b22f8d11-65a2-44d6-a300-b947cdb113d4">
 
@@ -83,13 +92,50 @@ C:Users\lledesma.TIMES\Desktop\001_Day1_GnG
 
 - Here we see an output indicating that a new .set file (EEG file) was created in the folder that was created earlier by MoBILAB.
 
-<img width="950" alt="Screenshot 2024-11-20 at 11 43 27 PM" src="https://github.com/user-attachments/assets/769d29c8-7367-4fff-90ad-ee66e8e83c63">
+| Created EEG Ouput|
+|-------|
+|<img width="950" alt="Screenshot 2024-11-20 at 11 43 27 PM" src="https://github.com/user-attachments/assets/769d29c8-7367-4fff-90ad-ee66e8e83c63">|
 
 - We can verify that this file exists by going to the directory from above.
 
-<img width="585" alt="Screenshot 2024-11-20 at 11 48 56 PM" src="https://github.com/user-attachments/assets/4188b3e1-dd81-4aa2-8ebf-99dd7c0f8470">
+| Inside MoBI Directory|
+|-------|
+|<img width="585" alt="Screenshot 2024-11-20 at 11 48 56 PM" src="https://github.com/user-attachments/assets/4188b3e1-dd81-4aa2-8ebf-99dd7c0f8470">|
 
 - Visual inspection of the EEG data shows that the markers were embedded onto the EEG data. However, notice that this recording only saved the EEG channels but did not save any of the aux channels. This is problematic since we will need to verify that the markers are directly on top of photo sensor activation in the full EEG recordings.
 
-<img width="627" alt="Screenshot 2024-11-20 at 11 54 20 PM" src="https://github.com/user-attachments/assets/c716fe19-0e2d-43e5-a8e6-86b0ee39d22b">
+| EEG with Markers (Missing Aux Channels) |
+|-------|
+|<img width="627" alt="Screenshot 2024-11-20 at 11 54 20 PM" src="https://github.com/user-attachments/assets/c716fe19-0e2d-43e5-a8e6-86b0ee39d22b">|
 
+### Exporting Events (Markers)
+
+- We can now export the marker information as a text file, which will then be re-merged to an EEG file that contains all channels. 
+
+|Exporting Markers Information|
+|-----|
+|![Screenshot 2024-11-21 at 4 59 24 PM](https://github.com/user-attachments/assets/d8f49c6f-aa8e-4fa6-8515-e187ed389ff3)|
+
+
+### Viewing Marker Information
+
+- Opening the .txt file with the marker information will show you 6 columns with values not exactly aligned under its respective variable. There is information on the latency of the markers and a description of what the marker is (except for the ones that are a combination of letters and numbers).
+
+| Inside a Marker Text File|
+|---------|
+| ![Screenshot 2024-11-21 at 5 13 04 PM](https://github.com/user-attachments/assets/50ddf681-e336-4704-a50e-01c0dee2e242)|
+
+
+## MoBILab Tests
+
+- As mentioned, there have been several instances where this process has turned out unsuccessful. We will now be testing different ways to run these functions to identify what circumstances may be causing problems.
+
+
+
+| Test Description | MATLAB Version  | EEGLAB Version  | MoBILAB Version|  Used the GUI  | Used Code| File Pathway | File Path Char Num |Time Elapsed?| Successful?|
+|-----------------|------------------|-----------------|----------------|----------------|----------|--------------|--------|------|-|
+|  Regular GUI | 9.11 (R2021b) | 2022.0 | 20210924 | Yes   |  No   |  `M:\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  | 43  |  - |Yes  |
+|  Using Code  | 9.11 (R2021b) | 2022.0 | 20210924 |  No   |  Yes   |  `M:\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  | 43  |  7.1 min |Yes|
+|  Medium Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\001_Day1_GnG.xdf`  | 85 | 6.9 min |  Yes|
+|  Long Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\AnotherFolderWithAReallyLongName\ThisIsAFolderWithALongNameToo\001_Day1_GnG.xdf`  | 161 | 6.8 min |  Yes|
+|  Very Long Pathway | 9.11 (R2021b) | 2022.0 | 20210924 |  No  |  Yes  |  `M:\Data\RAW_DATA\MoBI\AddedExtraEEGFolder\AnotherEEGFolder\AnotherFolderWithAReallyLongName\ThisIsAFolderWithALongNameToo\LetsGetRidiculousWith\MakeThisPathwaySuperLongIntotheTwoHundreds\001_Day1_GnG.xdf`  | 239 | 7.2 min |  Yes|      
