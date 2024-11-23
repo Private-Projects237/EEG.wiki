@@ -165,4 +165,11 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 | <img width="372" alt="Screenshot 2024-11-22 at 2 08 11 PM" src="https://github.com/user-attachments/assets/e14e8711-21f5-4b32-8de2-4565678ab2d5"> |
 
 
+## Saving Streams Into Other Objects
 
+- Currently, the code is always saving the different streams into 'mobilab.allStreams'. We will now test if these streams can be saved in other objects and if code that follows will function with these changes
+
+| Test Description | MATLAB Version  | EEGLAB Version  | MoBILAB Version| File Pathway | File Path Char Num |Time Elapsed?| Successful?|
+|-----------------|------------------|-----------------|----------------|----------------|-------------------|--------------|--------|
+| Saving Streams into Another Object    |    9.11 (R2021b)   |  2024.2    | 20210924   |   `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`   |   93   |   3.6   |  Yes    |
+| Merging EEG and Markers from Other Object    |    9.11 (R2021b)   |  2024.2    | 20210924   |   `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`   |   93   |   -  |  Yes    |
