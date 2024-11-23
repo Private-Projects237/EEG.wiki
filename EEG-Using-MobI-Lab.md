@@ -1,6 +1,12 @@
 # Overview
 
-There have been several issues occurring recently using functions from MoBI Lab. These functions are important for embedding the markers onto the EEG data. The function of this wiki is to report potential situations which causes MoBI Lab functions to not operate as intended.
+There have been several issues occurring recently using functions from MoBI Lab. These functions are important for embedding the markers onto the EEG data and for saving all streams in respective folders. The function of this wiki is to:
+
+- Report the outputs for two MoBILab functions ('Import XDF', 'Export to EEGLAB')
+- Report what conditions lead to successful running of these two functions
+- Show the output of an unsuccessful run
+- Compare serial vs Parallel processing speeds (12 Core SAS PC)
+
 
 ## Prerequisites
 
@@ -22,6 +28,8 @@ There have been several issues occurring recently using functions from MoBI Lab.
 ## Installing MoBI Lab
 
 First open EEGLAB and click on File > Manage EEGLAB Extensions. It will take a few seconds for a new window to appear. Afterwards, search for 'MoBi' and download the latest version (ex: Mobilab)
+
+# Part 1: Importing XDF Files
 
 ## Operating MoBILab within the GUI
 
@@ -82,6 +90,9 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 | ------------- |------ |------ |---- |---- |
 | <img width="279" alt="Screenshot 2024-11-20 at 11 22 51 PM" src="https://github.com/user-attachments/assets/6763eebb-0f2e-4ab2-9979-cadbd262e1ac"> | <img width="279" alt="Screenshot 2024-11-20 at 11 23 47 PM" src="https://github.com/user-attachments/assets/f7007ab1-23ea-4395-a7d4-be84616680f9"> | <img width="279" alt="Screenshot 2024-11-20 at 11 24 43 PM" src="https://github.com/user-attachments/assets/f447199a-40c0-469c-b1c6-d56aa3fe5f95"> | <img width="279" alt="Screenshot 2024-11-20 at 11 26 01 PM" src="https://github.com/user-attachments/assets/1ce39a15-d34a-4c91-9173-cbabb92d476a"> |<img width="279" alt="Screenshot 2024-11-20 at 11 26 53 PM" src="https://github.com/user-attachments/assets/a2ffd672-3322-439a-bf5f-818319f27d7d">|
  
+
+# Part 2: Exporting EEG and Markers to EEGLAB
+
 ### Merging/embedding the markers onto the EEG
 
 - Here we manually tell MoBI Lab which of the streams on the left is the EEG data and which of the streams of the right is the markers. It then takes this information and embeds the markers onto the EEG while discarding information from other streams. This window should appear automatically but it can also be manually opened (after reading in streams) by clicking 'Export to EEGLAB'.
@@ -108,23 +119,7 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 |-------|
 |<img width="627" alt="Screenshot 2024-11-20 at 11 54 20 PM" src="https://github.com/user-attachments/assets/c716fe19-0e2d-43e5-a8e6-86b0ee39d22b">|
 
-### Exporting Events (Markers)
-
-- We can now export the marker information as a text file, which will then be re-merged to an EEG file that contains all channels. 
-
-|Exporting Markers Information|
-|-----|
-|![Screenshot 2024-11-21 at 4 59 24 PM](https://github.com/user-attachments/assets/d8f49c6f-aa8e-4fa6-8515-e187ed389ff3)|
-
-
-### Viewing Marker Information
-
-- Opening the .txt file with the marker information will show you 6 columns with values not exactly aligned under its respective variable. There is information on the latency of the markers and a description of what the marker is (except for the ones that are a combination of letters and numbers).
-
-| Inside a Marker Text File|
-|---------|
-| ![Screenshot 2024-11-21 at 5 13 04 PM](https://github.com/user-attachments/assets/50ddf681-e336-4704-a50e-01c0dee2e242)|
-
+# Part 3: Conditions Needed For Successful Run
 
 ## MoBILab Tests
 
@@ -173,6 +168,8 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 |-----------------|------------------|-----------------|----------------|----------------|-------------------|--------------|--------|
 | Saving Streams into Another Object    |    9.11 (R2021b)   |  2024.2    | 20210924   |   `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`   |   93   |   3.6   |  Yes    |
 | Merging EEG and Markers from Other Object    |    9.11 (R2021b)   |  2024.2    | 20210924   |   `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`   |   93   |   -  |  Yes    |
+
+# Part 4: Running MoBI Functions in Parallel
 
 ## Code to run MobiLab
 
@@ -243,6 +240,29 @@ toc
 
 ## Running MoBILab in Parallale
 
-| File Num | MATLAB Version | EEGLAB Version | MoBILAB Version| File Pathway | File Path Char Num |Method| Cores |  Time Elapsed?  |Successful?|
-|----------|---------------|-----------------|----------------|--------------|--------------------|------|-------|---------|-----------|
-| 3        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Serial   | -  |38 min   |  Yes    |
+| File Num | MATLAB Version | EEGLAB Version | MoBILAB Version| File Pathway | File Path Char Num |Method| Cores |  Time Elapsed?  | Time Per File? |Successful?|
+|----------|---------------|-----------------|----------------|--------------|--------------------|------|-------|---------|---|-------|
+| 3        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Serial   | -  |38 min  | 12.7 min |  Yes    |
+| 3        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  | 17.45 min  | 5.8 min  | Yes    |
+| 10        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  |  24.7 min   |  2.47 min   | Yes |
+| 20        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  |     |     |  |
+
+
+
+### Exporting Events (Markers)
+
+- We can now export the marker information as a text file, which will then be re-merged to an EEG file that contains all channels. 
+
+|Exporting Markers Information|
+|-----|
+|![Screenshot 2024-11-21 at 4 59 24 PM](https://github.com/user-attachments/assets/d8f49c6f-aa8e-4fa6-8515-e187ed389ff3)|
+
+
+### Viewing Marker Information
+
+- Opening the .txt file with the marker information will show you 6 columns with values not exactly aligned under its respective variable. There is information on the latency of the markers and a description of what the marker is (except for the ones that are a combination of letters and numbers).
+
+| Inside a Marker Text File|
+|---------|
+| ![Screenshot 2024-11-21 at 5 13 04 PM](https://github.com/user-attachments/assets/50ddf681-e336-4704-a50e-01c0dee2e242)|
+
