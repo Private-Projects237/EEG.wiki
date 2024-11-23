@@ -173,3 +173,76 @@ M:\Data\RAW_DATA\MoBI\001_Day1_GnG
 |-----------------|------------------|-----------------|----------------|----------------|-------------------|--------------|--------|
 | Saving Streams into Another Object    |    9.11 (R2021b)   |  2024.2    | 20210924   |   `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`   |   93   |   3.6   |  Yes    |
 | Merging EEG and Markers from Other Object    |    9.11 (R2021b)   |  2024.2    | 20210924   |   `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`   |   93   |   -  |  Yes    |
+
+## Code to run MobiLab
+
+*Recruiting workers*
+
+```
+% Obtain the number of available cores
+numCores = feature('numcores');
+disp(['Number of available cores: ', num2str(numCores)]);
+
+% Start the recruting these cores
+parpool(numCores); % Start a pool with 12 workers
+```
+
+*The parfor*
+```
+tic
+parfor ii = 1:3 %1:length(NeedProcessing)
+    try
+        % Extract current file
+        current_file = NeedProcessing{ii};
+
+        % Create file and folder names using fullfile
+        File_Name = append(XDF_pathway, current_file, '.xdf');
+        MoBI_Folder = append(XDF_pathway, current_file, '_MoBI');
+
+        % Load the streams
+        empty_list = dataSourceXDF(File_Name, MoBI_Folder);
+        
+        if isempty(empty_list)
+            disp(['No streams found for file: ', current_file]);
+        end
+
+        % Create empty numeric arrays for stream numbers
+        actiStreamNum = [];
+        markerStreamNum = [];
+        
+        % Identify streams
+        loadedStreamsNum = length(empty_list.item);
+        for iii = 1:loadedStreamsNum
+            Stream = empty_list.item(iii);
+            StreamName = Stream{1}.name;
+            
+            if contains(StreamName, "acti")
+                actiStreamNum = iii;
+            elseif contains(StreamName, "marker")
+                markerStreamNum = iii;
+            end
+        end
+        
+        % Only export if both streams are present
+        if isempty(actiStreamNum) || isempty(markerStreamNum)
+            disp(['Missing streams for file: ', current_file]);
+        else
+            empty_list.export2eeglab(actiStreamNum, markerStreamNum);
+            Save_Pathway = append(save_pathway, current_file, ".txt");
+            pop_expevents(EEG, Save_Pathway, 'samples');
+        end
+
+    catch ME
+        % Handle the error
+        disp(['Error in iteration ', num2str(ii), ': ', ME.message]);
+        disp(getReport(ME, 'extended'));
+    end
+end
+toc
+```
+
+## Running MoBILab in Parallale
+
+| File Num | MATLAB Version | EEGLAB Version | MoBILAB Version| File Pathway | File Path Char Num |Method| Cores |  Time Elapsed?  |Successful?|
+|----------|---------------|-----------------|----------------|--------------|--------------------|------|-------|---------|-----------|
+| 3        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Serial   | -  |38 min   |  Yes    |
