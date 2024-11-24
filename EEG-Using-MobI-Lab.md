@@ -6,6 +6,7 @@ There have been several issues occurring recently using functions from MoBI Lab.
 - Report what conditions lead to successful running of these two functions
 - Show the output of an unsuccessful run
 - Compare serial vs Parallel processing speeds (12 Core SAS PC)
+- Explore Event (Marker) Exporting 
 
 
 ## Prerequisites
@@ -240,18 +241,21 @@ toc
 
 ## Running MoBILab in Parallale
 
+- Without creating an event list text file. 
+
 | File Num | MATLAB Version | EEGLAB Version | MoBILAB Version| File Pathway | File Path Char Num |Method| Cores |  Time Elapsed?  | Time Per File? |Successful?|
 |----------|---------------|-----------------|----------------|--------------|--------------------|------|-------|---------|---|-------|
 | 3        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Serial   | -  |38 min  | 12.7 min |  Yes    |
 | 3        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  | 17.45 min  | 5.8 min  | Yes    |
 | 10        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  |  24.7 min   |  2.47 min   | Yes |
-| 20        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  |     |     |  |
+| 20        | 9.11 (R2021b) |  2024.2         | 20210924       |  `\\files.times.uh.edu\labs\Grigorenko_ONR-MPAB\Data\RAW_DATA\MoBI\001_Day1_GnG.xdf`  |  93  | Parallel   | 12  |  42.5 min   |  2.2 min   | Yes |
 
 
+# Part 5: Exporting Events (Markers)
 
 ### Exporting Events (Markers)
 
-- We can now export the marker information as a text file, which will then be re-merged to an EEG file that contains all channels. 
+- After running the two MoBI Lab functions, we can export the marker information embedded into the EEG as a text file, which will then be re-merged to an EEG file that contains all channels... It seems pretty inefficient but it is the best we have right now.  
 
 |Exporting Markers Information|
 |-----|
@@ -266,3 +270,12 @@ toc
 |---------|
 | ![Screenshot 2024-11-21 at 5 13 04 PM](https://github.com/user-attachments/assets/50ddf681-e336-4704-a50e-01c0dee2e242)|
 
+## Testing with code
+
+- The current code to do this from 'eegh' is below and it **doest not** work with parallel processing. 
+
+```
+pop_expevents(EEG, Save_Pathway, 'samples');
+```
+
+- Thus we will need to figure out how to make it so- because running this serially will complicate things and make the code take much longer than is practical. 
