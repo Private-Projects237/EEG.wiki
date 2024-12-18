@@ -35,6 +35,9 @@ Welcome to the MATLAB/EEG Concepts wiki!
 - Here is some information relation to [Artifact Subspace Reconstruction (ASR)](https://github.com/Private-Projects237/EEG/wiki/Artifact-Subspace-Reconstruction-(ASR))
 
 
+## Independent Component Analysis (ICA)
+- Here is background information on [Independent Component Analysis (ICA)](https://github.com/Private-Projects237/EEG/wiki/Independent-Component-Analysis-(ICA))
+
 ## Using ICA and IC Label/MARA
 
 - The code to run IC Label or MARA after ICA: [MARA and IC Label](https://github.com/Private-Projects237/EEG/wiki/MARA-and-IC-Label)
