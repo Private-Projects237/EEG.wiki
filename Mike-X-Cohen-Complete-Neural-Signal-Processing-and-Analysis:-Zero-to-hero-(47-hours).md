@@ -1,3 +1,8 @@
 # Overview
 
-afsasdf
+Here we will be organizing the material from Mike X Cohen Complete Neural Signal Process and Analysis: Zero to hero, which is a 47 hour course. Due to how large the course is, we will be breaking it down by section.
+
+
+### Section 2:
+[Section 2: The basics of neural signal processing](https://github.com/Private-Projects237/EEG/wiki/Section-2:-The-basics-of-neural-signal-processing)
+
