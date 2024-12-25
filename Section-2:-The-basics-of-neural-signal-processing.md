@@ -125,6 +125,51 @@
 
 ![IMG_7239](https://github.com/user-attachments/assets/45dcebab-9bd0-45e3-b823-c24d319883b0)
 
+### Motivations for Rhythm-Based Analyses
+
+- Here we have some time domain data (simulated) on the left, and we can see a distinction between phased locked (evoked) and non-phased lock (induced) activity. We see that evoked response has the exact same timing not only in the energy (it goes up and down) but also the same phase (makes the exact same up and down pattern) for multiple trials. At the bottom left, we see a time-frequency analysis of only the ERP (combine trials then create time-frequency). Here we only see the time and phased and time locked (evoked) activity and not the induced activity because it was averaged out- so that information got lost. However, for proper time frequency analysis- that is NOT done on the event related potential- it is done on each trial separately. Now, the narrow band (induced) activity are present in the plots (top right) and then when we average those plots we retain that information in the bottom right plot. We can see both the phased locked and non-phased locked activity.  
+
+![IMG_7240](https://github.com/user-attachments/assets/c4f8eb9d-1fc1-4bb7-afe5-ffb8c0fad89a)
+
+- So here we see a table of what can be measured when activity is time vs non-time locked and phased vs non-phased locked. Now these phrases really only make sense when you have **trial based** experiment design- basically we need a time zero in the data that indicates a stimulus presentation. The trial average part in each grid shows what the data would look like after all trials get averaged- we see that we keep that original information if the single trials are phased and time-locked- so that information will be retained in **both** the time frequency analysis and the ERP (bottom left). If something is time locked but not phased locked, then we get what we saw in the previous slide. We see that the ERP creates a flat line but we can still see activity on the time-frequency domain (top left). Lastly if the activity is not time-locked nor phased-lock, so that is also like the previous slide with the induced regions, that also creates a flat ERP but we can still see it in the time-frequency response (if they are somewhat close together). 
+
+![IMG_7241](https://github.com/user-attachments/assets/b32240a3-04d3-4350-86dd-bb7e27eeb3ae)
+
+- When we look at brain data, like in good quality data, we can see the oscillations- however, we see that they are not exactly sinusoidal but it does show how brain activity can be **rhythmic**. Now if activity is rhythmic then it does not need to be sinusoidal to be analyzed in this course.
+
+![IMG_7243](https://github.com/user-attachments/assets/f6ed3abf-3745-43d3-b276-b7b7802588ca)
+
+
+### Interpreting Time-Frequency Plots
+
+- So here we see a signal in the time-domain, there is a lot of activity going on. We can see strong rhythmic periods followed by some noise. On the right we see the frequency domain (power spectrum). We can convert the time domain into the frequency domain using the Fourier transform. The general idea is that we start with our signal and then we take a pure sine wave at some frequency and then you lined them up. Then you ask how similar does this signal (blue) look like the sine wave (yellow). If they look nothing like each other then you get a small value, if they look a lot like each other then you get a large value for the frequency domain at that frequency. In other words, there is this amount of energy in this signal for the frequency. 
+
+![IMG_7244](https://github.com/user-attachments/assets/4eac978e-12de-4495-9186-f73eb632a876)
+
+- When you do this for many different frequencies you will build up a spectrum that looks like the 'Static spectrum' plot. In the -axis we see the frequency of the sine wave and the y-axis is the amount of similarity/energy between the signal and the sine wave at a specific frequency. Now this particular graph is shown in a **relative** metric so I computed a normalized measure of energy relative to a baseline/reference time window. The idea is that the signal looks a lot like a sine wave at 5 Hz and the signal does not look anything like a sine wave at 45 Hz. This is called a static spectrum because it gives us one static glimpse into the rhythmic feature of the entire signal. So we do not distinguish like in the previous picture what is occurring in the beginning of the signal vs what is occurring in the middle of that signal. But visually we can see in the previous slide that the spectral content of the signal changes over time, and those temporal dynamics are not visible in our static spectrum. So what we want to do is basically take the plot on the left and split it up over different parts of the **time-window**. So this create a **time-frequency** plot (dynamic spectrum) because it shows us how information changes over time (x-axis) and also over frequency (y-axis). The idea is that this line on the left plot comes from one time-window on the right plot. So to create the plot on the right, you can imagine taking this one time-point (left) and coloring the high value parts red and the negative parts blue, then do this for all of the columns in the 'matrix' on the right. So the plot on the left could be activity at 400 ms on the right. 
+
+![IMG_7245](https://github.com/user-attachments/assets/4a323499-15ad-42f0-b7a1-5550648163b4)
+
+- What are questions to ask when looking at a time-frequency plot. 
+    - Step 1: Determine what is being shown in the plot. The most common feature to show is power, the amount of energy in the signal at a given point in time at a given frequency. However, power is not the only thing that can be shown in the plot, like connectivity, correlation with behavior, phase dynamics, etc.
+    - Step 2: Inspect the ranges and limits of the plot. We want to check what is on the axes and look at the color scales and boundaries. 
+    - Step 3: Look at the results that are in the plot. Do we see activity that is distributed over time or is it localized in some narrow frequency/time window? In general, we collect a lot of data, so in a time-frequency plot we will be looking at a small selection of the data.
+    - Step 4: Link the results to the experiment design. What was that organism doing during at the time the data were being measured and how is that represented in the plot. We would expect a time to equal 0, that tells us the start of the experimental event.
+    - Step 5: To understand the inferential statistical procedures. Are there any thresholding? Is multiple comparison corrections applied? Are the analyses hypotheses driven or more exploratory?
+
+- Here is an example of the 5 steps. Let's say we see this time-frequency plot and now we think of our 5 step plan. Step 1, so we determine that we see decibel converted (normalized- notice the color is from -3 to +3) TF (time frequency) power. So this plot shows the time frequency power converted into decibel units. Step 2, we inspect the ranges and limited like we did for the color already, we see the time range in between -250 and 1000 ms and a frequency of 1 up to 40 Hz. Step 3, now we look at the results, we are interested to see if the features are localized or distributed, for example, the 'blue patch' is pretty distributed over time, like it lasts for about a second but it is limited to the frequency 20-25 Hz, with a little burst around 400 ms that is present in a slightly higher frequency. We also see a couple of other features in the lower frequencies- they seem to be band limited, like they exist in a narrow frequency band. Other things to look for if there are features cut off by the axes- like it may be present at 200 ms at 40 Hz (the blue patch). Step 4 is to link the results to the experiment design (not possible rn). Step 5, to understand the statistics. Now this plot shows zero evidence of statistical tests, however, sometimes they are added as boxes or regions in the plot, but that means we should interpret this plot more qualitatively than quantitatively. Basically, we do not know if the red blimp at -200 ms in the 27 Hz is meaningful or not. 
+
+![IMG_7246](https://github.com/user-attachments/assets/80af12d1-07f9-4cc1-8178-3b7f7dfa5b52)
+
+
+
+ 
+
+
+
+
+
+ 
 
 
 
