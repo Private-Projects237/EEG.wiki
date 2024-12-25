@@ -82,3 +82,42 @@ colorbar
 |<img width="517" alt="Screenshot 2024-12-25 at 3 06 38 PM" src="https://github.com/user-attachments/assets/2ef1f5d7-edf5-4e73-bfc7-df83f308fa92" />| <img width="517" alt="Screenshot 2024-12-25 at 3 14 54 PM" src="https://github.com/user-attachments/assets/26c8dcbb-8fc2-4d00-80c2-adb89621cfd5" /> |
 
 - We can corroborate that this was done correctly by comparing the results in the topography back to the one about the single channel across time points. So if we view the color on the center electrode (Cz) plus go one up (FCz), we can see that it is blue which represents 0. Now if we go back to the previous time-domain plot and look at 300 ms, we will also see that the voltage is around 0! Now again if I change the topographical map to represent 400 ms, now we will see that the color is like greenish indicating the voltage is closer to 5-6, again we can see this similarity in the time domain plot. 
+
+### MATLAB: V! dataset (Rats)
+
+- We now load in 'v1_laminar', which loads in 3 objects into your workspace: csd, srate, timevec. The 'csd' is the dataset and stands for current set density. So from its dimensions (16x1527x200), we can see there are going to be 16 channels, 1527 time points, and 200 trials/repetitions. The variable srate is a scalar (one number) and timevec is the vector of time points- not surprisingly it is the same size as the second dimension of the csd. The sampling rate is 762.
+
+- Now lets plot the ERP from channel 7 in one line of code!
+
+```
+% plot ERP from channel 7 in one line of code!
+figure(3), clf
+plot(timevec, mean(csd(7,:,:),3))
+hold on
+plot(get(gca,'xlim'),[0 0],'k--')
+plot([0 0],get(gca,'ylim'),'k--')
+plot([0 0]+.5,get(gca,'ylim'),'k--')
+xlabel('Time (s)'), ylabel('Activity (\muV)')
+set(gca,'xlim',[-.1 1.4])
+```
+
+| Channel 7 ERP|
+|--------------|
+|<img width="517" alt="Screenshot 2024-12-25 at 3 35 33 PM" src="https://github.com/user-attachments/assets/ec7d257c-1276-4bf5-a2b2-f63b272301e2" /> |
+
+- So here we have a time vector of -.5 to 1.5 seconds. Something interesting is occurring at 0 that causes a deflection and then maybe another interesting event is occurring at .6 seconds which causes another deflection plus some high frequency activity (gamma). 
+
+- The next thing we can do is plot the depth-by-time image of the ERP by averaging over trials. So the 'channels' do not represent channels on the head of the rat, instead they represent cortical depth, or how deep did the electrode penetrate the cortex (smt like that). We can use that information to plot energy over time- this is what we see below.
+
+```
+figure(4), clf
+contourf(timevec,1:16,squeeze(mean(csd,3)),40,'linecolor','none')
+set(gca,'xlim',[0 1.3])
+xlabel('Time (sec.)'), ylabel('Cortical depth')
+```
+
+| Power Over Time by Cortical Depth|
+|--------------|
+|<img width="517" alt="Screenshot 2024-12-25 at 3 41 51 PM" src="https://github.com/user-attachments/assets/31825d12-59d0-4d09-bc75-91870f3b047f" />|
+
+- So here we see space is on th ey-axis and we can see activity over time. How do we interpret this? Well let's look at 0.1 seconds (same time window), we have blue at a cortical depth of 10 and red at a cortical depth of 6- this can indicate the changes in ions, with blue meaning they are going into the neuron and red meaning they are going out of the neuron. At 0.6 seconds we see a similar pattern, again this is when the second stimulus was presented. It is also interesting to see that the phased-locked gamma oscillations are mainly happening in a couple of channels. What is important from this picture is that there are dynamics over time and dynamics over space. There are also dynamics happening at different frequencies but that is invisible in this plot- that will come later in the course.  
