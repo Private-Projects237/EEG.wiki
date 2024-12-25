@@ -4,6 +4,7 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 
 
 ### Section 2:
-[Section 2: The basics of neural signal processing](https://github.com/Private-Projects237/EEG/wiki/Section-2:-The-basics-of-neural-signal-processing)
-[Section 2: The basics of neural signal processing - MATLAB](https://github.com/Private-Projects237/EEG/wiki/Section-2:-The-basics-of-neural-signal-processing-%E2%80%90-MATLAB)
+- [Section 2: The basics of neural signal processing](https://github.com/Private-Projects237/EEG/wiki/Section-2:-The-basics-of-neural-signal-processing)
+
+- [Section 2: The basics of neural signal processing - MATLAB](https://github.com/Private-Projects237/EEG/wiki/Section-2:-The-basics-of-neural-signal-processing-%E2%80%90-MATLAB)
 
