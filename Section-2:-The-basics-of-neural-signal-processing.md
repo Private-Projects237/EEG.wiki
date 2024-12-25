@@ -100,6 +100,32 @@
 ![IMG_7233](https://github.com/user-attachments/assets/ad0a5f12-7260-48f7-a2ec-c761f69b8850)
 
 ### Topographical Maps
+- Basically, it shows you voltage differences across the scalp in one or more time points. In reality, we can compare the voltage differences of individual channels, however, these maps sort of interpolate the space between electrodes and adds information there to make it easier to understand. Activity can indicate what is going on the brain. For example, a red circle in the back of the head could indicate the subject viewing a stimulus and a red-ish circle on the middle left part of the head could indicate motor movement. 
+
+### Overview of time-domain analysis (ERPS)
+- ERPs are not bad, but they are only one small fraction of analysis that can be done on EEG data. Below is a circle represents the total amount of information that is present in EEG (some of it is noise like muscle or heart beat, w/e). The ERP captures some of this information, but it is relatively small. In Mike X Cohen's opinion, Time-frequency is much better than from ERPs and some of that information is redundant. If you do time-frequency analysis you don't really need to do ERPs. From time-frequency we can also dive into spectral and connectivity. 
+
+![IMG_7234](https://github.com/user-attachments/assets/d536028f-0c89-4cf3-9831-d8ec182f9498)
+
+
+- So here we have 12 individual trials picked at random coming from the same electrode during an experiment. We see that individually, it does not look that informative- there are no consistent patterns. On panel B we see 99 trials and the grey lines show all trials overlayed on top of each other. The black line is the event related potential, which is created by averaging the voltage levels at each time point for all of the trials. What we see in C) is the same black line but just zoomed in. So what we instantly notice back at B) is that the black line is much smaller than the grey area. Why is that? Whys is there more variability at the single trial level than the average? There are two reasons, one is that part of the variability is noise and the other is that there is variability in the single trial data that is lost in the ERP averaging. That is a distinction between phase locked and non phased lock activity. 
+
+![IMG_7235](https://github.com/user-attachments/assets/fa4bb89f-a628-42eb-be0f-53c508ef0642)
+
+- Here is the origin of ERPs and their interpretation. People in the past came up with modular process models of what happens in the brain, so we have an input stimulus and an output behavior and in the middle there is all these different things happening in the brain. The theory is that there are different modules that take place in different points in time- so like there might be a module doing some low level sensory decoding which gets sent to a higher level vision decoding and then you have some cognitive decision process then motor execution and finally the behavior. So the ERPs (deflections) are thought to represent the activation of different cognitive modules. The ERP method is also very old school because it is so easy to compute. 
+
+![IMG_7236](https://github.com/user-attachments/assets/94e1194e-46f7-4740-9b3c-5a509a51573c)
+
+- Information gets lost in simple time-domain averaging, we can illustrate this through simulations. On the left we see individual trials of data (simulated), and in the middle we see what happens when we start to average some of the trials and ending with all six trials averaged at the bottom. What we see is in the original recordings we are seeing something interesting, some pattern but that goes away after we start averaging information, instead getting a flatline. Thus, it would make us think (incorrectly) that the brain is doing nothing, which is not true. The information gets lost because this is **non-phased locked dynamics**. We see that the exact timing of the deflection is varying a bit on each trial- so the positive and negative deflections at different times get cancelled out. Now, if we did an analysis in the time-frequency domain, we would get what we see on the plots to the right. In those plots we retain all of the information. 
+
+![IMG_7237](https://github.com/user-attachments/assets/81992bb3-f136-4899-8ce2-1685be99a5dc)
+
+
+- One last example, we see that one trial we have a lot of deflection- when 100 trials are averaged this deviation gets decreased dramatically. Now in the time-frequency representation, we can see there is meaningful information in the signal that is invisible in ERPs
+
+![IMG_7239](https://github.com/user-attachments/assets/45dcebab-9bd0-45e3-b823-c24d319883b0)
+
+
 
 
  
