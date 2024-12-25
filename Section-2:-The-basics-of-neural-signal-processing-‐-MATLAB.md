@@ -121,3 +121,9 @@ xlabel('Time (sec.)'), ylabel('Cortical depth')
 |<img width="517" alt="Screenshot 2024-12-25 at 3 41 51 PM" src="https://github.com/user-attachments/assets/31825d12-59d0-4d09-bc75-91870f3b047f" />|
 
 - So here we see space is on th ey-axis and we can see activity over time. How do we interpret this? Well let's look at 0.1 seconds (same time window), we have blue at a cortical depth of 10 and red at a cortical depth of 6- this can indicate the changes in ions, with blue meaning they are going into the neuron and red meaning they are going out of the neuron. At 0.6 seconds we see a similar pattern, again this is when the second stimulus was presented. It is also interesting to see that the phased-locked gamma oscillations are mainly happening in a couple of channels. What is important from this picture is that there are dynamics over time and dynamics over space. There are also dynamics happening at different frequencies but that is invisible in this plot- that will come later in the course.  
+
+### Where to get more EEG data?
+
+![IMG_7247](https://github.com/user-attachments/assets/1b431b23-b22f-4bcd-99fc-c06fc73fa088)
+
+
