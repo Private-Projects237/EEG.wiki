@@ -1,7 +1,7 @@
 # Overview
 
 
-# Overview of possible preprocessing steps
+### Overview of possible preprocessing steps
 - data preprocessing is often data-, study-, and lab-specific.
 - Preprocessing is everything you need to do to the data so you can analyze it
 - Preprocessing is time-consuming, tedious, not science (it's signal processing), not fun, requires you to do it well so you can do it once.
