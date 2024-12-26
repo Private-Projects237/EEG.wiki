@@ -162,10 +162,57 @@
 ![IMG_7246](https://github.com/user-attachments/assets/80af12d1-07f9-4cc1-8178-3b7f7dfa5b52)
 
 
+### Simulating data to understand analysis methods
+- For Noise, we can simulate white noise and "1/f" noise. Pure noise can thought of a collection of random numbers that are connected by a line. To create 'white' noise we can draw numbers from two distributions. One is normal (Gaussian), where drawing numbers are most common from the center and less likely from being father away from the center. We can change the mean and the variance of this distribution. We can also have a uniform distribution, which means that all numbers within a range are equally likely to be selected. In this course, uniform noise is used to generate random phase values, which vary from 0-2pi. The characteristics of white noise (right plot) is that it looks flat with some random fluctuations in the time domain and in the frequency domain. In both time or frequency domains, white noise tends to make the same shape.  
 
+| White Noise Distributions | White Noise Time or Frequency Domain |
+|---------------------------|-------------------------|
+| ![IMG_7248](https://github.com/user-attachments/assets/c335db69-c69e-47a0-84b4-15bb437e58d1) | ![IMG_7249](https://github.com/user-attachments/assets/fea2a426-c736-48af-a180-4c7eaa4e36ff)     |
  
 
+- "1/f" noise (pink noise) we can see that the signals look more realistic. Now if we were to plot the distribution of "1/f" noise it would look like a histogram. However, what differentiates truly "white" noise from "pink" noise is their frequency- with "pink" noise having a larger amplitudes/power for lower frequencies. This is where that "1/f" comes from the name, which again this frequency is what looks like normal data. We can also mess with the steepness of the power across frequency, to either make it more gradual or not. So by doing this, we create exactly what we want the data to look like in the frequency domain and then do the inverse Fourier transform to get back into the time domain.  
+
+| Pink Noise Characteristics | Pink Noise Frequency Manipulations |
+|---------------------------|-------------------------|
+| ![IMG_7250](https://github.com/user-attachments/assets/91731602-280e-431c-aad3-08adc271796e)  | ![IMG_7251](https://github.com/user-attachments/assets/f3ded1d0-9ae2-4472-a3a7-324de645e30b) |
 
 
- 
+- Now we can discuss simulating signals. For on going signals, is by using a sin wave and we can modify the formula a bit to create interesting and non stationary patterns. Below is the equation for the sin wave
+    - a = amplitude parameter (height of the curve)
+    - f = frequency (the speed of the wave/number of oscillations)
+    - t = time (in seconds)
+    - $$\theta$$ = is a parameter that defines the shift on the x-axis
+- Anyway this is for *ongoing* and *stationary* signal. It is stationary because its properties are not changing over time, like its frequency and amplitude is stationary/constant over time.  
+| Sin Wave Formula|
+|-----------------|
+|  ![IMG_7252](https://github.com/user-attachments/assets/8984dbf8-d570-4418-a866-8978094736b7)   |
+
+
+- We can create *ongoing* and *non-stationary* signals. We can see this in the bottom left, we see that the sinusoid wave amplitude is constant but the frequency is changing over time (getting faster and slower). The formula present is what governs the non-stationary properties.
+    - f = a vector that contains the frequencies we want
+    - delta = the data sampling rate
+    - t = time
+    - k = each individual time point
+- The calculations from above create x (subscript t) and that goes into a sin function that looks similar from the one from above. Now the reason we care about creating data like this is because this is much closer to signals seen in EEG. The oscillations in real brain signals is varying in frequency over time- so we want to simulate that in data. 
+| Creating Non-stationary Signals Formula|
+|-----------------|
+|  ![IMG_7253](https://github.com/user-attachments/assets/f77376be-fde0-4893-83ec-8a3374905e4d)    |
+
+
+- Lastly, we can create *transient* characteristics. Here we are focused on using Gaussian and integrating it with a stationary or non-stationary signal. Below is the formula for Gaussian where y = ae^(equation there). The -4ln(2) is like a normalization factor.
+    - a = the peak amplitude (if not specified it will be 1)
+    - c = the peak time (in the picture it is .5)
+    - h = full-width at half-maximum (in the picture it is 1.2 sec)
+
+| Formula for Transient Feature|
+|-----------------|
+| ![IMG_7254](https://github.com/user-attachments/assets/0ea39db0-cfb0-472b-bf3b-90912d6901e3)   |
+
+
+- In continuation from above, we can also formulate a frequency Gaussian domain. The idea is that we are creating this Gaussian in the frequency domain and then take the inverse Fourier transform and in the time domain it will create a Morlet wavelet. 
+
+| Formula for Transient Feature in Frequency Domain|
+|-----------------|
+|  ![IMG_7255](https://github.com/user-attachments/assets/3ca2254c-a908-410e-982a-61e32bbe9a93)  |
+
 
