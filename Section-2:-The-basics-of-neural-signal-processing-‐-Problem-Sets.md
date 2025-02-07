@@ -193,3 +193,40 @@ Now let's see when we plot the final product
 |`amps(si)*sin(2*pi*frex(si)*EEG.times + rand*2*pi)`|
 |---------------------------------------------------|
 | <img width="553" alt="Screenshot 2025-02-06 at 9 06 28 PM" src="https://github.com/user-attachments/assets/8ae71c10-2e8d-4745-b4d5-c6a3f928bcc5" /> |
+
+## Ongoing nonstationary 
+
+We are going to create narrowband non-stationary data. This is starting to be more "realistic" (in a signal-characteristic sense) for EEG data. We are going to start in the frequency domain, introduce some noise, and then taper it by a Gaussian.
+
+```
+% signal parameters in Hz
+peakfreq = 14;
+fwhm     =  5;
+
+
+% frequencies
+hz = linspace(0,EEG.srate,EEG.pnts);
+
+%%% create frequency-domain Gaussian
+s  = fwhm*(2*pi-1)/(4*pi); % normalized width
+x  = hz-peakfreq;          % shifted frequencies
+fg = exp(-.5*(x/s).^2);    % gaussian
+
+
+for chani=1:EEG.nbchan
+    for triali=1:EEG.trials
+        
+        % Fourier coefficients of random spectrum
+        fc = rand(1,EEG.pnts) .* exp(1i*2*pi*rand(1,EEG.pnts));
+        
+        % taper with Gaussian
+        fc = fc .* fg;
+        
+        % go back to time domain to get EEG data
+        EEG.data(chani,:,triali) = real( ifft(fc) );
+    end
+end
+
+% and plot
+plot_simEEG(EEG)
+```
