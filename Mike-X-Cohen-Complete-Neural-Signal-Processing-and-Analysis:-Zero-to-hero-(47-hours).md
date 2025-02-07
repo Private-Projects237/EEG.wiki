@@ -12,4 +12,4 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 
 ### Section 3: Simulating Time Series Signals and Noise
 
-- [Why Simulate Data?]()
+- [The three important equations (sine, Gaussian, Euler's)](https://github.com/Private-Projects237/EEG/wiki/The-three-important-equations-(sine,-Gaussian,-Euler's))
