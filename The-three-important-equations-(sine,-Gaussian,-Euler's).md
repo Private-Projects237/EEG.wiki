@@ -177,3 +177,31 @@ xlabel('Time (s)'), ylabel('Amplitude')
 
 ## Creating Euler's Formula
 
+So here we get the polar plane and a magnitude of 2.4. 'meik' is a complex number made up of a real number and an imaginary number. We use the magnitude and phase to create the plot on the left- on the right we have the real and imaginary number to create the same coordinate.
+
+```
+M = 2.4;
+k = 3*pi/4;
+
+meik = M*exp(1i*k);
+
+figure(4), clf
+subplot(121)
+polar([0 M],[0 k],'r'), hold on
+polar(M,k,'ro')
+title('Polar plane')
+
+
+subplot(122), hold on
+plot(meik,'ro')
+plot(real(meik),imag(meik),'gs')
+axis([-1 1 -1 1]*abs(meik))
+axis square
+xlabel('Real'), ylabel('Imag')
+grid on
+title('Cartesian (rectangular) plane')
+```
+
+| Polar Plane |
+|-------------|
+| <img width="558" alt="Screenshot 2025-02-07 at 6 35 12 PM" src="https://github.com/user-attachments/assets/4c870f82-be5e-4ae7-be6d-a485be9e3d81" /> |
