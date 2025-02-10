@@ -14,4 +14,4 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 
 - [The three important equations (sine, Gaussian, Euler's)](https://github.com/Private-Projects237/EEG/wiki/The-three-important-equations-(sine,-Gaussian,-Euler's))
 
-- [The eeglab EEG structure](https://github.com/Private-Projects237/EEG/wiki/The-eeglab-EEG-structure)
+- [The eeglab EEG structure (Plotting Chanlocs, ERPs, and Topography Maps)](https://github.com/Private-Projects237/EEG/wiki/The-eeglab-EEG-structure-(Plotting-Chanlocs,-ERPs,-and-Topography-Maps))
