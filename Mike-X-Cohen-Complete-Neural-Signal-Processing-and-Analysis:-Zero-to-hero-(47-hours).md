@@ -17,3 +17,5 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 - [The eeglab EEG structure (Plotting Chanlocs, ERPs, and Topography Maps)](https://github.com/Private-Projects237/EEG/wiki/The-eeglab-EEG-structure-(Plotting-Chanlocs,-ERPs,-and-Topography-Maps))
 
 - [Project 1-1 Channel-level EEG data Solutions](https://github.com/Private-Projects237/EEG/wiki/Project-1%E2%80%901-Channel%E2%80%90level-EEG-data-Solutions)
+
+- [Project 1-2 Dipole-level EEG data Solutions](https://github.com/Private-Projects237/EEG/wiki/Project-1%E2%80%902-Dipole%E2%80%90level-EEG-data-Solutions)
