@@ -19,3 +19,8 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 - [Project 1-1 Channel-level EEG data Solutions](https://github.com/Private-Projects237/EEG/wiki/Project-1%E2%80%901-Channel%E2%80%90level-EEG-data-Solutions)
 
 - [Project 1-2 Dipole-level EEG data Solutions](https://github.com/Private-Projects237/EEG/wiki/Project-1%E2%80%902-Dipole%E2%80%90level-EEG-data-Solutions)
+
+
+### Section 5: Static Spectral Analysis
+
+- [Time and Frequency Domains and Sine Waves](https://github.com/Private-Projects237/EEG/wiki/Time-and-Frequency-Domains-and-Sine-Waves)
