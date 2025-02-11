@@ -137,3 +137,111 @@ plot_simEEG(EEG,1,1);
 
 By focusing on the Static power spectrum, notice how adding more and more noise makes it more difficulty to identify that we planned for 10 Hz to be present in the data as the sinusoid wave of interest. This noise is referred to as broad-band noise. The point here is that noise is obstructing the signal- not that the signal is getting weaker. 
 
+### Part 5: Non-oscillatory transient in one dipole, noise in all other dipoles
+
+This name is confusing, but essentially it is indicating a signal where there are no repeating peaks that would be expected in a sine wave. Instead we may have just one peak, which makes sense since we are creating a Gaussian taper.
+
+This code requires three parameters which are the When in time we want the Gaussian curve to occur (`peaktime`), how spread out we want the curve to be (`width`), and what we want the amplitude of the max point to be (`ampl`). We then use these parameters to create a Gaussian distribution using the second formulation/equation we discussed in [The three important equations (sine, Gaussian, Euler's)](https://github.com/Private-Projects237/EEG/wiki/The-three-important-equations-(sine,-Gaussian,-Euler's)). 
+
+Afterwards, we simulate some random data in a matrix that is the same size as the number of dipoles (rows) and same size as the EEG data points (columns). One of these rows will have the gaussian information added into it (row = 'diploc'). Then the matrix that contains all of the dipole weights (scaling factors) gets multiplied to the simulated data matrix with that one row that has the gaussian information, which creates the final `EEG.data` (a single trial). 
+
+```
+% Gaussian
+peaktime = 1; % seconds
+width    = .12;
+ampl     = 70;
+
+% create Gaussian taper
+gaus = ampl * exp( -(EEG.times-peaktime).^2 / (2*width^2) );
+
+
+for triali=1:EEG.trials
+    
+    % initialize all dipole data
+    dipole_data = randn(size(lf.Gain,3),EEG.pnts);
+    dipole_data(diploc,:) = gaus;
+    
+    % compute one trial
+    EEG.data(:,:,triali) = squeeze(lf.Gain(:,1,:))*dipole_data;
+end
+
+
+plot_simEEG(EEG,31,2);
+```
+
+| Plotting the Gaussian Dipole Activity | Plotting `gaus` |
+|---------------------------------------|-----------------|
+|  ![Screenshot 2025-02-11 at 10 32 52 AM](https://github.com/user-attachments/assets/9cae8971-844a-442b-9f9f-173519989538) | ![Screenshot 2025-02-11 at 10 38 28 AM](https://github.com/user-attachments/assets/c060e55d-9058-4d8d-b1a1-a69da8dff5bd) |
+
+What's interesting about this plot is the direction of the Gaussian in the ERP plot. We see that it is going down or that is negative. The code to construct `gaus` is correct, and when plotted we see that normal distribution. So what is going on? Well it is the dipole data, specifically this dipole's orientation is orientated away from the electrode, projecting on to it negative. We see the time-frequency is not interesting and that the static power shows that of a Gaussian.
+
+### Part 6: Non-stationary oscillations in one dipole, transient oscillations in another.
+
+Go back and review this because I don't care
+
+```
+%%% first pick two dipoles
+
+% select dipole location
+diploc1 = 109;
+diploc2 = 510;
+
+% plot brain dipoles
+figure(1), clf, subplot(131)
+plot3(lf.GridLoc(:,1), lf.GridLoc(:,2), lf.GridLoc(:,3), 'bo','markerfacecolor','y')
+hold on
+plot3(lf.GridLoc(diploc1,1), lf.GridLoc(diploc1,2), lf.GridLoc(diploc1,3), 'ks','markerfacecolor','k','markersize',10)
+plot3(lf.GridLoc(diploc2,1), lf.GridLoc(diploc2,2), lf.GridLoc(diploc2,3), 'rs','markerfacecolor','r','markersize',10)
+rotate3d on, axis square
+title('Brain dipole locations')
+
+
+% Each dipole can be projected onto the scalp using the forward model. 
+% The code below shows this projection from one dipole.
+subplot(132)
+topoplotIndie(-lf.Gain(:,1,diploc1), EEG.chanlocs,'numcontour',0,'electrodes','numbers','shading','interp');
+set(gca,'clim',[-1 1]*40)
+title('Signal dipole projection')
+
+subplot(133)
+topoplotIndie(-lf.Gain(:,1,diploc2), EEG.chanlocs,'numcontour',0,'electrodes','numbers','shading','interp');
+set(gca,'clim',[-1 1]*40)
+title('Signal dipole projection')
+
+%% then do the simulation
+
+% Gaussian and sine parameters
+peaktime = 1; % seconds
+width    = .12;
+sinefreq = 7; % for sine wave
+
+% create Gaussian taper
+gaus = exp( -(EEG.times-peaktime).^2 / (2*width^2) );
+
+
+% initialize EEG.data
+EEG.data = zeros(EEG.nbchan,EEG.pnts,EEG.trials);
+
+for triali=1:EEG.trials
+    
+    % initialize all dipole data
+    dipole_data = randn(size(lf.Gain,3),EEG.pnts)/5;
+    
+    % non-stationary oscillation in dipole1
+    % range of 5-10 Hz
+    freqmod = 5 + 5*interp1(rand(1,10),linspace(1,10,EEG.pnts));
+    dipole_data(diploc1,:) = sin( 2*pi * ((EEG.times + cumsum(freqmod))/EEG.srate) );
+    
+    
+    % transient oscillation in dipole2
+    dipole_data(diploc2,:) = sin( 2*pi*sinefreq*EEG.times + rand*pi ) .* gaus;
+    
+    
+    % compute one trial of data
+    EEG.data(:,:,triali) = squeeze(lf.Gain(:,1,:))*dipole_data;
+end
+
+% plot the data
+plot_simEEG(EEG,56,3);
+plot_simEEG(EEG,31,2);
+```
