@@ -24,3 +24,5 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 ### Section 5: Static Spectral Analysis
 
 - [Time and Frequency Domains, Sine Waves, Complex Number, Euler's Formula, Dot Product, Complex Sine Waves, Complex Dot Product, Fourier coefficients](https://github.com/Private-Projects237/EEG/wiki/Time-and-Frequency-Domains,-Sine-Waves,-Complex-Number,-Euler's-Formula,-Dot-Product,-Complex-Sine-Waves,-Complex-Dot-Product,-Fourier-coefficients)
+
+- [MATLAB: Time and Frequency Domains, Sine Waves, Complex Number, Euler's Formula, Dot Product, Complex Sine Waves, Complex Dot Product, Fourier coefficients](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Time-and-Frequency-Domains,-Sine-Waves,-Complex-Number,-Euler's-Formula,-Dot-Product,-Complex-Sine-Waves,-Complex-Dot-Product,-Fourier-coefficients)
