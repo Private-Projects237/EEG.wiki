@@ -85,7 +85,7 @@ title('My first sine wave plot! Mom will be so proud!')
 | <img width="558" alt="Screenshot 2025-02-07 at 3 16 34 PM" src="https://github.com/user-attachments/assets/dc2c0cff-9a95-465d-88ed-d527fe05510d" /> |
 
 
-## Creating a complex sine wave
+## Creating a sine wave comprised of multiple frequencies 
 
 So now what we can do is create several sine waves and then sum them up to see what that does. Not surprisingly, doing this creates a more complicated sine wave. This is good to know because real data looks like complicated sine waves in which we can try to decompose. The other figure shows exactly what the sine waves look like that make up the complicated one. Notice below again we start with five variables: srate, frex, amplit, phases, time. Notice with these five variables we can create different sine waves, especially since 'frex', 'amplit' and 'phases' each have different values that will be used when creating the sine waves.
 
