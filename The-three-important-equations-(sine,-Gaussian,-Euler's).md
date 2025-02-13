@@ -65,7 +65,7 @@ freq  = 2;    % frequency in Hz
 srate = 1000; % sampling rate in Hz
 time  = -1:1/srate:1; % time vector in seconds
 ampl  = 2;
-ff  = pi/3;
+phas  = pi/3;
 
 % now create the sinewave
 sinewave = ampl*sin(2*pi*freq*time + phas);
