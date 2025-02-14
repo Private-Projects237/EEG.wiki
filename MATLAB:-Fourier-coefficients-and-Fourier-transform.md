@@ -112,3 +112,59 @@ set(gca,'xlim',[0 40])
 In the plot above, we see that using `fft()` leads us to the same magnitudes of the frequencies that make up the signal just as we arrived with discrete Fourier transform. 
 
 
+### Fourier coefficients as complex numbers
+
+This section is pretty redundant since we should know this by now. We start by creating three different signals, each having different amplitudes and phases but their frequencies are fixed to the value 6. We then calculate their Fourier coefficients using (`fft`) and normalize it by diving each coefficient by the length of the signal. Then we create the frequency vector: `hz = linspace(0,srate/2,floor(length(time)/2)+1);` and specifically obtain an index for when the frequency is equal to 6 (`hz6`). The point here is that when we print out the Fourier coefficient for frequency 6, we get a complex number (contains both a real and imaginary component), which on its own is not interpretable. However, as we already know, we can get the magnitude from this complex number by using the `abs()` function and then multiplying it by 2 to normalize it. Additionally we can get the signal's phase information by using the `angle()` function!
+
+```
+srate = 1000;
+time  = (0:srate-1)/srate;
+freq  = 6;
+
+% create sine waves that differ in power and phase
+sine1 = 3 * cos(2*pi*freq*time + 0 );
+sine2 = 2 * cos(2*pi*freq*time + pi/6 );
+sine3 = 1 * cos(2*pi*freq*time + pi/3 );
+
+% compute Fourier coefficients
+N = length(time);
+fCoefs1 = fft(sine1) / N;
+fCoefs2 = fft(sine2) / N;
+fCoefs3 = fft(sine3) / N;
+
+hz = linspace(0,srate/2,floor(length(time)/2)+1);
+
+% find the frequency of our sine wave
+hz6 = dsearchn(hz',freq);
+
+% let's look at the coefficients for this frequency
+disp([ '6 Hz Fourier coefficient for sin1: ' num2str(fCoefs1(hz6)) ])
+disp([ '6 Hz Fourier coefficient for sin2: ' num2str(fCoefs2(hz6)) ])
+disp([ '6 Hz Fourier coefficient for sin3: ' num2str(fCoefs3(hz6)) ])
+
+
+% % complex numbers as vectors in a polar plot
+
+%%% Explore the concept that the Fourier coefficients are complex numbers,
+%   and can be represented on a complex plane.
+%   The magnitude is the length of the line, and the phase is the angle of that line.
+
+
+% make polar plots of fourier coefficients
+figure(9), clf
+h(1) = polarplot([0 angle(fCoefs1(hz6))],[0 2*abs(fCoefs1(hz6))],'r');
+hold on
+h(2) = polarplot([0 angle(fCoefs2(hz6))],[0 2*abs(fCoefs2(hz6))],'b');
+h(3) = polarplot([0 angle(fCoefs3(hz6))],[0 2*abs(fCoefs3(hz6))],'m');
+
+% adjust the plots a bit
+set(h,'linewidth',5)
+legend({'sine1';'sine2';'sine3'})
+```
+
+| Polar Plot showing the Magnitude and Phase of three signals|
+|------------------------------------------------------------|
+| <img width="550" alt="Screenshot 2025-02-14 at 2 59 39 PM" src="https://github.com/user-attachments/assets/a9598df2-bf43-4388-ba83-a9b79a1a1452" /> |
+
+The plot above is pretty self explanatory. Here we can visualize the magnitude and phase of the signals, which we were able to achieve by using `fft`, some normalization techniques, and the `abs()` and `angle()` functions. 
+
