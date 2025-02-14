@@ -1,2 +1,98 @@
 # Overview
-sdfsdf
+This page will contain all code related to Fourier transform. 
+
+
+
+### The discrete-time Fourier transform
+
+For this section we are actually running the **discrete Fourier transform** and the **fast Fourier transform**. This builds on information that we learned in the previous sections but there is a bit of a twist. This section is broken down into two parts, with the first part of the code explaining in detail the discrete Fourier transform just to have a sense of what is going on and the second part goes directly into the fast Fourier transform which is the fastest way to calculate the static power spectrum and requires the least amount of code. 
+
+For the first section we start by building a signal (which we will be using for the second part as well). As mentioned multiple times, we are building a complex sine signal by using the parameters: sampling rate (`srate`), frequencies (`frex`), amplitude (`amplit`), time vector (`time`), and for phase we will keep it at 0 for now. As we learned above, to create a complex sine wave we would need to use Euler's formula and insert these parameters into the 'k' variable. HOWEVER, we are now going to do something different where we modify Euler's formula slightly by making the exponent **negative**. Additionally, the frequencies that create this complex sine wave must be specified in a specific way, unlike above where we chose some range seemingly random. Here the vector of frequencies length is equal to the number of time points in the vector, it starts at the value 0, and each value increases by 1 frequency. Additionally we use a new time vector to crease these complex sine waves which we called `fourierTime`. This time vector is the same length as the signal time vector but its max value is always 1! After creating these **complex Fourier sine waves** we use the dot product with them and the signal. This produces Fourier coefficients (complex numbers) in which we can extract the magnitude and phase information. Additionally, these complex numbers correspond to this vector of frequencies: `frequencies = linspace(0,nyquist,floor(N/2)+1)`. This will always be the case any time discrete Fourier transform or fast Fourier transform is done. Lastly, two **normalization** techniques are required to obtain the correct magnitudes. The first (which we are aware of) is to divide the Fourier coefficients by the length of the signal. Again, these coefficients are created by using the **dot product**, which is the sum of element wise multiplication. Thus we need to divide by the length of the signal to get an idea of what the average element wise multiplication is. Next, this is not explain in detail but the magnitude of the signal (obtained by using `abs()` on the Fourier coefficients) must be multiplied by the value 2. 
+
+```
+% generate multi-component sine wave (exactly as before)
+
+% define a sampling rate
+srate = 1000;
+
+% some parameters
+frex   = [ 3   10   5   15   35 ];
+amplit = [ 5   15   10   5   7 ];
+
+% define time...
+time = -1:1/srate:1;
+
+% now loop through frequencies and create sine waves
+signal = zeros(1,length(time));
+for fi=1:length(frex)
+    signal = signal + amplit(fi)*sin(2*pi*time*frex(fi));
+end
+
+
+% The Fourier transform in a loop
+
+%%% The goal of this section of code is to implement
+%   the Fourier transform in a loop, as described in lecture.
+
+N = length(signal); % length of sequence
+fourierTime = (0:N-1)/N; % "time" used for sine waves
+nyquist = srate/2; % Nyquist frequency -- the highest frequency you can measure in the data
+
+
+% initialize Fourier output matrix
+fourierCoefs = zeros(size(signal));
+
+% loop over frequencies (SLOW)
+for fi=1:N
+
+    % create complex-valued sine wave for this frequency
+    fourierSine = exp( -1i*2*pi*fourierTime*(fi-1) );
+
+    % compute dot product between sine wave and signal (created in the previous cell)
+    fourierCoefs(fi) = dot(fourierSine,signal);
+
+end
+
+% scale Fourier coefficients to original scale
+fourierCoefs = fourierCoefs / N;
+
+% These are the actual frequencies in Hz that will be returned by the
+% Fourier transform. The number of unique frequencies we can measure is
+% exactly 1/2 of the number of data points in the time series (plus DC).
+frequencies = linspace(0,nyquist,floor(N/2)+1);
+
+
+
+figure(7), clf
+subplot(221)
+plot(real(exp( -2*pi*1i*(10).*fourierTime )))
+xlabel('time (a.u.)'), ylabel('Amplitude')
+title('One sine wave from the FT (real part)')
+
+subplot(222)
+plot(signal)
+title('Data')
+
+subplot(212)
+plot(frequencies,abs(fourierCoefs(1:length(frequencies)))*2,'*-')
+xlabel('Frequency (Hz)')
+ylabel('Amplitude (\muV)')
+title('Amplitude spectrum derived from discrete Fourier transform')
+```
+
+Above we described the discrete Fourier transform but in practice we should be using the fast Fourier transform (fft). It is extremly easy to use as well. We just use the function (`fft()`) on the signal and it instantly produces the fourier Coefficients, however, now we have an idea of what is going on in the background from the information above. Then we follow the same steps as above by normalizing the coefficients by dividing each one by the length of the signal and then multiplying the magnitude (`abs()`) by two. Additionally we still use the same vector of frequencies to understand what magnitude corresponds to which frequency: `frequencies = linspace(0,nyquist,floor(N/2)+1)`.     
+
+```
+% The fast-Fourier transform (FFT)
+
+%%% The "slow" FT is important to understand and see implemented,
+%   but in practice you should always use the FFT.
+%   In this code you will see that they produce the same results.
+
+% Compute fourier transform and scale
+fourierCoefsF = fft(signal) / N;
+
+subplot(212), hold on
+plot(frequencies,abs(fourierCoefsF(1:length(frequencies)))*2,'ro')
+set(gca,'xlim',[0 40])
+```
