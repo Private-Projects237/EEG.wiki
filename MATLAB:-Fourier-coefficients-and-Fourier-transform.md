@@ -80,7 +80,15 @@ ylabel('Amplitude (\muV)')
 title('Amplitude spectrum derived from discrete Fourier transform')
 ```
 
+The plot below shows the signal we created in the time domain (**data**) and its spectral properties in the graph below. Notice that we were able to reproduce the amplitude and frequency of the sine waves that comprise the signal!
+
+| Signal and its Spectral Properties |
+|------------------------------------|
+| <img width="550" alt="Screenshot 2025-02-14 at 2 44 33 PM" src="https://github.com/user-attachments/assets/b9c22a5a-6abd-40e0-a3a0-c40f5e5a75c9" /> |
+
+
 Above we described the discrete Fourier transform but in practice we should be using the fast Fourier transform (fft). It is extremly easy to use as well. We just use the function (`fft()`) on the signal and it instantly produces the fourier Coefficients, however, now we have an idea of what is going on in the background from the information above. Then we follow the same steps as above by normalizing the coefficients by dividing each one by the length of the signal and then multiplying the magnitude (`abs()`) by two. Additionally we still use the same vector of frequencies to understand what magnitude corresponds to which frequency: `frequencies = linspace(0,nyquist,floor(N/2)+1)`.     
+
 
 ```
 % The fast-Fourier transform (FFT)
@@ -96,3 +104,11 @@ subplot(212), hold on
 plot(frequencies,abs(fourierCoefsF(1:length(frequencies)))*2,'ro')
 set(gca,'xlim',[0 40])
 ```
+
+| Signal and its Spectral Properties (`fft`)|
+|-------------------------------------------|
+| <img width="550" alt="Screenshot 2025-02-14 at 2 46 55 PM" src="https://github.com/user-attachments/assets/25e88462-8d30-4d81-9843-b7d70f457778" /> |
+
+In the plot above, we see that using `fft()` leads us to the same magnitudes of the frequencies that make up the signal just as we arrived with discrete Fourier transform. 
+
+
