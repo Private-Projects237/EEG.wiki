@@ -179,7 +179,25 @@ The next thing we can calculate is the angle or the phase ($`\theta`$) created b
 
 ### Fourier coefficients
 
-We now know everything we need to know to understand **Fourier coefficients**, which is a **complex dot product** with **complex sine waves**.
+We now know everything we need to know to understand **Fourier coefficients**. Below we have a signal (blue) that can represent EEG data. Our goal essentially is to understand how much do different frequency sine waves contribute to this signal, the contribution is measured by the **dot product**. To do this, we create multiple **complex sine waves (CSW)** of different frequencies and take the dot product of these CSW with the signal. The reason we use complex sine waves (including imaginary sine wave component) instead of regular is because the former is robust to the phase of the signal (if we use regular sine waves and the signal and sine wave are not line up properly then we will not get the outcome we want). In the image below, we can see a sine wave (green dashed) and a representation of its imaginary counter part (). This sine wave looks to be very similar in terms of frequency to the actual signal, so we will expect the dot product for these two to be large. **Important**: for this to work the signal and sine wave must be the same length. Next we do this whole process again with the same signal and a different frequency complex sine wave. In the end we are left with several dot products between the signal and several complex sine waves of different frequencies. 
+
+
+| dot product of complex sine wave and signal | dot product of complex sine wave and signal2 |
+|---------------------------------------------|----------------------------------------------|
+| <img width="1237" alt="Screenshot 2025-02-13 at 6 28 04 PM" src="https://github.com/user-attachments/assets/ad0c264c-f6b1-4e50-9554-0d9a17192fd3" /> | <img width="1237" alt="Screenshot 2025-02-13 at 6 29 50 PM" src="https://github.com/user-attachments/assets/25bbd82a-d717-4ffb-b076-42382f5a3845" /> |
+
+Now let's go more in depth to what is occurring in the dot product (geometry). In the plot below we see a figure on the left that represents dimensions of different time points. We start with time point 1, and keep creating lines that represent each time point in the data, all the way to time point_{n}. The axes represent **microvolts**, so what occurs is we have a vector that represents the **magnitude (furthest coordinate from the origin)** of the signal and the magnitude of a CSW. Again these magnitudes represent the microvolts of T1 and T2 for both the signal and CSW. With this information, the dot product can be calculated by multiplying these magnitudes with the angle difference between the vectors. It turns out, this outcome IS THE **Fourier coefficient**. 
+
+Now that we have this **Fourier coefficient**, we can use Euler's formulae $`me^{i_{\theta}}`$ to extract the amplitude and phase of this dot product.
+
+<img width="910" alt="Screenshot 2025-02-13 at 6 44 43 PM" src="https://github.com/user-attachments/assets/a4c5cb47-7380-41ba-89e7-f5d1c80aa1a7" />
+
+So we repeat this process over and over again using CSW of different frequencies to calculate several Fourier coefficients. However, we are limited to how many we can calculate by a) the sampling rate and b) the number of time points in the data. Thus below is pseudo code to how this would work. Unsure how this works as of right now but it will make more sense when we code for it.
+
+| Pseudo code for calculating Fourier Coefficients |
+|--------------------------------------------------|
+| <img width="680" alt="Screenshot 2025-02-13 at 7 06 51 PM" src="https://github.com/user-attachments/assets/df7f634d-3921-4071-b881-3891edd9c811" /> |
+
 
 
 
