@@ -114,7 +114,9 @@ In the plot above, we see that using `fft()` leads us to the same magnitudes of 
 
 ### Fourier coefficients as complex numbers
 
-This section is pretty redundant since we should know this by now. We start by creating three different signals, each having different amplitudes and phases but their frequencies are fixed to the value 6. We then calculate their Fourier coefficients using (`fft`) and normalize it by diving each coefficient by the length of the signal. Then we create the frequency vector: `hz = linspace(0,srate/2,floor(length(time)/2)+1);` and specifically obtain an index for when the frequency is equal to 6 (`hz6`). The point here is that when we print out the Fourier coefficient for frequency 6, we get a complex number (contains both a real and imaginary component), which on its own is not interpretable. However, as we already know, we can get the magnitude from this complex number by using the `abs()` function and then multiplying it by 2 to normalize it. Additionally we can get the signal's phase information by using the `angle()` function!
+The first part of this section is pretty redundant since we should know this by now. We start by creating three different signals, each having different amplitudes and phases but their frequencies are fixed to the value 6. We then calculate their Fourier coefficients using (`fft`) and normalize it by diving each coefficient by the length of the signal. Then we create the frequency vector: `hz = linspace(0,srate/2,floor(length(time)/2)+1);` and specifically obtain an index for when the frequency is equal to 6 (`hz6`). The point here is that when we print out the Fourier coefficient for frequency 6, we get a complex number (contains both a real and imaginary component), which on its own is not interpretable. However, as we already know, we can get the magnitude from this complex number by using the `abs()` function and then multiplying it by 2 to normalize it. Additionally we can get the signal's phase information by using the `angle()` function!
+
+The second part of the section is more interesting because here we can see different ways to obtain the **magnitude** and **phase** of a Fourier coefficient (disclaimer: using `abs()` and `angle()` is still the better approach). Additionally there is something interesting to be mindful of. While the estimation of the magnitude/amplitude of the sine waves that make up the signal are accurate, the **phase** information is **only** accurate for the sine waves frequencies that make up the signal. Therefore, if there is a frequency that is not a part of the signal, then the computer will randomly come up with phase numbers! We can see this in the plot for the second section. Any phase values that are not associated with 6 Hz were made up by the computer. 
 
 ```
 srate = 1000;
@@ -142,6 +144,12 @@ disp([ '6 Hz Fourier coefficient for sin1: ' num2str(fCoefs1(hz6)) ])
 disp([ '6 Hz Fourier coefficient for sin2: ' num2str(fCoefs2(hz6)) ])
 disp([ '6 Hz Fourier coefficient for sin3: ' num2str(fCoefs3(hz6)) ])
 
+% extracting the amplitude using pythagorian theorem
+amp1 = sqrt( real(fCoefs1).^2 + imag(fCoefs1).^2 );
+amp2 = sqrt( real(fCoefs2).^2 + imag(fCoefs2).^2 );
+amp3 = sqrt( real(fCoefs3).^2 + imag(fCoefs3).^2 );
+
+% extracting amplitude 
 
 % % complex numbers as vectors in a polar plot
 
@@ -151,7 +159,7 @@ disp([ '6 Hz Fourier coefficient for sin3: ' num2str(fCoefs3(hz6)) ])
 
 
 % make polar plots of fourier coefficients
-figure(9), clf
+figure(8), clf
 h(1) = polarplot([0 angle(fCoefs1(hz6))],[0 2*abs(fCoefs1(hz6))],'r');
 hold on
 h(2) = polarplot([0 angle(fCoefs2(hz6))],[0 2*abs(fCoefs2(hz6))],'b');
@@ -166,5 +174,59 @@ legend({'sine1';'sine2';'sine3'})
 |------------------------------------------------------------|
 | <img width="550" alt="Screenshot 2025-02-14 at 2 59 39 PM" src="https://github.com/user-attachments/assets/a9598df2-bf43-4388-ba83-a9b79a1a1452" /> |
 
-The plot above is pretty self explanatory. Here we can visualize the magnitude and phase of the signals, which we were able to achieve by using `fft`, some normalization techniques, and the `abs()` and `angle()` functions. 
+The plot above is pretty self explanatory. Here we can visualize the magnitude and phase of the signals, which we were able to achieve by using `fft()`, some normalization techniques, and the `abs()` and `angle()` functions. 
+
+```
+% extract amplitude using Pythagorian theorem
+amp1 = 2*sqrt( real(fCoefs1).^2 + imag(fCoefs1).^2 ); % hint: use the functions "imag" and "real"
+amp2 = 2*sqrt( real(fCoefs2).^2 + imag(fCoefs2).^2 );
+amp3 = 2*sqrt( real(fCoefs3).^2 + imag(fCoefs3).^2 );
+
+% extract amplitude using the Matlab function abs
+amp1 = abs( fCoefs1 );
+amp2 = abs( fCoefs2 );
+amp3 = abs( fCoefs3 );
+
+% yet another possibility (the complex number times its conjugate)
+amp1 = fCoefs1.*conj(fCoefs1);
+
+
+figure(9), clf
+
+% plot amplitude spectrum
+subplot(211)
+plot(hz,2*amp1(1:length(hz)),'ro-','linew',3), hold on
+plot(hz,2*amp2(1:length(hz)),'bp-','linew',3)
+plot(hz,2*amp3(1:length(hz)),'ks-','linew',3)
+set(gca,'xlim',[freq-3 freq+3])
+xlabel('Frequency (Hz)'), ylabel('Amplitude')
+
+% and now for phase...
+
+% extract phase angles using trigonometry
+phs1 = atan2( imag(fCoefs1),real(fCoefs1) );
+phs2 = atan2( imag(fCoefs2),real(fCoefs2) );
+phs3 = atan2( imag(fCoefs3),real(fCoefs3) );
+
+% extract phase angles using Matlab function angle
+phs1 = angle( fCoefs1 );
+phs2 = angle( fCoefs2 );
+phs3 = angle( fCoefs3 );
+
+
+% plot phase spectrum
+subplot(212)
+plot(hz,phs1(1:length(hz)),'ro-','linew',3), hold on
+plot(hz,phs2(1:length(hz)),'bp-','linew',3)
+plot(hz,phs3(1:length(hz)),'ks-','linew',3)
+set(gca,'xlim',[freq-3 freq+3])
+xlabel('Frequency (Hz)'), ylabel('Phase (rad.)')
+legend({'sine1';'sine2';'sine3'})
+```
+
+| Amplitude of Frequencies and made up Phases |
+|---------------------------------------------|
+| <img width="550" alt="Screenshot 2025-02-14 at 5 07 39 PM" src="https://github.com/user-attachments/assets/fa21ee6e-9bbd-40fc-84cf-5003afcb9bc7" /> |
+
+
 
