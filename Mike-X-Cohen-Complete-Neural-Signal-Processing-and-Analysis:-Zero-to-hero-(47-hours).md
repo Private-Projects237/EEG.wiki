@@ -27,4 +27,6 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 
 - [MATLAB: Time and Frequency Domains, Sine Waves, Complex Number, Euler's Formula, Dot Product, Complex Sine Waves, Complex Dot Product](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Time-and-Frequency-Domains,-Sine-Waves,-Complex-Number,-Euler's-Formula,-Dot-Product,-Complex-Sine-Waves,-Complex-Dot-Product)
 
+- [Everything to know about Fourier Transform](https://github.com/Private-Projects237/EEG/wiki/Everything-to-know-about-Fourier-Transform)
+
 - [MATLAB: Fourier coefficients and Fourier transform](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Fourier-coefficients-and-Fourier-transform)
