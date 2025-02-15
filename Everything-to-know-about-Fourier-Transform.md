@@ -17,5 +17,61 @@ The formula that we used to convert the indices from above into units of Hz is t
 |---------------------------------------|
 | <img width="696" alt="Screenshot 2025-02-14 at 9 40 19 PM" src="https://github.com/user-attachments/assets/123f4025-00c2-4ad5-93c1-705dae9f136d" /> |
 
+Again the lowest we can go in terms of frequency is 0 and that is called the **direct current (DC)**. Mathematically if we were to put this in the Fourier transform equation up above, this would produce a vector of 1's. Thus when you do the dot product between this and the signal, the result you get back is the **average of the signal** after normalization.  
+
+| Lower Bound Frequencies |
+|-------------------------|
+| <img width="791" alt="Screenshot 2025-02-15 at 10 13 47 AM" src="https://github.com/user-attachments/assets/9b2261c5-c5f1-4ede-b511-4581bfa639d5" /> |
+
+The highest frequency we can measure (potentially) is dependent on the number of points (sampling rate) we can place on it. We need at minimum two points (samples; **Nyquist frequency**) in a single oscillation of a signal to essentially reconstruct it. Anything less than this and the reconstruction of the signal will fail- known as **aliasing**. Also in practice we could technically still miss a cycle with only two samples per cycle.  
+
+| Two samples per cycle | Less than two samples per cycle (Aliasing) | Two samples per cycle but still fails |
+|-----------------------|--------------------------------------------|---------------------------------------|
+| <img width="931" alt="Screenshot 2025-02-15 at 10 22 33 AM" src="https://github.com/user-attachments/assets/3ec3ccc4-5bf6-4161-a0fb-5f9b3d602329" /> | <img width="696 " alt="Screenshot 2025-02-15 at 10 20 55 AM" src="https://github.com/user-attachments/assets/d213763d-1932-4d4d-a370-0392cf1f15b1" /> | <img width="696" alt="Screenshot 2025-02-15 at 10 21 50 AM" src="https://github.com/user-attachments/assets/92360b56-7c1f-41dd-875c-66922dd2b019" /> |
+
+### Positive and Negative Frequencies
+
+If we look at a power spectrum of the FFT, it would look something like this. We have some frequency structure we would expect but once we get above the **Nyquist frequency** we are going to get something that is a mirror image of the left side. This what to expect when you take the FFT of a **real value** (it gets more complicated when you do FFT on a complex number). We call the frequencies that go from 0 to Nyquist are called **positive frequencies**. Interestingly, the waves past Nyquist are getting slower and slower but not because they actually are- this is due to aliasing. So what we do is after we past Nyquist we start to count the Hz going down instead of going up. The only difference between left and the right is that there is **DC (0 Hz) on the left** and that does not exist on the right. 
+
+In practice people do not show the full spectrum- they don't even fully show the full positive spectrum. They just pick a value below Nyquist as a cut off that makes sense for them. ALSO, in a few disciplines they will display the plot below flipped. 
+
+| Positive and Negative Frequencies |
+|-----------------------------------|
+| <img width="641" alt="Screenshot 2025-02-15 at 10 32 38 AM" src="https://github.com/user-attachments/assets/4f09c079-e2e8-4f1e-9a17-ace5fe0f0001" /> |
+
+Why does this positive and negative part exist? Well, it turns out the amplitude of your signal gets split with half going to the positive side and the other half going into the negative side. This is a consequence of defining a real value cosine wave from complex exponentials. Remember in the FFT we are using complex sine waves (Euler's formula) to represent all of the information in a real value signal. So how do we get a real value signal from complex value numbers? We do that with this formula where we go down line by line. In the second line, the negative exponential corresponds to the positive frequencies and the positive exponential corresponds to the negative frequencies. 
 
 
+| Math Explaining Why we have Split Amplitudes |
+|----------------------------------------------|
+| <img width="663" alt="Screenshot 2025-02-15 at 10 43 01 AM" src="https://github.com/user-attachments/assets/8b90f465-2787-4ac0-93cf-1d3a945dab3f" /> |
+
+The reason our frequency vector is made up of exactly `N/2+1` is because we want to stop at the Nyquist frequency, which is the sampling rate/2 (N/2) but we need to account for the additional 0 Hz. Thus, this gives us `N/2+1`. Sometimes people in code write the following which is also correct but I don't like it: `hz = linespace( 0, srate, N)`; This line of code gets all the frequencies in the FFT but only the ones at or below Nyquist are actually interpretable. 
+
+| Explanation for `N/2+1` |
+|-------------------------|
+| <img width="674" alt="Screenshot 2025-02-15 at 10 43 44 AM" src="https://github.com/user-attachments/assets/3b873603-c2a1-41e3-ab2b-4774fda18abf" /> |
+
+### Accurate Scaling of Fourier Coefficients
+
+Below we have some code where we are creating a sine wave. If we remember the code to create a sine wave, we know that a value multiplied to it is the **amplitude**. In the code below, there is no value there thus the amplitude should be equal to one. When a bar plot is created, we see that the amplitude is **not 1** instead it is around 150- what is going on?  
+
+| Not Normalized Amplitude |
+|--------------------------|
+| <img width="651" alt="Screenshot 2025-02-15 at 11 20 43 AM" src="https://github.com/user-attachments/assets/42e8601e-62cd-4d2f-9081-8e7ad461edb2" /> |
+
+There are two reasons for this:
+
+1.`fft` is using the dot product, which is the sum of all the element wise multiplications. We need an average value of this so we divide by the number of data points in the signal.
+
+2.`fft` splits the amplitudes of the signal and puts half in the "positive frequencies" and the other half in the "negative frequencies "- thus we need to multiply the "positive frequencies" by two. 
+
+To recover the accurate units from the signal you need to use both **normalization techniques**. Quick disclaimer, you are not supposed to double the values from the frequency of 0. There is a second point to be addressed- both **scaling factors** change the y-axis but they **do not change** the shape/distribution of the spectrum. This means that if no normalization factors are used, the distribution will be the same, therefore scaling technically can be considered **optional**. So depressing!!
+
+| Normalization is Optional :( |
+|------------------------------|
+| <img width="724" alt="Screenshot 2025-02-15 at 11 36 40 AM" src="https://github.com/user-attachments/assets/6be025e1-ac85-49e3-b81c-cbede73c98fd" /> |
+
+
+
+ 
