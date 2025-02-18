@@ -353,3 +353,147 @@ set(gca,'xlim',[0 10])
 | Consequence of 'Normalizing' the DC |
 |-------------------------------------|
 | <img width="550" alt="Screenshot 2025-02-17 at 11 34 08 PM" src="https://github.com/user-attachments/assets/1eb616ad-55d7-4b3e-8ec5-b2b3403c356c" /> |
+
+### Spectral analysis of resting-state EEG
+
+We want to plot a **power spectrum** of the resting-state data. So we start by loading in some data using the `load EEGrestingState.mat`. It is always good to explore your data a bit. We can use the `whos` function in the command window to give us information about the objects in our workspace. 'eegdata' is a 1x122880 vector, which means we have time series data from one channel.
+
+Next, let's create a time vector by starting at 0 and have it be the same length as the EEG data (minus one to keep it the same size since we introduced the value 0). Now this creates a **vector of indices**. This vector as is functions to as positions or references for your data. This next equation:
+
+$`t = \frac{indices - 1}{f_{s}}`$
+
+Is how we convert the **vector of indices** into a **time vector** by dividing it by the **sampling rate**. Again the minus one in the numerator is to keep the vector the same length as the data while accounting for the added value of 0. 
+
+Next, we can plot this EEG signal by using the `plot()` function and having time on the x-axis and the signal/data on the y-axis.
+
+```
+clear
+load EEGrestingState.mat
+
+% create a time vector that starts from 0
+npnts = length(eegdata);
+time = (0:npnts-1)/srate;
+
+
+% plot the time-domain signal
+figure(13), clf
+plot(time,eegdata)
+xlabel('Time (s)'), ylabel('Voltage (\muV)')
+zoom on
+```
+
+Below we have our EEG signal going from 0 to 120 seconds- so this is squishing everything in. We can zoom into different sections of the this graph to get a better idea of what is going on. In our first zoom we see relatively normal activity. There looks to be 9 oscillations in one second, indicating alpha frequency. We can also see little spikes all over the oscillations. This high frequency activity is likely **line noise**. 
+
+
+| EEG Signal | Zooming into the data | Zooming in on noise |
+|------------|-----------------------|---------------------|
+| <img width="550" alt="Screenshot 2025-02-18 at 11 04 09 AM" src="https://github.com/user-attachments/assets/4da32835-7f18-4b5f-8a5a-2e5689cd7b9e" />  | <img width="550" alt="Screenshot 2025-02-18 at 11 06 52 AM" src="https://github.com/user-attachments/assets/51a756ec-bc4a-41e6-b5a4-1467816f959b" /> | <img width="550" alt="Screenshot 2025-02-18 at 11 08 10 AM" src="https://github.com/user-attachments/assets/31c1d4cc-7756-4e61-bd84-d76c1f49785b" /> |
+
+
+The next lines of code are creating the **vector of frequencies**- which corresponds to the amplitudes extracted from the Fourier coefficients produces by using `fft()` on a signal. This output is then **normalized** by dividing by the number of time points in the signal and multiplying it by 2. This means that the amplitudes are in the correct units as the original signal. Lastly, we can square each amplitude to obtain **power**. 
+
+
+```
+% static spectral analysis
+hz = linspace(0,srate/2,floor(npnts/2)+1);
+ampl = 2*abs(fft(eegdata)/npnts);
+powr = ampl.^2;
+
+figure(14), clf, hold on
+plot(hz,ampl(1:length(hz)),'k','linew',2)
+plot(hz,powr(1:length(hz)),'r','linew',2)
+
+xlabel('Frequency (Hz)')
+ylabel('Amplitude or power')
+legend({'Amplitude';'Power'})
+
+% Optional zoomin in
+set(gca, 'xlim', [0 30])
+```
+
+| Amplitude and Power Spectrum | Zoomed in Graph | Zooming in on low frequencies |
+|------------------------------|-----------------|-------|
+| <img width="550" alt="Screenshot 2025-02-18 at 11 26 12 AM" src="https://github.com/user-attachments/assets/64dd9654-a617-4895-b6e7-8fc52b9bc70a" /> | <img width="550" alt="Screenshot 2025-02-18 at 11 43 35 AM" src="https://github.com/user-attachments/assets/79b1f6a2-36d6-445b-81b1-e71745d1ef35" /> |  <img width="550" alt="Screenshot 2025-02-18 at 11 46 10 AM" src="https://github.com/user-attachments/assets/42a764c2-2319-4436-98b6-7e700d27ffc3" /> |
+
+
+From the graph above, there are **three prominent features** in the power spectrum. First is the 1/f, meaning that power tends to decrease with increase frequency. The second is the narrow spikes at line frequencies- the most noticeable is the one at 50 Hz but there are a few others. **Line noise** is easy to distinguish from real activity because we know at what activity it is at. The third feature is deviations from the 1/f, which we see in the lower frequencies. 
+
+In the zoomed in graph, we can see a **deviation** from the 1/f at around 10 Hz. This indicates the presence of rhythmic activity. 
+
+We can also zoom in on low frequencies. Again, we are interested in deviations from 1/f. Here it looks like there with the spike around .5 Hz. HOWEVER, most likely is that this is just showing part of the 1/f spectrum that was **filtered out** (high-pass filtered) during the preprocessing portion. 
+
+Going back to the second plot, we can visually see the difference between the **amplitude** spectrum and the **power spectrum**. Because we are squaring the amplitude values to get power- the consequence is that large values get larger while relatively smaller values do not get as large. However, in this case we get a reversal because the amplitude values are less than one. Therefore, the relative large values only get a little bit smaller while the smaller values get relatively much more smaller. Again the key difference between the amplitude and power spectrum is that the amplitude spectrum highlights subtle differences (much more noticeable deviation from 1/f) while the power spectrum  highlights the most **prominent** features of the signal. Example: the 15 Hz peak gets much much smaller as power than amplitude. Neither one is correct/incorrect or better or worse. 
+
+
+### Quantifying alpha power over the scalp
+
+We start by loading the data and then inspecting it. This is an actual EEG structure with the fields we would expect in MATLAB. What we want to do is computer the power spectrum of **each epoch separately**. Then we average the power spectrum together. The first thing we do is convert the data into 'double'. This gives us more information/precision at the cost of calculation times and data size increases. Then we want to computer the power for each channel. Let's think about exactly what this means- we know from previous examples that running `fft()` on a signal returns a vector the same size as the original signal that is comprised of complex numbers known as **Fourier Coefficients**. Thus, for our purposes this is what we want for each trial (~2 second segments) and for each channel (64 of them). What is getting `fft()` is the signal itself which are the data points (`EEG.pnts` or the second dimension of the EEG.data). Our first approach to calculate this might be to do a for loop within a for loop- this is valid and works. HOWEVER, a shortcut that we can use us also the `fft()` since it supports matrices that are split across trials just as well as vectors. Thus, we can use the function `fft(EEG.data, [], 2)`, this performs fast Fourier transform on the second dimension of the EEG data. The second argument is to limit the number of Fourier coefficients to produce, by setting it as empty it calculates all of them. After we have our Fourier coefficients for each trial, we divide by the number of time points and then multiply by two to obtain the amplitude in the correct units. Then we square the amplitudes to calculate power. Lastly, we average power across trials to end with an average power spectrum!
+
+We can then plot the power spectrum for each channel at a specified frequency (x-axis).
+
+```
+% Load the data
+clear
+load restingstate64chans.mat
+
+% convert to double-precision
+EEG.data = double(EEG.data);
+
+
+% can do it in a loop, or all at once, specifying to compute the FFT over
+% the second dimension (time)
+chanpowr = ( 2*abs( fft(EEG.data,[],2) )/EEG.pnts ).^2;
+
+% then average over trials
+chanpowr = mean(chanpowr,3);
+
+% vector of frequencies
+hz = linspace(0,EEG.srate/2,floor(EEG.pnts/2)+1);
+
+
+% do some plotting
+% plot power spectrum of all channels
+figure(15), clf
+plot(hz,chanpowr(:,1:length(hz)),'linew',2)
+xlabel('Frequency (Hz)'), ylabel('Power (\muV)')
+```
+| EEG Structure | Power Spectrum for each Channel |
+|---------------|---------------------------------|
+| <img width="441" alt="Screenshot 2025-02-18 at 12 02 10 PM" src="https://github.com/user-attachments/assets/868d0cc2-f7ca-44a7-b654-0ddf9f917d2c" /> | <img width="549" alt="Screenshot 2025-02-18 at 12 35 16 PM" src="https://github.com/user-attachments/assets/7a89bd42-a162-4c51-b0cb-26cfd25f1133" /> |
+
+It is always good to familiarize ourselves with the EEG structure. In this case, we have 64 channels (`EEG.nbchan`), 63 trials (`EEG.trials`), and 2048 data points (`pnts`). Our sampling rate, or the number of data collected every second, is 1024 (`EEG.srate`). If we remember the formula for converting an indices vector into a time vector, we divide the number of indices (subtract by 1 since we include 0) by the sampling rate- thus using this math we know that the EEG recording is slightly under 2 seconds which is confirmed in `EEG.xmax`. Our times vector is already present in the data and it is the same size as the number of data points (`pnts`). Lastly and probably the more important part- we have the `EEG.data` where we see that the dimension follow `EEG.nbchan` x `EEG.pnts` x `EEG.trials`. 
+
+For the second plot, we have the y-axis cut off at 50 power but it actually goes up to 800! Anyway, what is interesting to note is some variability but also consistency across the channels. Some channels have a lot of low frequency power. We see a pretty robust alpha peak at around 10-11 Hz, we also see that it is more prominent in some channels and less in others. Also, we can see a little peak at 20-25 Hz but only applies to like 3 channels. Now this plot is limited- it tells us that some channels have more power for the alpha peak than others but we do not know which ones!
+
+So what we can do instead is create a **topographical map**. First, we need to change the data by averaging power within the frequency band 8-12. This is because doing so will give us a more robust output (is not as influenced by noise)!
+
+We start by picking the range of values that will represent the upper and lower portion of alpha. These values are not indices- instead they have Hz units that we are interested in. What we can so is use `dsearchn` function which will give us the column numbers (indices) of where 8 and 12 Hz are located. With this information (corresponding indices to the frequencies we care about), we can extract the power values between 8 and 12 Hz and then average them.
+
+Lastly, we can use the function `topoplotIndie` to plot the distribution of alpha power across the electrodes. 
+
+```
+% boundaries in hz
+alphabounds = [ 8 12 ];
+
+% convert to indices
+freqidx = dsearchn(hz',alphabounds');
+
+
+% extract average power
+alphapower = mean(chanpowr(:,freqidx(1):freqidx(2)),2);
+
+% and plot
+figure(16), clf
+topoplotIndie(alphapower,EEG.chanlocs,'numcontour',0);
+set(gca,'clim',[0 6])
+colormap hot
+
+```
+
+| Topographical Map of Alpha |
+|----------------------------| 
+| <img width="549" alt="Screenshot 2025-02-18 at 12 49 38 PM" src="https://github.com/user-attachments/assets/639a9731-770d-4e2f-83c8-8ac2be43f67d" /> |
+
+Now this topographical map is different from what we were introduced with ERPs. Here we are plotting power (not microVolts) of the alpha frequency band across the scalp- there is no time dimension involved here at all. We can see that power is much more present in the occipital region than other regions, with the exception of the very frontal channels but that may be related to noise. 
+
+
