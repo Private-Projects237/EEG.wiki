@@ -229,4 +229,127 @@ legend({'sine1';'sine2';'sine3'})
 | <img width="550" alt="Screenshot 2025-02-14 at 5 07 39 PM" src="https://github.com/user-attachments/assets/fa21ee6e-9bbd-40fc-84cf-5003afcb9bc7" /> |
 
 
+### Positive/Negative spectrum; amplitude scaling
 
+Below we have code for a movie that shows the frequency of the sine waves get larger and larger (faster) up until the **Nyquist frequency**. On the top of the movie we will see the 'fraction of the sampling rate'- so when we get to .5 we will see that the frequencies will appear to decrease and it looks like things are slowing down. Technically, the sine waves ARE getting faster and faster- the issue is they are getting so fast that they appear to be slow because aliasing is occurring.  
+
+```
+% setup parameters
+N     = 100;
+fTime = ((1:N)-1)/N;
+whichhalf = {'negative';'positive'};
+
+% generate the plot
+figure(10), clf
+ploth = plot(fTime,ones(2,N),'linew',2);
+titleh= title('.');
+set(ploth(1),'color','b')
+set(ploth(2),'color','r','linestyle','--')
+xlabel('Time (norm.)'), ylabel('Amplitude')
+
+
+% loop over frequencies
+for fi=1:N
+
+    % create sine wave for this frequency
+    fourierSine = exp( -1i*2*pi*(fi-1).*fTime );
+
+    % update graph
+    set(ploth(1),'ydata',real(fourierSine));
+    set(ploth(2),'ydata',imag(fourierSine));
+    set(titleh,'String',[ num2str(fi/N) ' of fs (' whichhalf{(fi<N/2)+1} ')' ])
+
+    pause(.1)
+end
+
+``` 
+
+The goal of this section is to understand the logic behind the **two** normalization factors. Here we are creating a signal, a sinusoid wave with an amplitude of 2.5 and a frequency of 4. Here we are doing the **Fourier transform** in a loop (do not do this in practice), where we create a **complex sine wave (CSW)** and then take the dot product of that CSW and the original signal. This is done repeatedly to created **Fourier coefficients**, which are complex numbers. We can then extract the **magnitude** of these coefficients using the `abs()` function. We then create the **vector of frequencies** and lastly we plot this. 
+
+Now the biggest advantage of simulating data is knowing what the results should be! We have two ground truths in this signal, we have the amplitude and the frequency. Obtaining the magnitude for the frequency is the easy part but we will not be able to obtain the correct amplitude for the signal if we forget about the two normalization techniques. The first is to divide by the number of time points that makes up the original signal (this is done before using `abs()`) and then the second is multiply the magnitude by two- since Fourier transform splits the amplitude by half- with one half of the amplitude going into the positive side and the other half going into the negative side. 
+
+**HOWEVER**, we need to be mindful that while multiplying by two for the magnitude will give us the correct amplitude for almost all of the different frequency waves that make up the signal, this multiplication should **not** be done on the **direct current (DC)**. So we need to be very mindful of that. 
+
+```
+%%% The goal of this section of code is to understand the necessity and logic
+%   behind the two normalization factors that get the Fourier coefficients
+%   in the same scale as the original data.
+
+
+% create the signal
+srate  = 1000; % hz
+time   = (0:3*srate-1)/srate; % time vector in seconds
+pnts   = length(time); % number of time points
+signal = 2.5 * sin( 2*pi*4*time );
+
+
+% prepare the Fourier transform
+fourTime = (0:pnts-1)/pnts;
+fCoefs   = zeros(size(signal));
+
+for fi=1:pnts
+    % create complex sine wave and compute dot product with signal
+    csw = exp( -1i*2*pi*(fi-1)*fourTime );
+    fCoefs(fi) = sum( signal.*csw );
+end
+
+% extract amplitudes
+ampls = abs(fCoefs/pnts);
+
+ampls = 2*ampls;
+
+% compute frequencies vector
+hz = linspace(0,srate/2,floor(pnts/2)+1);
+
+figure(11), clf
+stem(hz,ampls(1:length(hz)),'ks-','linew',3,'markersize',10,'markerfacecolor','w')
+
+% make plot look a bit nicer
+set(gca,'xlim',[0 10])
+xlabel('Frequency (Hz)'), ylabel('Amplitude (a.u.)')
+```
+
+| Correct Amplitude From Two Normalization Techniques |
+|-----------------------------------------------------|
+| <img width="550" alt="Screenshot 2025-02-17 at 10 37 11 PM" src="https://github.com/user-attachments/assets/8f96caa7-add8-4ec3-bf55-39539e90e7cc" /> |
+
+
+Below we are modifying our original signal by adding each value within the signal by a specific constant. The mean of the original signal is 0. Thus, the addition of any constant to all values in the vector will result in the y-axis of the signal being shifted to the new mean. This is important because we can see that if we normalize all values within the `fft()` complex numbers vector, we will scale up the magnitude of the DC, even though it is supposed to be equal to the mean of the signal!
+
+```
+figure(12), clf
+
+% NOTE: below is the same signal with (1) small, (2) no, (3) large DC
+%       Is the amplitude spectrum accurate at 0 Hz???
+signalX1 = fft(signal+2)             / pnts;
+signalX2 = fft(signal-mean(signal))  / pnts;
+signalX3 = fft(signal+10)            / pnts;
+
+% extract amplitude properly
+amplSigX1 = [ abs(signalX1(1)) 2*abs(signalX1(2:length(hz))) ];
+amplSigX2 = [ abs(signalX2(1)) 2*abs(signalX2(2:length(hz))) ];
+amplSigX3 = [ abs(signalX3(1)) 2*abs(signalX3(2:length(hz))) ];
+
+
+% plot signals in the time domain
+subplot(211)
+plot(ifft(signalX1)*pnts,'bo-'), hold on
+plot(ifft(signalX2)*pnts,'rd-'), hold on
+plot(ifft(signalX3)*pnts,'k*-'), hold on
+xlabel('Tme (ms)'), ylabel('Amplitude')
+
+
+% plot signals in the frequency domain
+subplot(212)
+plot(hz,amplSigX1,'bo-','linew',2,'markersize',8), hold on
+plot(hz,amplSigX2,'rd-','linew',2,'markersize',8)
+plot(hz,amplSigX3,'k*-','linew',2,'markersize',8)
+
+xlabel('Frequencies (Hz)'), ylabel('Amplitude')
+legend({'original';'de-meaned';'increased mean'})
+set(gca,'xlim',[0 10])
+```
+
+| Consequence of 'Normalizing' the DC |
+|-------------------------------------|
+| <img width="550" alt="Screenshot 2025-02-17 at 11 34 08 PM" src="https://github.com/user-attachments/assets/1eb616ad-55d7-4b3e-8ec5-b2b3403c356c" /> |
