@@ -72,6 +72,35 @@ To recover the accurate units from the signal you need to use both **normalizati
 |------------------------------|
 | <img width="724" alt="Screenshot 2025-02-15 at 11 36 40 AM" src="https://github.com/user-attachments/assets/6be025e1-ac85-49e3-b81c-cbede73c98fd" /> |
 
+### The perfection of the Fourier transform
 
+The transformation from the time domain into the frequency domain is **perfect**. No information gets lost when this is done- or when we go back and forth. This goes on for 10 minutes but I don't think the specifics here are important. 
 
+### The inverse Fourier transform
+
+We will discuss the **inverse Fourier transform** which is getting back to the time domain (original signal) from the frequency domain. In the inverse Fourier transform, we start off with the complex values **Fourier Coefficients**. What we want to do is reconstruct the signal in the time domain. We start off with one Fourier coefficient (FC) in the complex plane, which is represented by phase, coordinate, distance from the origin. Now this  FC will represent frequency value 1. Now we take the FC and multiply it by a **template complex sine wave (TCSW)**- it is called that because its amplitude is set to 1 and phase is set to 0. Then we do this again with another FC that represents another frequency and multiply it to a TCSW, which corresponds to the frequency of that FC. This continues until we reach N FC. After we do this, we sum the products of the FC and TCSW, which recreates the signal!
  
+| Visualizing for inverse FFT works |
+|-----------------------------------|
+| <img width="871" alt="Screenshot 2025-02-18 at 1 05 23 PM" src="https://github.com/user-attachments/assets/07ac603e-b7ef-42bb-9200-cd15c7a7d267" /> |
+
+
+Here is pseudo code to do this. We loop over the number of frequencies and then follow with what was mentioned above. There is no dot product here, we are multiplying TCSW by a constant, the FC is a constant, and then add them all up. 
+
+| Pseudo Code |
+|-------------|
+| <img width="871" alt="Screenshot 2025-02-18 at 1 07 22 PM" src="https://github.com/user-attachments/assets/0d1b99f6-bbb5-4a49-98dc-c7070acde0a9" /> |
+
+So this tells us that we can get from the time domain to the frequency domain using the **forward Fourier transform**. Additionally, we can get from the frequency domain back to the time domain with the **inverse Fourier transform**. Both of these directions are perfect! No information gets lost doing this back and forth. So what is the point of the inverse Fourier transform? Well there are two reasons.
+
+1. To filter the data (spectral source separation)
+
+2. Decrease computation time (convolution theorem)
+
+| Two reasons to use the inverse Fourier transform |
+|--------------------------------------------------|
+| <img width="706" alt="Screenshot 2025-02-18 at 1 10 38 PM" src="https://github.com/user-attachments/assets/46102fd1-54c1-496a-9eaf-42267217d191" /> |
+
+
+
+
