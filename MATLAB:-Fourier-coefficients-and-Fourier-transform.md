@@ -496,4 +496,64 @@ colormap hot
 
 Now this topographical map is different from what we were introduced with ERPs. Here we are plotting power (not microVolts) of the alpha frequency band across the scalp- there is no time dimension involved here at all. We can see that power is much more present in the occipital region than other regions, with the exception of the very frontal channels but that may be related to noise. 
 
+### Reconstruct a signal via inverse FFT
 
+Here we start by creating a signal. We set the parameters that we care for such as the sampling rate (`srate`), the time vector (`time`), and the frequencies (`frex`). We start by creating a signal from summing several sine waves of different frequencies and amplitudes. After our signal is created, we use `fft()` to get the Fourier coefficients (FC). Now we can start working backwards.
+
+We create a new time vector called `Fouriertime`, it is the same length as the signal (`N`) and we subtract it by one since we include the value 0 into it. This Fourier time will be used to create the **template complex sine waves (TCSW)**, with an amplitude of 1 and phase of 0. These TCSW will be multiplied to each FC, one by one, and their product will all be summed together. This will be known as the `reconSignal `. 
+
+Lastly, we plot both the original signal and the constructed signal and see that they are both identical!
+
+
+```
+% define a sampling rate and time vector
+srate = 1000;
+time  = -1:1/srate:1;
+
+% frequencies
+frex = [ 3 10 5 15 35 ];
+
+
+% now loop through frequencies and create sine waves
+signal = zeros(1,length(time));
+for fi=1:length(frex)
+    signal = signal + fi * sin(2*pi*time*frex(fi));
+end
+
+% on to the ift!
+
+%%% Here you will invert the Fourier transform,
+%   by starting from Fourier coefficients and getting back into the time domain.
+
+N           = length(signal); % length of sequence
+fourierTime = (0:N-1)/N;      % "time" used for sine waves
+
+reconSignal = zeros(size(signal));
+fourierCoefs = fft(signal)/N;
+
+% loop over frequencies
+for fi=1:N
+
+    % create coefficient-modulated sine wave for this frequency
+    % Note: this is a complex sine wave without the minus sine in the exponential.
+    fourierSine = fourierCoefs(fi) * exp( 1i*2*pi*(fi-1)*fourierTime );
+
+    % continue building up signal...
+    reconSignal = reconSignal + fourierSine;
+end
+
+% note: in practice, the inverse Fourier transform should be done using:
+%reconSignal = ifft(fourierCoefs) * N;
+
+figure(17), clf
+plot(time, real(reconSignal),'.-')
+hold on
+plot(time, signal,'ro')
+zoom on % inspect the two signals
+
+legend({'reconstructed';'original'})
+```
+
+| Original and Reconstructed Signal |
+|-----------------------------------|
+|  <img width="545" alt="Screenshot 2025-02-18 at 1 48 55 PM" src="https://github.com/user-attachments/assets/9dcce9ef-475b-42aa-9211-278391a26df9" /> |
