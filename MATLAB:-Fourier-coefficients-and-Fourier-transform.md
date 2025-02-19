@@ -500,7 +500,7 @@ Now this topographical map is different from what we were introduced with ERPs. 
 
 Here we start by creating a signal. We set the parameters that we care for such as the sampling rate (`srate`), the time vector (`time`), and the frequencies (`frex`). We start by creating a signal from summing several sine waves of different frequencies and amplitudes. After our signal is created, we use `fft()` to get the Fourier coefficients (FC). Now we can start working backwards.
 
-We create a new time vector called `Fouriertime`, it is the same length as the signal (`N`) and we subtract it by one since we include the value 0 into it. This Fourier time will be used to create the **template complex sine waves (TCSW)**, with an amplitude of 1 and phase of 0. These TCSW will be multiplied to each FC, one by one, and their product will all be summed together. This will be known as the `reconSignal `. 
+We create a new time vector called `Fouriertime` (**normalized time**), it is the same length as the signal (`N`) and we subtract it by one since we include the value 0 into it. This Fourier time will be used to create the **template complex sine waves (TCSW)**, with an amplitude of 1 and phase of 0. These TCSW will be multiplied to each FC, one by one, and their product will all be summed together. This will be known as the `reconSignal `. 
 
 Lastly, we plot both the original signal and the constructed signal and see that they are both identical!
 
