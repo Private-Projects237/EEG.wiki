@@ -101,6 +101,32 @@ So this tells us that we can get from the time domain to the frequency domain us
 |--------------------------------------------------|
 | <img width="706" alt="Screenshot 2025-02-18 at 1 10 38 PM" src="https://github.com/user-attachments/assets/46102fd1-54c1-496a-9eaf-42267217d191" /> |
 
+### Frequency resolution and zero padding
 
+We have covered that the **frequency resolution** (the number of frequency points you get) corresponds with the number of **time points** in the signal- we saw that with the loop that does the dot product. We will now discuss **modifying** the resolution when we need to and that is called **zero-padding**.
+
+Here is a brief reminder that the number of sine waves with different frequencies we can construct is a product of (`N`), where `N` is the length of the signal (number of time points in the signal). We also have the reconstructed frequencies in Hz at the bottom. 
+
+| Frequency Resolution Depends on Number of Time Points |
+|-------------------------------------------------------| 
+| <img width="704" alt="Screenshot 2025-02-19 at 1 07 57 PM" src="https://github.com/user-attachments/assets/0b701ab3-a2dd-4a1a-85b3-c10882e38282" /> |
+
+The implication of this is that if you have a signal with few time points, the frequency bounds are fixed from the low end (0) and the upper limit (Nyquist frequency). We will assume for now that the signal has a **fixed sampling rate**, so all we can do is take shorter or longer segments of that signal (plot on the left). Now, what we can do is just introduce more time points into the signal (if possible), which will give us better frequency resolution (middle). We can take this to an even more extreme by making the signal even longer, which will produce very high frequency resolution (right). 
+
+| Few Time Points Across Many Frequencies | Adding More Time Points | Adding Many More Time Points |
+|-----------------------------------------|-------------------------|----|
+| <img width="591" alt="Screenshot 2025-02-19 at 1 09 58 PM" src="https://github.com/user-attachments/assets/220cfb24-d42d-4340-95f3-3b5ed2a71097" /> | <img width="591" alt="Screenshot 2025-02-19 at 1 11 45 PM" src="https://github.com/user-attachments/assets/d02c53b0-c014-42bf-bd87-b539c08ef8b4" /> | <img width="591" alt="Screenshot 2025-02-19 at 1 13 44 PM" src="https://github.com/user-attachments/assets/03d6642e-8967-4694-a64d-7e45798c05bf" /> |
+
+Now the explanation above was looking at the influence of time points on frequency resolution while keeping the sampling rate constant. However, we can mess with the sampling rate to get better frequency resolution. On the left we have our previous example of a few time points. However, if we decrease the sampling rate (**down sample**) and keep the number of time points the same, that will increase the frequency resolution (right). HOWEVER, typically you down want to decrease the sampling rate to do this- mainly cause it can mess with upcoming analyses. 
+
+| Few Time Points Across Many Frequencies |  Few Time Points Across Fewer Frequencies 
+|-----------------------------------------|----------|
+| <img width="591" alt="Screenshot 2025-02-19 at 1 27 20 PM" src="https://github.com/user-attachments/assets/0266c58c-fb83-4301-b334-b221152f1a90" /> | <img width="591" alt="Screenshot 2025-02-19 at 1 28 50 PM" src="https://github.com/user-attachments/assets/b547439f-4b36-4b14-8b26-dc2966af9a63" /> |
+
+So what can we do if we want to have more frequencies between 0 and Nyquist? Specifically you want better frequency resolution but not for all the frequencies, just for some of interest (like those in the middle). What we can do is a procedure called **zero-padding**- this introduces a bunch of zeros at the end of the signal- so down below, the original signal had 20 time points and the one below has 40 times points- thus the one in the bottom will have two times better frequency resolution, which will be useful when we use the Fourier transform on it. 
+
+| Zero Padding |
+|--------------|
+| <img width="591" alt="Screenshot 2025-02-19 at 1 35 56 PM" src="https://github.com/user-attachments/assets/d06d6e24-ab0c-4363-b790-cde0fe25ef6f" /> | 
 
 
