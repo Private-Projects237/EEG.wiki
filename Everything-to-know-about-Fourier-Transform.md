@@ -123,10 +123,73 @@ Now the explanation above was looking at the influence of time points on frequen
 |-----------------------------------------|----------|
 | <img width="591" alt="Screenshot 2025-02-19 at 1 27 20 PM" src="https://github.com/user-attachments/assets/0266c58c-fb83-4301-b334-b221152f1a90" /> | <img width="591" alt="Screenshot 2025-02-19 at 1 28 50 PM" src="https://github.com/user-attachments/assets/b547439f-4b36-4b14-8b26-dc2966af9a63" /> |
 
-So what can we do if we want to have more frequencies between 0 and Nyquist? Specifically you want better frequency resolution but not for all the frequencies, just for some of interest (like those in the middle). What we can do is a procedure called **zero-padding**- this introduces a bunch of zeros at the end of the signal- so down below, the original signal had 20 time points and the one below has 40 times points- thus the one in the bottom will have two times better frequency resolution, which will be useful when we use the Fourier transform on it. 
+So what can we do if we want to have more frequencies between 0 and Nyquist? Specifically you want better frequency resolution but not for all the frequencies, just for some of interest (like those in the middle). What we can do is a procedure called **zero-padding**- this introduces a bunch of zeros at the end of the signal- so down below, the original signal had 20 time points and the one below has 40 times points- thus the one in the bottom will have two times better frequency resolution, which will be useful when we use the Fourier transform on it. We don't do this manually- it's done within `fft()`. We add zeros since they add 'nothing' to the data.
 
 | Zero Padding |
 |--------------|
 | <img width="591" alt="Screenshot 2025-02-19 at 1 35 56 PM" src="https://github.com/user-attachments/assets/d06d6e24-ab0c-4363-b790-cde0fe25ef6f" /> | 
 
+Why use the zero-padding? Here are three reasons. The first is to obtain a specific frequency in the Fourier transform. Adding more zeros at the end gives better resolution (more sine waves can be constructed) for the lower/mid frequencies. Another is to smooth the spectral graphs- so its cosmetic. Another is **convolution**- take the FFT if two time series and then multiply them in the frequency domain.
+
+| 3 Reasons to Zero-pad |
+|-----------------------|
+| <img width="635" alt="Screenshot 2025-02-19 at 2 34 08 PM" src="https://github.com/user-attachments/assets/bb8b84cc-d0a6-4bab-b840-3ae0136f0a1c" /> |
+
+
+### Estimation errors and Fourier coefficients
+
+It was discussed multiple times that the Fourier transform is perfect and no information is lost- so why would we discuss **estimation errors**? We get noise from the equipment we use and other stuff that gets into our data. Thus, this is important since these noise introduced into the signal can make the **Fourier coefficients uncertain**.
+
+Here we have a graph displaying Fourier coefficients. We first start by stating that phase (angle) is independent of amplitude. This makes sense. The only exception is if the amplitude is 0- in that scenario the phase is basically undefined. 
+
+| Phase is Independent of Amplitude |
+|-----------------------------------|
+| ![Screenshot 2025-02-20 at 8 11 26 PM](https://github.com/user-attachments/assets/4b6d813d-ceec-47f0-a23f-4a3a88872d46) |
+
+Now let's do an experiment where we have a stimulus and then we are getting the power of that trial and this is done 100 times- so we get 100 different Fourier coefficients and then compare their variance. The uncertainty of where the true underlying Fourier coefficient, we can be confident that it is somewhere in the circle area below. We call it the **cloud of uncertainty**, again this is not coming from the fft but from the noise in the signal. The point here is that when the amplitude is **large**, there is **less uncertainty** of what the **phase** is. However, on the right we see that for a small amplitude, the cloud of uncertainty covers all regions around the origin, which means we can't estimate the phase accurately. 
+
+
+| Amplitude Moderates the Certainty of the Phase in Noisy Data |
+|--------------------------------------------------------------|
+| ![Screenshot 2025-02-20 at 8 22 50 PM](https://github.com/user-attachments/assets/7ef5714f-bdf6-4ca4-88e6-a54a4ecf9fb1) |
+
+
+### Signal nonstationaries
+
+The `fft()` is pretty robust in terms of what the signal looks like. However, this does not seem to hold up well if the signal is **not stationary**. Here we have a definition of what stationary means, but it is hard to interpret since there is some ambiguity in it. One is the statistical characteristics (descriptives), the other is what **significantly** means and the third is time, like what time windows we used. This is purposely left ambiguous since this is something more intuitive. 
+
+| FFT Results are Only Good if the Signal is Stationary | Stationary Definition |
+|-------------------------------------------------------|-----------------------|
+| ![Screenshot 2025-02-20 at 8 27 11 PM](https://github.com/user-attachments/assets/5d6232fc-a6f6-4e52-a28b-fd7592122111) | ![Screenshot 2025-02-20 at 8 28 46 PM](https://github.com/user-attachments/assets/60a149c0-6dbd-49a1-9def-d08b099cad6c) |
+
+
+Here are some examples (non-exhaustive) of descriptives that we could calculate from our data. We have central tendency (means, median), dispersion (variance), spectrum (features of the frequency domain), and multivariate (covariance).
+
+| Descriptive Statistics to Ground Stationary Def |
+|-------------------------------------------------|
+| ![Screenshot 2025-02-20 at 8 31 31 PM](https://github.com/user-attachments/assets/7ab7fe86-aef8-4a09-ac7c-4992599307c4) |
+
+Below we have a signal (white noise)- the mean of different time windows in the signal, would they be the same? Yes they would be the same/similar. Therefore, we can say that since the mean is the same at different time windows, that it is **stationary**. Now on the right we have the cumulative sum of white noise, which makes it look more messy and biological. Now let's repeat the same idea of calculating the mean at different time windows. In this case it is easy to see that it will not- the mean at the very bottom peak will be different than that of the highest part of the peak. Therefore we would call this mean **non stationary**. Again we are not gonna run stats on this- this is more for us to have an intuitive understanding of our data. Also, this is an expected issue in our real data- and analysis like **time series data** were invented to get around this problem. 
+
+| White Noise Signal | Cumulative White Noise Signal |
+|--------------------|-------------------------------|
+| ![Screenshot 2025-02-20 at 8 33 16 PM](https://github.com/user-attachments/assets/9b2511a6-1829-49d9-81a3-41eee0768fb2) |
+![Screenshot 2025-02-20 at 8 35 00 PM](https://github.com/user-attachments/assets/cb62a36d-c67c-4c44-98e0-d200962c54b7) |
+
+
+
+| Take home message from this |
+|-----------------------------|
+![Screenshot 2025-02-20 at 8 36 46 PM](https://github.com/user-attachments/assets/d73acbf4-9063-401c-8cbb-5626443cae6e)
+
+
+Below we have examples of signals that have different aspects of them as stationary and not stationary. Things are complicated- especially since sometimes in a specific time window it is stationary, but in others it is not. 
+
+| Different Features of Stationary |
+|----------------------------------|
+| ![Screenshot 2025-02-20 at 8 37 26 PM](https://github.com/user-attachments/assets/1792a24e-f4c9-4105-a0c4-1405b04627a4) |
+
+Why spend time on this? Well because most brain activity is **non-stationary**. So this is something to be aware of and then maybe hint at switching to better approaches to better model the brain activity? Anyway, this is very good to know as a **limitation** from our results of the Fourier transform. This is a primary motivation to move to **time frequency analyses**.
+
+ 
 
