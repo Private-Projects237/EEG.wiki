@@ -191,5 +191,32 @@ Below we have examples of signals that have different aspects of them as station
 
 Why spend time on this? Well because most brain activity is **non-stationary**. So this is something to be aware of and then maybe hint at switching to better approaches to better model the brain activity? Anyway, this is very good to know as a **limitation** from our results of the Fourier transform. This is a primary motivation to move to **time frequency analyses**.
 
- 
+
+### Welch's method for smooth spectral decomposition
+
+Welch's method is a good approach to deal with non-stationary signals- it basically smooths out the power spectrum. In the Full FFT- which is to do one Fourier transform over the entirety of the signal, this returns the power spectrum. We see that there are peaks at different frequencies (ex: 40-50 Hz aka gamma), however, just by looking at the power spectrum, we do not know **where** this feature occurs in the signal- like is it present throughout the signal, concentrated in one time period, or are there bursts occurring? Now for Welch's method, we isolate a little piece of the data- like 2000 milliseconds, and then run like an FFT on it with a tapered end- so the data points near the edges become zero. Now we do this again in another time window- same size as the previous- but it overlaps with the previous window (in this example at 50%). Again, we do like an FFT and then we taper the ends for the information at the edges turn into zero. We do this until we get through the full signal, have power spectrums for each time-window and then we **average** all the power spectrum together. 
+
+| Full FFT | Welch's Method |
+|----------|----------------|
+![Screenshot 2025-02-21 at 2 06 20 PM](https://github.com/user-attachments/assets/d0da7812-ac65-4201-a8ee-c3a7551424a9) |![Screenshot 2025-02-21 at 2 10 04 PM](https://github.com/user-attachments/assets/655f9898-9248-4bd8-90a5-e870a357898c) |
+
+
+Here we have an overlap of the power spectrum result from full FFT and Welch's method. We can see they look very similar but Welch's is much smoother. 
+
+| Welch vs Full FFT|
+|------------------|
+| ![Screenshot 2025-02-21 at 2 10 58 PM](https://github.com/user-attachments/assets/130eabad-db8e-430e-84a0-dc64a01867bb) |
+
+Here we are going to talk about tapers. We are using Hann's taper here but there are many more- this one looks pretty Gaussian. The taper keeps the amplitude in the middle the same but the information near the ends get minimize. This is done to remove **edge effects**, which tends to function as noise. We are, however, attenuating valid signal information when we do this- but this gets overcome when we just another time window that overlaps with the previous segment. 
+
+| Tapering the Signal|
+|--------------------|
+| ![Screenshot 2025-02-21 at 2 12 09 PM](https://github.com/user-attachments/assets/c16b5b20-fab5-4bdf-82cd-48857edff6bf) |
+
+
+The full FFT is sensitive to noise and non-stationary signal. However, these problems are not really present when using Welch's method. So that makes this approach pretty desirable, especially since EEG data tends to be noisy and also non stationary in some regions. However, the full FFT does have **maximal spectral precision**, mainly becomes more data points are present in the signal when running the fft. With Welch's method, we are only taking small snippets of the signal, so the spectral resolution is much lower. However, this may not matter if the frequencies we are interested in are not that high. But a disadvantage of **both** of these methods is that we do not have temporal dynamics- meaning we do not know when in time sinusoid waves of certain frequencies were present or not. 
+
+| Pros and Cons of FFT and Welch's Method |
+|----------------------------------------
+| ![Screenshot 2025-02-21 at 2 15 44 PM](https://github.com/user-attachments/assets/7cb97b82-5a8a-4085-81bb-0258ba06ff4c) |
 
