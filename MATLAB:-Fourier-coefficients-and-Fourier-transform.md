@@ -679,3 +679,181 @@ In the bottom graph we can see the effect of zero padding on the frequency resol
 |--------------------------------------------------------------|
 | <img width="558" alt="Screenshot 2025-02-20 at 7 50 21 PM" src="https://github.com/user-attachments/assets/c91a380a-4a41-4116-b9c8-a945ccaea3de" /> |
 
+
+### Examples of sharp nonstationaries on power spectra
+
+We start by setting our parameters to create sine waves. These parameters are the sampling rate (`srate`), the time vector (`t`), the length of the time vector/signal (`n`), amplitudes (`a`), and the frequencies (`f`). The line of code to create 'timechunks' is essentially a vector that is the length as the number of amplitudes + 1, that starts at 1 and ends at the length of the signal. Thus it goes up by values that get it from 1 to 10001 in 5 steps. 
+
+We are essentially using 'timechunks' to set locations in the signal that we will construct where we expect the sine wave to change dramatically, such as increasing/decreasing in amplitude and/or increasing/decreasing in frequency. We then obtain the Fourier coefficients of this **nonstationary** signal and plot both the creating signal and its power spectrum. 
+
+Making sense of the power spectra becomes **very difficulty** when there are sharp-nonstationary signals. 
+
+```
+% simulation parameters
+srate = 1000;
+t = 0:1/srate:10;
+n = length(t);
+
+a = [10 2 5 8];
+f = [3 1 6 12];
+
+timechunks = round(linspace(1,n,length(a)+1));
+
+signal = 0;
+for i=1:length(a)
+    signal = cat(2,signal,a(i)* sin(2*pi*f(i)*t(timechunks(i):timechunks(i+1)-1) ));
+end
+
+signalX = fft(signal)/n;
+hz = linspace(0,srate/2,floor(n/2)+1);
+
+figure(20), clf
+subplot(211)
+plot(t,signal)
+xlabel('Time'), ylabel('amplitude')
+
+subplot(212)
+plot(hz,2*abs(signalX(1:length(hz))),'s-','markerface','k')
+xlabel('Frequency (Hz)'), ylabel('amplitude')
+set(gca,'xlim',[0 20])
+```
+
+In the graph below, we can see the signal that we created in the time domain (top) and how that is reflected in the amplitude spectrum. Visually the amplitudes do not seem to correspond with that of the original signals. 
+
+Imagine we saw the frequency domain activity and not the original signal and we had to think about what the original signal looked like. I would have said a sine wave that was consistent in which it was made up of a few dominant frequencies along with some broad noise. However, we clearly see that the original does not look like that. Additionally, we see that there are some amplitudes in frequencies near to the frequencies that exist in our data, and this is a consequence of the transient movement. 
+
+| Time and Frequency Domain |
+|---------------------------|
+|  <img width="558" alt="Screenshot 2025-02-20 at 9 06 34 PM" src="https://github.com/user-attachments/assets/ef5edb44-92f9-46e7-8d22-22cabec6789b" /> |
+
+Here we have another example where we have a massive shift in amplitude in the signal. We start by creating 'x', which is basically a vector of many 0's followed by many 1's. A sine wave is then added to this signal. We already know that adding constants to a signal increases/decreases the mean- thus we will expect a signal where for the first half it will have a mean of 0 and then in the second half go up and have a mean of 1- so it shifts upwards. 
+
+
+```
+x = (linspace(0,1,n)>.5)+0; % +0 converts from boolean to number
+
+% uncommenting this line shows that nonstationarities
+% do not prevent stationary signals from being easily observed
+x = x + .08*sin(2*pi*6*t);
+
+% plot
+figure(21), clf
+subplot(211)
+plot(t,x)
+set(gca,'ylim',[-.1 1.1])
+xlabel('Time (s.)'), ylabel('Amplitude (a.u.)')
+
+subplot(212)
+xX = fft(x)/n;
+plot(hz,2*abs(xX(1:length(hz))))
+set(gca,'xlim',[0 20],'ylim',[0 .1])
+xlabel('Frequency (Hz)'), ylabel('Amplitude (a.u.)')
+```
+
+Below we have an oscillating signal where at the midpoint the amplitude of the signal is shifted up. Notice that looking at the time down- and at the underlying code for the sinusoid wave, that it's frequency is fixed to the value 6. However in the amplitude spectrum- we see that while there is a peak for the 6 Hz, we also have this large amplitude for the lower frequencies- it looks like someone introduced 1/f noise into the data. This is because that's how `fft()` captures a 'step' in the data. Overall we can still recover the amplitude of the sine wave we are interested in but still the rest of the stuff is just noise. The point of this is that `fft()` works very well when the signals are **stationary** and weird stuff occurs when it is not. 
+
+| Drastic shift in Amplitude |
+|----------------------------|
+| <img width="558" alt="Screenshot 2025-02-20 at 9 22 38 PM" src="https://github.com/user-attachments/assets/6f9bc363-c862-4c39-bb78-1e70336ec69a" /> |
+
+
+### Examples of smooth non stationarities on power spectra 
+
+
+For this next section we are creating two sine waves with the same parameters we use to create sine waves. What diffentiates these sine waves is how we go about create amplitude vector (`ampl1` and `ampl2`). For the former, we use the `linespace()` function to basically create a vector that increases from 1 to 10 in small increments. The **dot product** between this amplitude vector and a sin wave is then computed. What does this do? Well essentially it changes the amplitude of the sine wave over time, by going from smaller to larger. The second sine wave does not have this- it is **stationary**. We then use `fft()` to calculate the Fourier coefficients and plot both signals and their amplitude spectrum. 
+
+
+```
+srate = 1000;
+t = 0:1/srate:10;
+n = length(t);
+f = 3; % frequency in Hz
+
+% sine wave with time-increasing amplitude
+ampl1 = linspace(1,10,n);
+% ampl1 = abs(interp1(linspace(t(1),t(end),10),10*rand(1,10),t,'spline'));
+ampl2 = mean(ampl1);
+
+signal1 = ampl1 .* sin(2*pi*f*t);
+signal2 = ampl2 .* sin(2*pi*f*t);
+
+
+% obtain Fourier coefficients and Hz vector
+signal1X = fft( signal1 )/n;
+signal2X = fft( signal2 )/n;
+hz = linspace(0,srate,n);
+
+figure(22), clf
+subplot(211)
+plot(t,signal2,'r','linew',2), hold on
+plot(t,signal1,'b' ,'linew',2)
+xlabel('Time'), ylabel('amplitude')
+
+subplot(212)
+plot(hz,2*abs(signal2X(1:length(hz))),'ro-','markerface','r','linew',2)
+hold on
+plot(hz,2*abs(signal1X),'bs-','markerface','b','linew',2) % Changed to blue
+
+xlabel('Frequency (Hz)'), ylabel('amplitude')
+set(gca,'xlim',[1 7])
+legend({'Stationary';'Non-stationary'})
+
+```
+
+Here we can see the two signals with created- with one increase in amplitude over time (blue) and the other being stationary (red). When plotting amplitudes of their frequencies, we see that for the most part they look similar. There really is no way to determine from the frequency domain that the original signal has an increasing amplitude! Instead the reported amplitude just becomes an average of the amplitude over time. With the addition of some noise in the frequencies near it. 
+
+
+
+| Amplitude Spectrum and Stationary and Nonstationary Amplitudes |
+|----------------------------------------------------------------|
+| <img width="558" alt="Screenshot 2025-02-20 at 10 38 31 PM" src="https://github.com/user-attachments/assets/03d6702c-da46-46e7-acc1-de43d28b6987" /> |
+
+
+The plot below is identical to the one above except it is now more zoomed in on the frequency domain. There is a huge **limitation** to using line graphs, and that's that it assumes or represents nearby frequencies to also having amplitudes that does not exist in the actual data! For example, in the time domain we see there is only one amplitude corresponding with one frequency for the amplitude stationary signal. However, in the frequency domain, we see that amplitude 2.95 has a frequency of almost 3. Honestly, this looks really small to me to make a difference but it just might in some type of analysis. However, in real data this doesn't matter that much because we will tend to have higher frequency resolution. 
+
+| Limitations of line plots on Power Spectra |
+|--------------------------------------------|
+|  <img width="558" alt="Screenshot 2025-02-20 at 10 58 16 PM" src="https://github.com/user-attachments/assets/0aa7c78b-ab3e-48e9-ad5d-7cd2d341c786" /> |
+
+
+Now we are going to create **frequency nonstationaries**. There is a formula for creating these types of signals, which we are doing here. So what is going to happen is that 'signal1' is going to have a time varying frequency from 2 Hz up to 10 Hz and 'signal2' is going to be stationary with a frequency in the middle of those two, aka 6 Hz. 
+
+
+```
+
+f  = [2 10];
+ff = linspace(f(1),mean(f),n);
+signal1 = sin(2*pi.*ff.*t);
+signal2 = sin(2*pi.*mean(ff).*t);
+
+
+signal1X = fft(signal1)/n;
+signal2X = fft(signal2)/n;
+hz = linspace(0,srate/2,floor(n/2));
+
+figure(23), clf
+
+subplot(211)
+plot(t,signal1), hold on
+plot(t,signal2,'r')
+xlabel('Time'), ylabel('amplitude')
+set(gca,'ylim',[-1.1 1.1])
+
+subplot(212)
+plot(hz,2*abs(signal1X(1:length(hz))),'.-'), hold on
+plot(hz,2*abs(signal2X(1:length(hz))),'r.-')
+xlabel('Frequency (Hz)'), ylabel('amplitude')
+set(gca,'xlim',[0 20])
+```
+
+So we see for the stationary signal we have one large peak at 6 Hz, which is to be expected. For the second wave, what we expect is for the frequency to start slow and then it starts to get faster and faster. Looking at the frequency domain, we see that this is emulated there, with a flat amplitude corresponding to a sine wave that is increasing in frequency up to a certain point. What is interesting is that the **amplitude is considerably** lower about what it should be. Since there are several frequencies that are present for such a brief time, the less accurate the amplitude will become in the frequency domain. 
+
+
+| Stationary and Nonstationary frequency wave|
+|--------------------------------------------|
+| <img width="558" alt="Screenshot 2025-02-20 at 11 23 06 PM" src="https://github.com/user-attachments/assets/34447c6c-570c-4304-aeb1-0e7140445a54" /> |
+
+
+Now we will discuss rhytmic non
+
+
