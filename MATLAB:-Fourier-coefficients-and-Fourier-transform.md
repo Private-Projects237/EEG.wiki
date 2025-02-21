@@ -854,6 +854,66 @@ So we see for the stationary signal we have one large peak at 6 Hz, which is to 
 | <img width="558" alt="Screenshot 2025-02-20 at 11 23 06 PM" src="https://github.com/user-attachments/assets/34447c6c-570c-4304-aeb1-0e7140445a54" /> |
 
 
-Now we will discuss rhytmic non
+Now we will discuss **rhythmic non-sinusoidal** time series signals. Rhythmic means there are oscillations that are occurring across time but their are not sinusoidal because the curves that are being made are not smooth like typical sinusoid waves. Instead, there are **harmonic components** in the signal that prevent this. 
+
+
+
+```
+% parameters
+srate = 1000;
+time  = (0:srate*6-1)/srate;
+npnts = length(time);
+hz = linspace(0,srate,npnts);
+
+% various mildly interesting signals to test
+signal = detrend( sin( cos(2*pi*time)-1 ) );
+signal = sin( cos(2*pi*time) + time );
+signal = detrend( cos( sin(2*pi*time).^4 ) );
+
+
+% plot!
+figure(24), clf
+
+% time domain
+subplot(211)
+plot(time,signal,'k','linew',3)
+xlabel('Time (s)')
+
+% frequency domain
+subplot(212)
+plot(hz,abs(fft(signal)),'k','linew',3)
+set(gca,'xlim',[0 20])
+xlabel('Frequency (Hz)')
+ylabel('Amplitude (a.u.)')
+```
+
+Below we have some plots of rhythmic non-sinusoidal signals. We can see that they are rhythmics because they are oscillating- aka going up and down over time, however, we see that something about them seems off- they are not smooth or curved. Additionally, they have an interesting spectral property, where there is a large spike at a lower frequency and then an integer later or so there is a smaller spike and then again another integer another spike that is smaller than the previous one. These are known as **harmonics**. Also, the y-axis says **(a.u.)**, which means **arbitrary units**- this means that this was **not normalized** so they should ignore the values and just focus on the distribution. 
+
+
+| Rhythmic non-sinusoidal 1 | Rhythmic non-sinusoidal 2 | Rhythmic non-sinusoidal 3 |
+|---------------------------|---------------------------|---------------------------|
+| <img width="558" alt="Screenshot 2025-02-21 at 1 52 59 PM" src="https://github.com/user-attachments/assets/19da3cbc-32fa-4c51-b76a-dba520a67610" />| <img width="558" alt="Screenshot 2025-02-21 at 1 53 46 PM" src="https://github.com/user-attachments/assets/a7a3918a-ac02-4fff-9b69-8cd5a0d5d318" /> |  <img width="558" alt="Screenshot 2025-02-21 at 1 55 14 PM" src="https://github.com/user-attachments/assets/63af8b61-8cf3-482e-95aa-9b66d6ea2911" /> |
+
+Here we have an overlap of the power spectrum result from full FFT and Welch's method. We can see they look very similar but Welch's is much smoother. 
+
+| Welch vs Full FFT|
+|------------------|
+| ![Screenshot 2025-02-21 at 2 10 58 PM](https://github.com/user-attachments/assets/130eabad-db8e-430e-84a0-dc64a01867bb) |
+
+Here we are going to talk about tapers. We are using Hann's taper here but there are many more- this one looks pretty Gaussian. The taper keeps the amplitude in the middle the same but the information near the ends get minimize. This is done to remove **edge effects**, which tends to function as noise. We are, however, attenuating valid signal information when we do this- but this gets overcome when we just another time window that overlaps with the previous segment. 
+
+| Tapering the Signal|
+|--------------------|
+| ![Screenshot 2025-02-21 at 2 12 09 PM](https://github.com/user-attachments/assets/c16b5b20-fab5-4bdf-82cd-48857edff6bf) |
+
+
+The full FFT is sensitive to noise and non-stationary signal. However, these problems are not really present when using Welch's method. So that makes this approach pretty desirable, especially since EEG data tends to be noisy and also non stationary in some regions. However, the full FFT does have **maximal spectral precision**, mainly becomes more data points are present in the signal when running the fft. With Welch's method, we are only taking small snippets of the signal, so the spectral resolution is much lower. However, this may not matter if the frequencies we are interested in are not that high. But a disadvantage of **both** of these methods is that we do not have temporal dynamics- meaning we do not know when in time sinusoid waves of certain frequencies were present or not. 
+
+| Pros and Cons of FFT and Welch's Method |
+|----------------------------------------
+| ![Screenshot 2025-02-21 at 2 15 44 PM](https://github.com/user-attachments/assets/7cb97b82-5a8a-4085-81bb-0258ba06ff4c) |
+
+
+
 
 
