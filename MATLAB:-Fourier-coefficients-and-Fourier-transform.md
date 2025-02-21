@@ -557,3 +557,125 @@ legend({'reconstructed';'original'})
 | Original and Reconstructed Signal |
 |-----------------------------------|
 |  <img width="545" alt="Screenshot 2025-02-18 at 1 48 55 PM" src="https://github.com/user-attachments/assets/9dcce9ef-475b-42aa-9211-278391a26df9" /> |
+
+
+### Frequency resolution and zero padding
+
+The following code creates a single graph that embeds three different types of sine waves together. I found this confusing so instead I gave each one their own graph.
+
+
+```
+% temporal parameters
+srates  = [100 100 1000];
+timedur = [  1  10    1];
+
+
+freq    =     5; % in Hz
+colors  = 'kmb';
+symbols = 'op.';
+
+
+figure(18), clf
+legendText = cell(size(timedur));
+for parami=1:length(colors)
+
+    % define sampling rate in this round
+    srate = srates(parami); % in Hz
+
+    % define time
+    time = -1:1/srate:timedur(parami);
+
+    % create signal (Morlet wavelet)
+    signal = cos(2*pi*freq.*time) .* exp( (-time.^2) / .05 );
+
+    % compute FFT and normalize
+    signalX = fft(signal)/length(signal); % This actually does NOT matter at all
+    signalX = signalX./max(signalX); % Forces amplitude to be 1 no matter what
+
+    % define vector of frequencies in Hz
+    hz = linspace(0,srate/2,floor(length(signal)/2)+1);
+
+
+    % plot time-domain signal
+    subplot(211)
+    plot(time,signal,[colors(parami) symbols(parami) '-'],'markersize',10,'markerface',colors(parami)), hold on
+    set(gca,'xlim',[-1 1])
+    xlabel('Time (s)'), ylabel('Amplitude')
+    title('Time domain')
+
+    % plot frequency-domain signal
+    subplot(212), hold on
+    plot(hz, abs(signalX(1:length(hz))),[colors(parami) symbols(parami) '-'],'markersize',10,'markerface',colors(parami))
+    xlabel('Frequency (Hz)'), ylabel('Amplitude')
+    title('Frequency domain')
+
+    legendText{parami} = [ 'srate=' num2str(srates(parami)) ', N=' num2str(timedur(parami)+1) 's' ];
+end
+
+legend(legendText)
+zoom
+```
+
+Below we have three graphs- each representing temporal (time domain) and frequency resolution at different sampling rates and time points. Quick review- the **sampling rate** is how many data points are collected every second and **time points** are how much data was used to create the segment that `fft()` was used on. Another important thing to mention, the higher the sampling rate, the wider range of frequencies become available due to the **Nyquist frequency**. 
+
+Let's start by first identifying the condition that has the best **temporal resolution**, which means which plot provides the most data points in the time domain. This is pretty straight forward and it will be the plot with the highest sampling rate since it is collecting more data points every second compared to signals with lower sampling rates.
+
+The next question is a bit tricky, which plot contains the best **frequency resolution**? At first instinct we might save plot 3 because it has the largest sampling rate, which would make us believe more data points taken in one second will lead to more data in the frequency domain. However, this is **not** the case. The higher the sampling rate is, the broader the frequency spectrum must be due to Nyquist frequency. Below we see that the x-axis (frequency) for the plots with a sampling rate of 100 ends at frequency 50. However, the plot with a sampling rate of 1000 ends at frequency 500- thus spreading out the data points in the frequency domain. However, **time** or duration of segment plays a very interesting role here. The longer the segment- the more data points are introduced into the signal which forces more data points to be available in the frequency domain. Thus, we see below the signal that is 10 seconds long has much better frequency resolution due to the more data points available!
+
+
+| 100 srate and 2 sec | 100 srate and 10 sec | 1000 srate and 2 sec |
+|---------------------|----------------------|----------------------|
+| <img width="558" alt="Screenshot 2025-02-20 at 6 57 43 PM" src="https://github.com/user-attachments/assets/6babfb76-6502-4401-b444-02b67e756410" /> |  <img width="558" alt="Screenshot 2025-02-20 at 6 58 50 PM" src="https://github.com/user-attachments/assets/e0f771cc-bac6-44f1-bb62-2ebdff79a8a3" /> |  <img width="558" alt="Screenshot 2025-02-20 at 6 59 36 PM" src="https://github.com/user-attachments/assets/a75759ec-c1b2-4590-a3a5-131b78356a23" />  |
+
+
+The second part of this code teaches us how to do **zero-padding**. Continuing from what we learned above- introducing more time points into the signal will produce higher frequency resolution in the frequency domain. We can accomplish this in two ways- one is by making the segments longer, which adds more time points into the signal. The other is by adding zeros at the end of the signal, which basically makes the signal longer by adding more time points, which will increase the frequency resolution for the range of frequencies that come before the zeros. 
+
+
+In the code below, we are creating a signal that when plotted has very poor frequency resolution. This is because there are 14 values in the signal ('signal'). We then run `fft()` on this signal to calculate the Fourier coefficients, however, this time we are making use of the second argument within `fft()`, which when used correctly will introduce zeros to the end of the signal. The way this parameter works is by setting how long the frequency range will be. If set to a value less than the signal, then only part of the signal will be used for the fft. However, if we use a value larger than the length of the signal, then that difference corresponds to the number of zeros added.
+
+Therefore, we see that 'signalX2' had 10 zeros added to it and 'signalX3' had 100 zeros added to it. Also to clarify, 'signalX', 'signalX2', and 'signalX3' are Fourier coefficients. Now then, we then use `ifft()` on the Fourier coefficients to convert that information to the time domain. This makes sense, since adding zeros to a signal only works in that signals frequency domain- thus after this is done it must be converted back into the time domain. 
+
+
+
+```
+figure(19), clf
+
+signal  = [ 1 0 1 2 -3 1 2 0 -3 0 -1 2 1 -1];
+
+% compute the FFT of the same signal with different DC offsets
+signalX1 = fft(signal,length(signal))     / length(signal);
+signalX2 = fft(signal,length(signal)+10)  / length(signal);
+signalX3 = fft(signal,length(signal)+100) / length(signal);% zero-pad to 100 plus length of signal!
+
+% define frequencies vector
+frex1 = linspace( 0, .5, floor(length(signalX1)/2)+1 );
+frex2 = linspace( 0, .5, floor(length(signalX2)/2)+1 );
+frex3 = linspace( 0, .5, floor(length(signalX3)/2)+1 );
+
+
+% plot signals in the time domain
+subplot(211)
+plot(ifft(signalX1)*length(signal),'bo-'), hold on
+plot(ifft(signalX2)*length(signal),'rd-'), hold on
+plot(ifft(signalX3)*length(signal),'k*-'), hold on
+xlabel('Time points (arb. units)')
+
+% plot signals in the frequency domain
+subplot(212)
+plot(frex1,2*abs(signalX1(1:length(frex1))),'bo-'), hold on
+plot(frex2,2*abs(signalX2(1:length(frex2))),'rd-')
+plot(frex3,2*abs(signalX3(1:length(frex3))),'k*-')
+
+xlabel('Normalized frequency units'), ylabel('Amplitude')
+legend({'"Native" N';'N+10';'N+100'})
+```
+
+Here we can see the effect of adding zeros to this signal. Starting with the time domain- the inclusion of the zeros **increases the length of the signal**. It's hard to tell with the graph below but there are three signals embedded on top of each other- the first is the same signal that stops exactly at 14 time points, another (red dots) that stops at 20 something time points, and the last one that stop near 115 time points. All of those additional time points are just 0's. 
+
+In the bottom graph we can see the effect of zero padding on the frequency resolution. We see that the more zeros added that the better and more curvy the graph becomes to look. However, there is a consequence to adding too many zeros, which is clearly seen in .4 for the normalized frequency units. The curves of the red and black should be following that of the blue, but instead it just decided to go down in amplitude. Additionally we see distortion in the zero padded frequency signals at 0.35. Thus we need to be mindful to not add too many because sometimes they introduce noise into the data rather than make it clearer. 
+
+
+| Zero Padding to Increase Frequency Resolution + Consequences |
+|--------------------------------------------------------------|
+| <img width="558" alt="Screenshot 2025-02-20 at 7 50 21 PM" src="https://github.com/user-attachments/assets/c91a380a-4a41-4116-b9c8-a945ccaea3de" /> |
+
