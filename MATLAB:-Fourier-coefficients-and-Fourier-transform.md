@@ -894,26 +894,82 @@ Below we have some plots of rhythmic non-sinusoidal signals. We can see that the
 |---------------------------|---------------------------|---------------------------|
 | <img width="558" alt="Screenshot 2025-02-21 at 1 52 59 PM" src="https://github.com/user-attachments/assets/19da3cbc-32fa-4c51-b76a-dba520a67610" />| <img width="558" alt="Screenshot 2025-02-21 at 1 53 46 PM" src="https://github.com/user-attachments/assets/a7a3918a-ac02-4fff-9b69-8cd5a0d5d318" /> |  <img width="558" alt="Screenshot 2025-02-21 at 1 55 14 PM" src="https://github.com/user-attachments/assets/63af8b61-8cf3-482e-95aa-9b66d6ea2911" /> |
 
-Here we have an overlap of the power spectrum result from full FFT and Welch's method. We can see they look very similar but Welch's is much smoother. 
+### Welch's method on phase-slip data
 
-| Welch vs Full FFT|
-|------------------|
-| ![Screenshot 2025-02-21 at 2 10 58 PM](https://github.com/user-attachments/assets/130eabad-db8e-430e-84a0-dc64a01867bb) |
+We start of with code that we are very familiar with by now. We create a signal- but this specific signal is interesting because it is made up of two sine waves that are essentially identical. They both have the same frequency and amplitude. However, they were concatenated in a way that it's almost like the initial sinusoidal wave skipped a beat a little bit and now it has been moved from its original phase. This actually has pretty big consequences for the fft output! The other part of the code is using Welch's method on the data. 
 
-Here we are going to talk about tapers. We are using Hann's taper here but there are many more- this one looks pretty Gaussian. The taper keeps the amplitude in the middle the same but the information near the ends get minimize. This is done to remove **edge effects**, which tends to function as noise. We are, however, attenuating valid signal information when we do this- but this gets overcome when we just another time window that overlaps with the previous segment. 
+There are two parameters for Welch's method. The first is setting the time window (`winlen`), which represents how many time points you want in your window. The other is `skip`, which I am not sure what it means but it looks like we use this value to skip up the number of time points to then start the next time window segment (ex: we start at time point 1 for the first iteration, then skip to time point 101 for the next iteration). We then create a **Hann taper** using the `winlen` parameters, which when plotted is basically a Gaussian looking distribution. 
 
-| Tapering the Signal|
-|--------------------|
-| ![Screenshot 2025-02-21 at 2 12 09 PM](https://github.com/user-attachments/assets/c16b5b20-fab5-4bdf-82cd-48857edff6bf) |
+We then start with the **for loop**, each iteration does **not** go up by one as we are used to. Instead, the iteration goes up by the value of `skip`. This is important because essentially we will be creating a new time window at each 100 ms increment of the signal. This time window that starts 100 ms after the previous one will be `winlen` data points long, which for our data is 500 time points long. These values are then used to index the original signal and save it as `tmpdata`. This time window of the signal we are interested in is then run through regular `fft()` but we introduced the Hanns taper into the signal (multiplied them) before doing fft. The produced Fourier coefficients (is it still called that?) is then normalized and then placed into a vector (it's called matrix in the comments). This vector stores the initial normalized Fourier coefficients using the Welch's method and then after each iteration (again it goes up by the `skip` value) that new Fourier coefficients gets added into- this creating a cumulative Fourier coefficient of all the time windows used in the for loop. The `nibins` variable tells you how many time windows were produced for the signal. The signal for this example as 2000 time points, and with this signal length only 15 time windows were produced- so we can see how that will lead to poorer frequency resolution. Lastly, since the Fourier coefficient produced by this method are all added together, it would be good to then divide this sum by the total number of time windows created in the for loop!
+
+Anyway, after going through this whole process we see that the output of Welch's method, while producing poorer frequency resolution, was better able to capture the amplitude of the sinusoid wave in the signal that was phased shift!
+
+```
+srate = 1000;
+time  = (0:srate-1)/srate;
+
+signal = [ sin(2*pi*10*time) sin(2*pi*10*time(end:-1:1)) ];
+
+figure(25), clf
+subplot(211)
+plot(signal)
+
+subplot(223)
+bar(linspace(0,srate,length(signal)),2*abs(fft(signal))/length(signal))
+set(gca,'xlim',[5 15])
+title('Static FFT')
+xlabel('Frequency (Hz)')
 
 
-The full FFT is sensitive to noise and non-stationary signal. However, these problems are not really present when using Welch's method. So that makes this approach pretty desirable, especially since EEG data tends to be noisy and also non stationary in some regions. However, the full FFT does have **maximal spectral precision**, mainly becomes more data points are present in the signal when running the fft. With Welch's method, we are only taking small snippets of the signal, so the spectral resolution is much lower. However, this may not matter if the frequencies we are interested in are not that high. But a disadvantage of **both** of these methods is that we do not have temporal dynamics- meaning we do not know when in time sinusoid waves of certain frequencies were present or not. 
+%% Now for Welch's method
 
-| Pros and Cons of FFT and Welch's Method |
-|----------------------------------------
-| ![Screenshot 2025-02-21 at 2 15 44 PM](https://github.com/user-attachments/assets/7cb97b82-5a8a-4085-81bb-0258ba06ff4c) |
+% parameters
+winlen = 500; % window length in points (same as ms if srate=1000!)
+skip = 100; % also in time points;
+
+% vector of frequencies for the small windows
+hzL = linspace(0,srate/2,floor(winlen/2)+1);
+
+% initialize time-frequency matrix
+welchspect = zeros(1,length(hzL));
+
+% Hann taper
+hwin = .5*(1-cos(2*pi*(1:winlen) / (winlen-1)));
+
+
+% loop over time windows
+nbins = 0; % note: in the video this is nbins=1 but that's a typo.
+for ti=1:skip:length(signal)-winlen
+    
+    % extract part of the signal
+    tidx    = ti:ti+winlen-1;
+    tmpdata = signal(tidx);
+    
+    % FFT of these data (does the taper help?)
+    x = fft(hwin.*tmpdata)/winlen;
+    
+    % and put in matrix
+    welchspect = welchspect + 2*abs(x(1:length(hzL)));
+    nbins = nbins + 1;
+end
+
+% divide by nbins to complete average
+welchspect = welchspect/nbins;
+
+
+subplot(224)
+bar(hzL,welchspect)
+set(gca,'xlim',[5 15])
+title('Welch''s method')
+xlabel('Frequency (Hz)')
+```
 
 
 
+| FFT vs Welch for a Phase Shifted Signal |
+|-----------------------------------------|
+| <img width="554" alt="Screenshot 2025-02-21 at 2 22 09 PM" src="https://github.com/user-attachments/assets/2d423e55-f280-4902-a857-0f95a19933fc" /> |
 
+
+### Welch's method on resting-state EEG
 
