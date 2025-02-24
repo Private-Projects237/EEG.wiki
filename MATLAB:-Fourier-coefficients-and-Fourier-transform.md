@@ -973,3 +973,175 @@ xlabel('Frequency (Hz)')
 
 ### Welch's method on resting-state EEG
 
+Warning- so in the actual video he did not multiply the Fourier coefficients from `fft()` by two and points this out. I did- so the graphs here for the power spectrum by the FFT looks larger than that in the video. 
+
+Okay so we start by loading in the resting-state EEG data which is just one channel with 122,880 data points (`eegdata`). The sampling rate (`srate`) is 1024, which means that there are (122880/1024) 120 seconds of EEG recording (2 minutes). Anyway, we start by creating a time vector (`timevec`) and use that information to plot our signal (`eegdata`). Visually inspecting it, the time series looks like noise. When we zoom into the signal, it is very difficult to see the oscillations because there is just so much thickness and large amplitudes in the signal- probably due to **line noise**. We then take the signal, run `fft()` on it to obtain the Fourier coefficients, normalize the data properly (divide by the length of the signal and multiply the result from `abs()` by two), and then square the vector to convert the y-axis from **amplitude** to **power**.  
+
+
+The next we do is use Welch's method manually. Just like above, we start with two parameters: window length (`winlength`), which is measured in time points not time and ______ (`n0verlap`). We use the value 1 as a produce of the sampling rate to define the window length to easily produce the number of time points we want for our time segment of interest- so if we wanted the number of time points for 2.4 seconds, we would multiply the sampling rate by 2.4. 
+
+We use the information from `n0verlap` to create time points that will function as the **onset** of all time windows that will be used (`winonsets`). Lastly, we will use the code `hzW = linspace(0,srate/2,floor(winlength/2)+1);
+` to set our x-axis which will correspond to the amplitude of the correct frequency. 
+
+We then create an object that contains the **Hann window**, this is confusing because this code does differ from the code to create a **Hann window** in the previous section. 
+
+Now we get into the good stuff, the **for loop** part. We see that the number of iterations in the loop are equal to the number of time windows we plan on using which is basically the length of the number of onset vector (`winonsets`). In this case the iteration variable (`wi`), represents the onset of when a time window starts (in time points)- thus, we can use that information to index the EEG data, with `wi` being the starting point and `wi + winlength -1` being the end point. This indexes an EEG segment that has the same number of time points as the sampling rate (`datachunk`). We then take this matrix of EEG data and multiply it by the **Hanning window** and then run `fft()` on it, normalize it, and then square it to obtain the power (`tmppow`). Since the `fft` results in a vector with redundant data, we only keep the first half using `1:length(hzW)` as an index. This information is then saved into an empty matrix (but really it is a vector since we have one channel). This process gets repeated and all the new power spectrums get summed together. 
+
+We then do another normalization technique by dividing the sum of the power spectrums using Welch's method by the number of times this was done (number of time windows used) to create `eegpowW`. This is now finalized and can be plotted. Since we normalized the regular FFT part and the Welch's method part correctly- their plots will represent the original measurement units of microVolts. 
+
+
+Lastly, we can skip the whole doing Welch's method by for loop and instead use the `pwelch()` function which is available with the 'Signal Processing Toolbox' in MATLAB. This however has some parameters that I do not fully understand well and it was no covered in depth at all in the video. Additionally, the output of this is in dB, which is another type of **normalization**, basically the units are in logarithmic scale- use with caution if you don't know what you are doing. 
+
+
+```
+% load data
+load EEGrestingState.mat
+N = length(eegdata);
+
+% time vector
+timevec = (0:N-1)/srate;
+
+% plot the data
+figure(26), clf
+plot(timevec,eegdata,'k')
+xlabel('Time (seconds)'), ylabel('Voltage (\muV)')
+
+%% one big FFT (not Welch's method)
+
+% "static" FFT over entire period, for comparison with Welch
+eegpow = 2*abs( fft(eegdata)/N ).^2;
+hz = linspace(0,srate/2,floor(N/2)+1);
+
+%% "manual" Welch's method
+
+% window length in seconds*srate
+winlength = 1*srate;
+
+% number of points of overlap
+nOverlap = round(srate/2);
+
+% NOTE about the variable nOverlap: 
+% This variable actually defines the number of data 
+% points to skip forwards. The true number of overlapping 
+% points is winlength-nSkip. Apologies for the confusion,
+% and thanks to Eleonora De Filippi for catching that mistake.
+
+
+% window onset times
+winonsets = 1:nOverlap:N-winlength;
+
+% note: different-length signal needs a different-length Hz vector
+hzW = linspace(0,srate/2,floor(winlength/2)+1);
+
+% Hann window
+hannw = .5 - cos(2*pi*linspace(0,1,winlength))./2;
+
+% initialize the power matrix (windows x frequencies)
+eegpowW = zeros(1,length(hzW));
+
+% loop over frequencies
+for wi=1:length(winonsets)
+    
+    % get a chunk of data from this time window
+    datachunk = eegdata(winonsets(wi):winonsets(wi)+winlength-1);
+    
+    % apply Hann taper to data
+    datachunk = datachunk .* hannw;
+    
+    % compute its power
+    tmppow = 2*abs(fft(datachunk)/winlength).^2;
+    
+    % enter into matrix
+    eegpowW = eegpowW  + tmppow(1:length(hzW));
+end
+
+% divide by N
+eegpowW = eegpowW / length(winonsets);
+
+
+%%% plotting
+figure(27), clf, subplot(211), hold on
+
+plot(hz,eegpow(1:length(hz)),'k','linew',2)
+plot(hzW,eegpowW/10,'r','linew',2)
+set(gca,'xlim',[0 40])
+xlabel('Frequency (Hz)')
+legend({'"Static FFT';'Welch''s method'})
+title('Using FFT and Welch''s')
+
+%% MATLAB pwelch
+
+subplot(212)
+
+% create Hann window
+winsize = 2*srate; % 2-second window
+hannw = .5 - cos(2*pi*linspace(0,1,winsize))./2;
+
+% number of FFT points (frequency resolution)
+nfft = srate*100;
+
+pwelch(eegdata,hannw,round(winsize/4),nfft,srate);
+set(gca,'xlim',[0 40])
+```
+
+| Welch's Method vs FFT + dB Welch Method (Bottom) |
+|--------------------------------------------------|
+| <img width="553" alt="Screenshot 2025-02-23 at 10 10 36 PM" src="https://github.com/user-attachments/assets/7efe288b-570e-49f7-a456-88ea3ccf3c9e" /> |
+
+
+### Welch's Method on V1 dataset
+
+For this section we start by loading the 'v1_laminar.mat' file that loads in eegdata (`csd`), the sampling rate (`srate`), and a time vector (`timevec`). We then change its properties from single to double and that is so we have higher precision of our data- making the next steps more meaningful. We specify that we are only interested in the channel 7 for the remaining steps (`chan2use`), then we create a **Hanns window** using `.5 - cos(2*pi*linspace(0,1,size(csd,2)))./2;`, which is basically the same code from the previous section. Lastly we use the `pwelch()` function to produce the output we want. Now using this function will produce a graph, however, since we made it equal to `[pxx,hz]`, a graph wont be produced. Instead, we create two new objects, one that contains the power spectrum from pwelch (`pxx`) and another which is a vector of corresponding frequencies (`hz`). 
+
+We then plot this information. For the first plot we are showing the original signal. We index the eegdata (`csd`) to get all of the data from channel 7, which includes the data points across time and for all trials. We calculate the mean of that across trials and that is what gets plotted- the average response in channel 7 for all trials. 
+
+The second plot is showing the power spectrum (unsure if it is but ChatGPT says it is). It starts by taking the matrix that saved the output from `pwelch()` named `pxx`. This is a matrix where each column represents the **power spectral density estimates** for each trial (this was obtained through the `squeeze()` function when creating it). Thus we take the mean of the elements in the second dimension, which in this case is trials, and then what we get are the average power spectral density estimates across all trials- aka these are square values that represent the square of the amplitude.  
+
+```
+clear
+load v1_laminar.mat
+csd = double(csd);
+
+% specify a channel for the analyses
+chan2use = 7;
+
+
+% create Hann window
+hannw = .5 - cos(2*pi*linspace(0,1,size(csd,2)))./2;
+
+% Welch's method using MATLAB pwelch
+[pxx,hz] = pwelch(squeeze(csd(chan2use,:,:)),hannw,round(size(csd,2)/10),1000,srate);
+
+figure(28), clf
+subplot(211)
+plot(timevec, mean(csd(chan2use,:,:),3),'linew',2)
+set(gca,'xlim',timevec([1 end]))
+xlabel('Time (s)'), ylabel('Voltage (\muV)')
+
+subplot(212)
+plot(hz,mean(pxx,2),'linew',2)
+set(gca,'xlim',[0 140])
+xlabel('Frequency (Hz)')
+ylabel('Power (\muV^2)')
+```
+
+| Original Signal and the Power Spectrum from `Pwelch()` |
+|--------------------------------------------------------|
+| <img width="553" alt="Screenshot 2025-02-23 at 10 54 18 PM" src="https://github.com/user-attachments/assets/73b2f450-d202-42b7-8ff8-c3aae0867197" /> |
+
+I asked ChatGPT to further clarify on what the `pwelch()` function is doing and this was the response:
+
+```
+[Pxx, f] = pwelch(x, window, overlap, nfft, fs);
+```
+
+Where
+
+- `x` -> Input signal (vector or matrix)
+- `window` -> Window function applied to each segment (e.g., `hann(length)`, `hamming(length)`, or just a scalar for segment length).
+- `overlap` -> Number of overlapping samples between segments (ofter 50% of the window length)
+- `nfft` -> Number of FFT points (often a power of 2, like 512 or 1024)
+- `fs` -> Sampling frequency (Hz) of the signal
+
+The output of `pwelch()` depends on how `x` is defined. If `x` has units of **volts (V)**, then `Pxx` has units of **V$`^2`$/Hz**. Taking `10*log10(Pxx)` converts it to **dB/Hz**.
+
