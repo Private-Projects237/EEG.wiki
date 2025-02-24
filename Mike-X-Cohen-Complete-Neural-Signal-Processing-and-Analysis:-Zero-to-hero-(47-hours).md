@@ -30,3 +30,5 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 - [Everything to know about Fourier Transform](https://github.com/Private-Projects237/EEG/wiki/Everything-to-know-about-Fourier-Transform)
 
 - [MATLAB: Fourier coefficients and Fourier transform](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Fourier-coefficients-and-Fourier-transform)
+
+- [MATLAB: Spectral Analysis Project](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Spectral-Analysis-Project)
