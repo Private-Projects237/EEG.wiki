@@ -18,7 +18,7 @@ Now we start the **for loop**. The iterations are equal to the number of onset t
 
 Because we added several power spectrums together, we need to obtain an average of this- thus we divide it by the number of iterations in the **for loop**, which is the same as the length of time window onsets (`winonsets`). 
 
-Some this **wrong**- while the code here does produce FFT and Welch distributions that overlap- the graph for some reason takes the output of Welch and divides it by 10! I am not sure why this is the case but I am pretty sure it is not supposed to do that!
+So then what we have is essentially ready to be plotted. There is something very interesting to point out- and that is that when plotting `eegpowW`, which contains the average power spectrum created through Welch's method- that it needs to be divided by 10 to be comparable with the output of the FFT. I am not sure what that is the case but it is present in the code and present in another example that basically uses this same dataset. This is likely some unexplained **normalization technique** that Mike x Cohen does not talk about in the videos. 
 
 ```
 % load data
@@ -96,4 +96,11 @@ On the left side we have the full EEG data for a 2 minute recording. The additio
 | Full EEG Data | Random Zoom 1 | Random Zoom 2 | Random Zoom 3 |
 |---------------|---------------|---------------|---------------|
 | <img width="544" alt="Screenshot 2025-02-24 at 7 06 04 PM" src="https://github.com/user-attachments/assets/faae2a30-76b5-4a2b-980c-3dab02165b6f" /> | <img width="544" alt="Screenshot 2025-02-24 at 7 07 19 PM" src="https://github.com/user-attachments/assets/0918c1a8-39ca-4824-ba8c-c4c5a5776acc" /> |  <img width="544" alt="Screenshot 2025-02-24 at 7 08 38 PM" src="https://github.com/user-attachments/assets/702d08fb-c938-4845-98e3-029d3d608832" /> |  <img width="544" alt="Screenshot 2025-02-24 at 7 09 45 PM" src="https://github.com/user-attachments/assets/30c1f35a-3f35-4bea-96a0-9ec00c39764b" />
+
+We see in the plot below that the power spectrum from FFT and from Welch's method look pretty similar. What makes the distinction is that the later is much more smoother. 
+
+
+| FFT vs Welch's Method |
+|-----------------------|
+| <img width="544" alt="Screenshot 2025-02-24 at 8 02 18 PM" src="https://github.com/user-attachments/assets/73f4b293-8f86-4350-a9b1-652f2679f961" /> |
 
