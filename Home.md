@@ -42,8 +42,11 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 - The code to run IC Label or MARA after ICA: [MARA and IC Label](https://github.com/Private-Projects237/EEG/wiki/MARA-and-IC-Label)
 
+## EEG FFT vs Welch Method
 
-## EEG FFT
+- A comprehensive view of FFT and the Welch method inspired by code and information from Mike X Cohen's course [FFT and Welch Method in MATLAB Comprehensive Overview](https://github.com/Private-Projects237/EEG/wiki/FFT-and-Welch-Method-in-MATLAB-Comprehensive-Overview)
+
+## EEG FFT (Outdated)
 
 - Some background information on FFT: [FFT in MATLAB Overview](https://github.com/Private-Projects237/EEG/wiki/FFT-in-MATLAB-Overview)
 
