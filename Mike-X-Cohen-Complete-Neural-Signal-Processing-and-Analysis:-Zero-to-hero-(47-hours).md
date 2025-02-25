@@ -32,3 +32,7 @@ Here we will be organizing the material from Mike X Cohen Complete Neural Signal
 - [MATLAB: Fourier coefficients and Fourier transform](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Fourier-coefficients-and-Fourier-transform)
 
 - [MATLAB: Spectral Analysis Project](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-Spectral-Analysis-Project)
+
+### Section 6: More on static spectral analysis
+
+- [MATLAB: FFT and Welch's Method on EEG resting state data](https://github.com/Private-Projects237/EEG/wiki/MATLAB:-FFT-and-Welch's-Method-on-EEG-resting-state-data)
