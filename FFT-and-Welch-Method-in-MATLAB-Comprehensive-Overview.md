@@ -100,7 +100,7 @@ welch_info = welchx2(signal, srate, winsec, nOverlap_per, fig, xmax, chan2use)
 
 Starting with the created signal, we get a plot that shows that the signal looks across its full length followed by the oscillation patterns in one second. More meaningful is the information that is produced as a structure that is present on the right side. Here we can see the ground truth, the frequencies that make up the signal, their amplitudes, and some other descriptions about the signal like the sampling rate and its length. 
 
-| Created Signal | Numeric Output of Creating the Signal |
+| Created Signal | Numeric Output of Created Signal |
 |----------------|---------------------------------------|
 | <img width="554" alt="Screenshot 2025-02-25 at 12 49 53 PM" src="https://github.com/user-attachments/assets/751df7cf-9b0a-4907-9c70-e933fc71607b" /> |  <img width="332" alt="Screenshot 2025-02-25 at 12 50 19 PM" src="https://github.com/user-attachments/assets/1d10c8a0-8b9a-462e-b77f-cf23e58dc348" />|
 
@@ -142,7 +142,7 @@ signal = nsStr.Signal;
 
 Here we can see what our signal looks like. We can confirm both from the plot that **each segment** is 5 seconds long. The signal itself is the number of segments times the number of trials which equals 20 seconds of full recording. 
 
-| Created Signal | Numeric Output of Creating the Signal |
+| Created Signal | Numeric Output of Created Signal |
 |----------------|---------------------------------------|
 | <img width="555" alt="Screenshot 2025-02-25 at 3 16 50 PM" src="https://github.com/user-attachments/assets/fc9a673e-84de-4d62-b63e-9813d47fe002" /> | <img width="336" alt="Screenshot 2025-02-25 at 3 11 28 PM" src="https://github.com/user-attachments/assets/9286964b-e959-4da1-82c1-f3ae4fc0965e" /> |
 
@@ -179,6 +179,55 @@ In terms of their outputs, it looks like 32 time windows worked pretty well for 
 |<img width="521" alt="Screenshot 2025-02-25 at 3 23 11 PM" src="https://github.com/user-attachments/assets/27e2194e-2c24-4faf-8607-1d0e17110149" />  | <img width="521" alt="Screenshot 2025-02-25 at 3 23 23 PM" src="https://github.com/user-attachments/assets/da191a44-3a5b-464b-b67c-8ab8c08f7cb7" /> |
 
 ## Example 3: Generating a noisy signal 
+
+We will now generate a signal with considerable amount of noise in it. We will use the same arguments as in **example 1** but change the noise to 10. 
+
+```
+% Set parameters
+chanNum = 64;
+srate = 500;
+sigL = 120;
+trialNum = 25;
+sinNum = 5;
+fzStart = 3;
+fzStop = 15;
+seed = 123;
+noise = 10;
+fig = "Yes"; 
+chan2use = 1; 
+
+% Use custom made function to create a signal - Part 2
+nsStr = creatSig2(chanNum, srate, sigL, trialNum, sinNum, fzStart, fzStop , noise, fig, chan2use, seed)
+signal = nsStr.Signal;
+```
+The signal below is much more difficult to decipher than its counterpart in example 1. Notice that introducing noise into the signal in no way influenced with the output.  
+
+| Created Noisy Signal | Numeric Output of Created Noisy Signal |
+|----------------------|----------------------------------------|
+| <img width="549" alt="Screenshot 2025-02-25 at 4 42 35 PM" src="https://github.com/user-attachments/assets/81952f07-2a68-4261-af5c-3a2e09caa6ce" /> |  <img width="397" alt="Screenshot 2025-02-25 at 4 44 04 PM" src="https://github.com/user-attachments/assets/81499986-47bd-46cc-a5a4-a41be3d2249c" /> |
+
+Next we will run the same lines of code as before and see how this affects the output of `fftx2()` and `welchx2()`.
+
+```
+% Set fft parameters
+fig = "Yes";
+xmax = fzStop + 3;
+
+% Use another custom made function to obtain fft info
+fft_info = fftx2(signal, srate, "Yes", xmax, chan2use)
+
+
+% Set welch parameters
+winsec = 4; 
+nOverlap_per = 50;
+
+% Use another custum made function to obtain Welch's method info
+welch_info = welchx2(signal, srate, winsec, nOverlap_per, fig, xmax, chan2use)
+```
+
+
+
+
 
 
 
