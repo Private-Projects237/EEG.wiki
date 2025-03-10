@@ -46,6 +46,8 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 - A comprehensive view of FFT and the Welch method inspired by code and information from Mike X Cohen's course [FFT and Welch Method in MATLAB Comprehensive Overview](https://github.com/Private-Projects237/EEG/wiki/FFT-and-Welch-Method-in-MATLAB-Comprehensive-Overview)
 
+- Custom welch function vs pwelch function [custom welch function vs pwelch function](https://github.com/Private-Projects237/EEG/wiki/custom-welch-function-vs-pwelch-function)
+
 ## EEG FFT (Outdated)
 
 - Some background information on FFT: [FFT in MATLAB Overview](https://github.com/Private-Projects237/EEG/wiki/FFT-in-MATLAB-Overview)
