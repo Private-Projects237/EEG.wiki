@@ -76,7 +76,7 @@ title('Original signal X', 'FontSize', 18)
 Fs = 500;
 win = 2 * Fs; % 2 sec time window in datapoints
 noverlap = win / 2; % 50% overlap
-fftx = win; % redundancy
+nfft = win; % redundancy
 
 % Compute power spectral density using pwelch
 [Pxx, F] = pwelch(dat, hann(win), noverlap, nfft, Fs);
