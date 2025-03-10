@@ -61,7 +61,7 @@ title('Welch Method of signal X using pwelch', 'FontSize', 18)
 
 ## Example 2: Comparing the differences for EEG data
 
-The eegdata below is available in the EEG wiki repository.
+The eegdata below is available in the EEG wiki repository. Also I think I labeled the graphs wrong but whocares.
 
 ```
 % save eegdata into an object
