@@ -23,6 +23,11 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 - This page is comprised of studies of **adolescents or adults** that cleaned 64 wet EEG: [64 Electrode Wet EEG Preprocessing Pipeline](https://github.com/Private-Projects237/EEG/wiki/64-Electrode-Wet-EEG-Preprocessing-Pipeline)
 
+## Developing a Cleaning Pipeline for dry-EEG
+
+- Here we will be providing a detailed guide for a potential dry-EEG cleaning pipeline: [Developing a dry-EEG cleaning pipeline](https://github.com/Private-Projects237/EEG/wiki/Developing-a-dry%E2%80%90EEG-cleaning-pipeline)
+
+
 ## EEG Papers to Read
 
 - A list of papers that are highly recommended to read: [EEG Concept Papers](https://github.com/Private-Projects237/EEG/wiki/EEG-Concept-Papers)
