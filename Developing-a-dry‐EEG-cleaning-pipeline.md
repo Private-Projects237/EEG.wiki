@@ -6,7 +6,7 @@
 4. Re-referencing (e.g., average reference of mastoids)
 5. Downsample
 6. Independent Component Analysis (ICA)
-7. ICLabel
+7. ICLabel (for Artifact Component Rejection)
 
 
 ## Pipeline justification
@@ -41,7 +41,7 @@ This is an advance method that removes transient and high-amplitude artifacts (e
 ## 4. Re-referencing
 This is where all signals are recomputed relative to a new reference electrode(s). We can do this with the `pop_reref()` function. If we have more than 32 channels use whole-head reference if not use the two mastoids (TP9 and TP10). 
 
-## Downsample
+## 5. Downsample
 While this is not doing any cleaning to the EEG data, it does speed up the ICA portion- which can be very useful now that we changed the parameters to make the ICA run slower but more accurate. We can downsample using the function `pop_resample()`
 - `500` or `250` (the first produces better results but takes longer; 98% weight correlation vs 85% weight correlation)
 
@@ -61,6 +61,7 @@ Check your ICA components are consistent with: `corrcoef(EEG1.icaweights(:), EEG
 We can now use an artifact component detecting classifier like ICLabel using the `iclabel()` function. This will create a new field that will contain a matrix where an independent component (each row) is split into probabilities of whether that component is brain based, eye artifact, muscle artifact, heart artifact, line noise, channel noise, or other. If the probability for one of the columns is .8 or higher, then the whole component will be identified as that artifact (unless it is the brain based column where the .8+ is present).
 - `.8` = threshold to use for classifying a component as an artifact
 
+## Testing the Pipeline on dry-EEG data from an ONR Neuroimaging Pilot
 
 
 
