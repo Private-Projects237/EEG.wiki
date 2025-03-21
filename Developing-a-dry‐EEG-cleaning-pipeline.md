@@ -61,6 +61,9 @@ Check your ICA components are consistent with: `corrcoef(EEG1.icaweights(:), EEG
 We can now use an artifact component detecting classifier like ICLabel using the `iclabel()` function. This will create a new field that will contain a matrix where an independent component (each row) is split into probabilities of whether that component is brain based, eye artifact, muscle artifact, heart artifact, line noise, channel noise, or other. If the probability for one of the columns is .8 or higher, then the whole component will be identified as that artifact (unless it is the brain based column where the .8+ is present).
 - `.8` = threshold to use for classifying a component as an artifact
 
+
+Here are examples of artifacts that you could see in your data: [Common Artifacts during EEG recordings (NIH)](https://www.ncbi.nlm.nih.gov/books/NBK390358/)
+
 ## Testing the Pipeline on dry-EEG data from an ONR Neuroimaging Pilot
 
 Here we will be testing several modified versions of the pipeline. We will be reporting the parameters used during the preprocessing pipeline, the effectiveness of the cleaning, and the proportion of files that were able to be usable as of result.
