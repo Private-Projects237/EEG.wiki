@@ -63,6 +63,14 @@ We can now use an artifact component detecting classifier like ICLabel using the
 
 ## Testing the Pipeline on dry-EEG data from an ONR Neuroimaging Pilot
 
+Here we will be testing several modified versions of the pipeline. We will be reporting the parameters used during the preprocessing pipeline, the effectiveness of the cleaning, and the proportion of files that were able to be usable as of result.
 
+### Preprocessing Pipeline 1
+
+| Parameters | Values |
+|---------------------|
+|  Band Pass Filter    | 1-30  |
+| correlationThreshold | 0.65  |
+|     |    |
 
 
