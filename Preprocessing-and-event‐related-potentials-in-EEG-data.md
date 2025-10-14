@@ -1,6 +1,20 @@
 # Overview
 For this wikipage we will be going over the [Preprocessing and event-related potentials in EEG data](https://www.fieldtriptoolbox.org/workshop/oslo2019/introduction/) guide from the FieldTrip website. The goal is to cover the functions to read, clean, analyze, and visualize the MMN for one subject. Additionally, we will spend considerable time discussing what the output of cleaning functions return. 
 
+The sections or parts are ordered as follows:
+- Part 1: Loading the data
+- Part 2: Starting FieldTrip with `ft_defaults()`
+- Part 3: Visualizing the raw data with `ft_databrowser()`
+- Part 4: Defining Trials for ERP Data Using `ft_definetrial()`
+- Part 5: Preprocessing the ERP Data with `ft_preprocessing()`
+- Part 6: Manual Trial Rejection using `ft_rejectvisual()`
+- Part 7: Low-pass filtering and detrending using `ft_preprocessing()`
+- Part 8: Calculating the ERPs using `ft_timelockanalysis()`
+- Part 9: Plotting Single and Multiple Channels Using `ft_singleplotER()` and `ft_multiplotER()`
+- Part 10: Plotting Topography using `ft_topoplotER()`
+- Part 11: Taking the ERP difference (Calculating MMN) using `ft_math()` and replotting
+- Part 12 (Optional): Generate a Movie of the MMN
+
 # Part 1: Loading the data
 The data is available and can be downloaded from [here](https://download.fieldtriptoolbox.org/workshop/oslo2019/). Specifically, you will want to download the following three files:
 - `oddball1_mc_downsampled_eeg.eeg`
@@ -333,7 +347,7 @@ print -dpng MMN.png
 
 | MMN for a single channel | MMN for all channels | MMN topography |
 |--------------------------|----------------------|----------------|
-| <img width="438" height="396" alt="Screenshot 2025-10-14 at 2 25 55 AM" src="https://github.com/user-attachments/assets/3e6be398-1dad-49da-a4f4-6376fad90bdb" /> | <img width="438" height="396" alt="Screenshot 2025-10-14 at 2 26 50 AM" src="https://github.com/user-attachments/assets/1415ef56-66e9-406d-9e7a-c094287ab934" /> | <img width="438" height="396" alt="Screenshot 2025-10-14 at 2 27 07 AM" src="https://github.com/user-attachments/assets/fccd5a95-f373-4043-982b-c42e14215fc6" /> |
+| <img width="438" height="290" alt="Screenshot 2025-10-14 at 2 25 55 AM" src="https://github.com/user-attachments/assets/3e6be398-1dad-49da-a4f4-6376fad90bdb" /> | <img width="438" height="290" alt="Screenshot 2025-10-14 at 2 26 50 AM" src="https://github.com/user-attachments/assets/1415ef56-66e9-406d-9e7a-c094287ab934" /> | <img width="438" height="290" alt="Screenshot 2025-10-14 at 2 27 07 AM" src="https://github.com/user-attachments/assets/fccd5a95-f373-4043-982b-c42e14215fc6" /> |
 
 
 # Part 12 (Optional): Generate a Movie of the MMN
