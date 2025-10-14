@@ -7,6 +7,9 @@ Welcome to the MATLAB/EEG Concepts wiki!
 
 - Indexing from MATLAB data structures is critical to extract and/or manipulate EEG data information correctly: [MATLAB Indexing from Data Structures](https://github.com/Private-Projects237/EEG/wiki/MATLAB-Indexing-from-Data-Structures)
 
+## FieldTrip
+- A tutorial for cleaning and generating ERPS from an MMN study: [Preprocessing and event-related potentials in EEG data](https://github.com/Private-Projects237/EEG/wiki/Preprocessing-and-event%E2%80%90related-potentials-in-EEG-data)
+
 ## Installing BrainVision Recorder
 - A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
 
