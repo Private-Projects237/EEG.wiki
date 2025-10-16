@@ -149,64 +149,15 @@ artif.artfctdef.muscle = struct('artifact', [69236, 69573; 69664, 69849]);
 |---------------------------------|
 | <img width="338" height="569" alt="Screenshot 2025-10-14 at 9 26 57 PM" src="https://github.com/user-attachments/assets/541b71d5-3b06-4329-8645-060faf4edf0d" /> |
  
-# Part 6: Rejecting and Interpolating a Noisy Channel using `ft_channelrepair()`
+# Part 6: Rejecting and Interpolating a Noisy Channel in its Entirety using `ft_channelrepair()`
 
+- From the visual inspection using `ft_databrowser()`, we can create a field has the names of the electrodes that should be interpolated. Below we chose an electrode at random- we decided on 'F8', and we placed this text within '{}' when saving it. Additionally for the missing channels we left it as []. 
 
+- We load in a custom function (.mat) file named `cfg_neighbors`. When loaded we basically have a structure with two fields. The first field is label, so it contains the names of all the channels, and the second field is 'neighnlabel' and it is a bunch of cells that contain the names of the channels that surround (neighbor) the channel of that row. 
 
-
-
-### Whole code just in case
+- With that loaded, we created a configuration file (cfg) and within it we specify the bad channels, the method of interpolation, and information about the neighboring channel names- with that we can run the `ft_channelrepair()` function on the partially processed EEG data. 
 
 ```
-% Restore to default pathway
-clear variables 
-restoredefaultpath
-
-% Add path to field trip
-addpath 'C:\Users\lledesma\Documents\MATLAB\fieldtrip-20250928'
-
-% Starts FieldTrip
-ft_defaults
-
-% Load in the EEG data and partially process it
-subj = 'sub-22';
-
-cfg = [];
-cfg.dataset    = [subj '_task-rest_run-3_eeg.vhdr'];
-cfg.channel    = 'all';
-cfg.demean     = 'yes';
-cfg.detrend    = 'no';
-cfg.reref      = 'yes';
-cfg.refchannel = 'all';
-cfg.refmethod  = 'avg';
-data = ft_preprocessing(cfg);
-
-% Add Electrode description
-data.elec = prepare_elec_chennu2016(data.label);
-
-% Check the data structure
-data
-data.elec
-
-
-% View the rsEEG data with `ft_databrowser()`
-cfg = [];
-cfg.channel       = 'all';
-cfg.layout        = ft_prepare_layout([],data);
-cfg.viewmode      = 'vertical';
-cfg.blocksize     = 5; % time window to browse
-cfg.artifactalpha = 0.8;  % this make the colors less transparent and thus more vibrant
-cfg.artfctdef.blinks.artifact     = [];
-cfg.artfctdef.badchannel.artifact = [];
-cfg.artfctdef.muscle.artifact     = [];
-artif = ft_databrowser(cfg, data);
-
-
-% Hard coding the segments made manually (to not redo it every time)
-artif.artfctdef.blinks = struct('artifact', [31395 31819]);
-artif.artfctdef.badchannel = struct('artifact', [11751 11937]);
-artif.artfctdef.muscle = struct('artifact', [69236, 69573; 69664, 69849]);
-
 % Hard code an electrode to interpolate
 artif.badchannel  = {'F8'};
 artif.misschannel = [];
@@ -220,5 +171,100 @@ cfg.badchannel     = artif.badchannel;
 cfg.method         = 'weighted';
 cfg.neighbours     = neighbours;
 data_fixed = ft_channelrepair(cfg,data);
+```
 
+- Below we show the contents within the neighbours structure. Notice that it says 1 x 91 struct array with fields. What this is essentially saying is that there are 91 structures, and to index a structure we need to specify that before the '.' Thus, below we index label and neighblabel information doing this.
+
+- When we ran the `ft_channelrepai()` function, we see that it told us how many bad channels it fixed (same with missing), what the name of that channel was and the names of the neighboring channels that it used to reconstruct the signal.  
+
+| Contents Within neighbours | `ft_channelrepair()` Output |
+|----------------------------|-----------------------------|
+| <img width="255" height="640" alt="Screenshot 2025-10-16 at 4 12 41 PM" src="https://github.com/user-attachments/assets/ea8fd269-2479-448e-a633-620db9742450" /> | <img width="410" height="212" alt="Screenshot 2025-10-16 at 4 49 53 PM" src="https://github.com/user-attachments/assets/b65a7104-6e53-42e8-b05c-3cbe21030fcc" /> |
+
+
+# Part 7: Interpolating Bad Segments with Noisy Channel Information Using a For Loop and Several Functions
+
+- There is quite a bit of code for this next section- so we are going to be breaking parts of it down. For starters, we decided to program two segments that we saw bad channel activity rather than one- for demonstration purposes only.
+
+Next we can think of this section as three parts:
+- **Part 1**: Extract the segments that were visually identified to have bad channels within them
+- **Part 2**: Identify the bad channels within the segments and interpolate in that segment
+- **Part 3**: Delete the bad segments from the original data and replace them with the interpolated channel segments
+- **Part 4**: Take the original and cleaned EEG segments from part 3 and combine them into one continuous recording
+
+With that out of the way we can now explain each part in more detail.
+- **Part 1**: Essentially we are taking the EEG segments that we specified has having noisy channel activity and extracting that information by using the `ft_redefinetrial()` function. However, we want to add some padding, meaning that we want to increase the size of the segments are we are doing that by 0.1 seconds. This value gets converted into the sampling number by multiplying it by the sampling rate and then we add and subtract it from the original bad EEG segment boundary values. Additionally, anytime we add or subtract to boundaries, we run the risk of getting a value that is outside the length of the EEG recording. Thus, we also added these safety measures to change the boundary levels into 0 or the max number possible so we are always within the sampling number within the recording.
+- **Part 2**: Here we take the bad EEG segments and interpolate the noisy channels one segment at a time- thus this is why we have the for loop in the code. Essentially what the code chunk is doing is identifying bad channels in the segment. What constitutes a bad channel is if it has high amplitudes present in that segment that exceed the proportion of the recording that we are comfortable with. To make it more concrete, if a channel has at least 40% (proportion threshold) of the EEG segment have really high activity (3 * the median), then that channel gets marked as bad. All channels marked as bad get interpolated using the `ft_channelrepair()` function within that segment. This is done using the information from the neighboring channels as discussed in the previous section. Additionally, if no bad channels are identified, then the most noisy channel within the recording will be interpolated. Meaning no matter what a channel will be interpolated because we flagged this segment as bad- this is done for QC purposes! After we clean all of the EEG segments we then use the `ft_appenddata()` function to basically have the EEG saved within a structure in a specific way that is compatible with other FieldTrip functions- so that part is important!
+- **Part 3:** Okay so now we are going back to the original EEG dataset (the one partially cleaned) and straight up deleting the bad EEG segments using the `ft_rejectartifact()` function. Like those EEG segments are now gone- what remains is a structure that has 3 trials, basically representing the EEG data that was kept- the code did not recombine it into one segment so it remains fragmented. Because the function generates EEG segments by removing bad ones, we set a minimum to how small these EEG segments can be, the ones that remain, and if they are too small they get deleted too. We also state 'partial' because this means do not delete the full trial for having a part of it have bad EEG segments. In other words since our EEG original data is one trial, if we do not specify 'partial' it would delete the whole dataset. Lastly, we use the `ft_appenddata()` function to this time introduce the clean EEG segments into our splitted EEG data. However, all this did now was create a structure with original and clean EEG data all segmented.
+- **Part 4**: This last part uses the `ft_redefinetrial()` function to take all the EEG segments and recombine the data back into one continuous recording!
+
+```
+% Modify the code to two bad channel segments
+artif.artfctdef.badchannel = struct('artifact', [11751, 11937; 13698, 13902]);
+
+%%% Part 1:
+% Add some padding to bad channel segment start and end latencies
+artpadding  = 0.1; % in seconds
+begart      = artif.artfctdef.badchannel.artifact(:,1)-round(artpadding.*data.fsample);
+endart      = artif.artfctdef.badchannel.artifact(:,2)+round(artpadding.*data.fsample);
+offset      = zeros(size(endart));
+
+% do not go before the start of the recording or the end (to correct for padding)
+begart(begart<1) = 1;
+endart(endart>max(data.sampleinfo(:,2))) = max(data.sampleinfo(:,2));
+
+% Segment the bad EEG data 
+cfg      = [];
+cfg.trl  = [begart endart offset];
+data_bad = ft_redefinetrial(cfg, data);
+
+%%% Part 2:
+% The parameters to detect artifacts are:
+proportion  = 0.4; % criterion proportion of bad samples
+thresh1     = 3;   % threshold in units of median absolute value over all data
+data_fixed  = {};
+
+for k=1:size(data_bad.trial, 2)
+    w            = ones(size(data_bad.trial{1,k}));
+    md           = median(abs(data_bad.trial{1,k}(:)));
+    w(find(abs(data_bad.trial{1,k}) > thresh1*md)) = 0;
+    iBad         = find(mean(1-w,2)>proportion);
+    [val iBad_a] = max(max(abs(data_bad.trial{1,k}.*(1-w)),[],2));
+    if isempty(iBad)
+        iBad     = find(mean(1-w,2)==max(mean(1-w,2)));
+        warning(['decreasing threshold to: ' num2str(max(mean(1-w,2)))]);
+    end
+
+    % we use ft_channelrepair to interpolate these short selected artifacts
+    cfg = [];
+    cfg.badchannel = data_bad.label([iBad;iBad_a]);
+    cfg.method     = 'weighted';
+    cfg.neighbours = neighbours;
+    cfg.trials     = k;
+    data_fixed{1,k} = ft_channelrepair(cfg, data_bad);
+end
+
+% Combine the trials into one fixed data stucture
+data_fixed = ft_appenddata([], data_fixed{:});
+
+% Remove the bad EEG segment data
+clear data_bad
+
+%%% Part 3:
+% Create a configuration for deleting bad EEG segments from original data
+cfg                               = [];
+cfg.artfctdef.minaccepttim        = 0.010;
+cfg.artfctdef.reject              = 'partial';
+cfg.artfctdef.badchannel.artifact = [begart endart];
+data_kept = ft_rejectartifact(cfg, data);
+
+data = ft_appenddata([], data_kept, data_fixed);
+
+% clear these variables from memory to avoid confusion later on
+clear data_rejected data_fixed
+
+%%% Part 4:
+cfg = [];
+cfg.trl = [min(data.sampleinfo(:,1)) max(data.sampleinfo(:,2)) 0];
+data = ft_redefinetrial(cfg,data);
 ```
