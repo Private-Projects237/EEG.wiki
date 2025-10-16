@@ -105,9 +105,9 @@ data.elec
 
 A field `.artfctdef` is created that has three fields that are programmed to be empty arrays. The names of the fields are by design since they do interact with what we do within the `ft_databrowser ()` GUI. For example, any segments that get highlighted will have their boundary latencies saved within these fields respect to which type of artifact it is. This information can be used with later functions to remove them or to interpolate channels that contain noise. 
 
-    - `cfg.artfctdef.blinks.artifact = []`
-    - `cfg.artfctdef.badchannel.artifact = []` 
-    - `cfg.artfctdef.muscle.artifact = []`
+- `cfg.artfctdef.blinks.artifact = []`
+- `cfg.artfctdef.badchannel.artifact = []` 
+- `cfg.artfctdef.muscle.artifact = []`
 
 ```
 % View the rsEEG data with `ft_databrowser()`
@@ -122,6 +122,15 @@ cfg.artfctdef.badchannel.artifact = [];
 cfg.artfctdef.muscle.artifact     = [];
 artif = ft_databrowser(cfg, data);
 ```
+
+- We also hard coded these segments just in case we want to replicate these results in the future
+```
+% Hard coding the segments made manually (to not redo it every time)
+artif.artfctdef.blinks = struct('artifact', [31395 31819]);
+artif.artfctdef.badchannel = struct('artifact', [11751 11937]);
+artif.artfctdef.muscle = struct('artifact', [69236, 69573; 69664, 69849]);
+```
+
 
 - Below are segments that I highlighted that correspond to one of the three types of artifacts. I am guessing a little bit because it is hard to see and this is also a bit tricky. Regardless I picked these just so when have bad segments saved within our `artif` structure. 
 
@@ -142,3 +151,74 @@ artif = ft_databrowser(cfg, data);
  
 # Part 6: Rejecting and Interpolating a Noisy Channel using `ft_channelrepair()`
 
+
+
+
+
+### Whole code just in case
+
+```
+% Restore to default pathway
+clear variables 
+restoredefaultpath
+
+% Add path to field trip
+addpath 'C:\Users\lledesma\Documents\MATLAB\fieldtrip-20250928'
+
+% Starts FieldTrip
+ft_defaults
+
+% Load in the EEG data and partially process it
+subj = 'sub-22';
+
+cfg = [];
+cfg.dataset    = [subj '_task-rest_run-3_eeg.vhdr'];
+cfg.channel    = 'all';
+cfg.demean     = 'yes';
+cfg.detrend    = 'no';
+cfg.reref      = 'yes';
+cfg.refchannel = 'all';
+cfg.refmethod  = 'avg';
+data = ft_preprocessing(cfg);
+
+% Add Electrode description
+data.elec = prepare_elec_chennu2016(data.label);
+
+% Check the data structure
+data
+data.elec
+
+
+% View the rsEEG data with `ft_databrowser()`
+cfg = [];
+cfg.channel       = 'all';
+cfg.layout        = ft_prepare_layout([],data);
+cfg.viewmode      = 'vertical';
+cfg.blocksize     = 5; % time window to browse
+cfg.artifactalpha = 0.8;  % this make the colors less transparent and thus more vibrant
+cfg.artfctdef.blinks.artifact     = [];
+cfg.artfctdef.badchannel.artifact = [];
+cfg.artfctdef.muscle.artifact     = [];
+artif = ft_databrowser(cfg, data);
+
+
+% Hard coding the segments made manually (to not redo it every time)
+artif.artfctdef.blinks = struct('artifact', [31395 31819]);
+artif.artfctdef.badchannel = struct('artifact', [11751 11937]);
+artif.artfctdef.muscle = struct('artifact', [69236, 69573; 69664, 69849]);
+
+% Hard code an electrode to interpolate
+artif.badchannel  = {'F8'};
+artif.misschannel = [];
+
+% Load custom .mat file to get neighboring electrode information
+load('cfg_neighbours', 'neighbours');
+
+% Interpolate bad channels using `ft_channelrepair()`
+cfg = [];
+cfg.badchannel     = artif.badchannel;
+cfg.method         = 'weighted';
+cfg.neighbours     = neighbours;
+data_fixed = ft_channelrepair(cfg,data);
+
+```
