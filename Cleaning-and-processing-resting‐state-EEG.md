@@ -403,6 +403,20 @@ comp = ft_componentanalysis(cfg, data);
 
 # Part 13: Visualize and Identify Artifact Components and Remove Them
 
+- Below we reuse the `prepare_elec_chennu2016()` function which produces a structure with 7 fields saved within `.elec`. This structure contains information about the channel label, what type it is (EEG or something else), the voltage, and the position in space, which is made up of three numbers (x, y, z). 
+
+- Now that this information is available, we can generate a configuration file that will be used to plot the EEG components using the `ft_databrowser()` function. We start by specifying the layout (`cfg.layout = ft_prepare_layout([],data)`), which essentially creates a 2D layout of the electrode positions derived from `data.elec`. It is basically takinf the channel position information (`data.elec.chanpos`), which is made up of three numbers and using it to create topographical maps.
+
+- The next part is specifying we want to visualize the EEG independent components by writing `cfg.viewmode = 'component'`. So this will let us see the information as a time series associated with a topographical scalp map. 
+
+- `cfg.zlim = 'maximum'` sets the color scaling for the topography plots to maximum and minimum values- this helps us see the full range of values visualized.
+
+- `cfg.compscale = 'local'` This makes the topographical color of min and max values be the most different within each IC instead of across ICs. Basically this means that every topographical map, that the color represents the min and max values within that IC while not considering how they compare to min and max values of other ICs.
+
+- `cfg.contournum = '6'` and `cfg.artifactalpha = 0.8` are more like cosmetic parameters. The first sets the number of contour lines each topography plot should have and the latter works as a color transparency option. 
+
+- Lastly, the `cfg.artfctdef = artif.artfctdef` part overlays originally highlighted problematic regions so that they can be viewed with the time series data of the components.  
+
 ```
 % Add Electrode description
 data.elec = prepare_elec_chennu2016(data.label);
@@ -417,11 +431,40 @@ cfg.contournum    = 6;
 cfg.artifactalpha = 0.8;
 cfg.artfctdef     = artif.artfctdef;
 ft_databrowser(cfg, comp);
-
-
 ```
 
+- From the topography map below we can kinda see that component 2 and component 5 both related to eye blinks, so we can essentially remove them to make the data quality of the EEG recording better. 
 
 | Visualizing ICs from ICA |
 |--------------------------|
-| <img width="1027" height="617" alt="Screenshot 2025-10-16 at 11 16 08 PM" src="https://github.com/user-attachments/assets/bebb0157-1ab2-43c3-9fb2-7e2481a2a73e" /> |
+| <img width="600" height="350" alt="Screenshot 2025-10-16 at 11 16 08 PM" src="https://github.com/user-attachments/assets/bebb0157-1ab2-43c3-9fb2-7e2481a2a73e" /> |
+
+
+- Below is the code to hardcode remove the blink artifact components. 
+
+```
+% Hard-code rejection of ICs 2 and 5 (blink-related components)
+cfg = [];
+cfg.component = [2 5]; % Components to reject
+data_clean = ft_rejectcomponent(cfg, comp, data);
+```
+
+# Part 14: Removing Line Noise
+
+- We end by removing line noise from the EEG data- however it is **not clear** if this is the correct order to do so. The guide mentions that this EEG data we have been cleaning has already been bandpass filtered (0.5 - 45 Hz), so in a sense it has already had line noise removed from it. Regardless, they still show the code on how to do it and below it appears to show two different approaches but there is little information on what the difference is between the two- probably because they expect readers to be familiar already with either. 
+
+- This next part is mostly on what Grok had to say about it. Line noise is electrical interference from power lines that manage to get into the EEG recordings and in many cases we want this to be removed. We create a configuration file where we want all channels to be affected (`cfg.channel = 'all'`), we want these channels to have a mean voltage of 0 (`cfg.demean = 'yes'`; aka removes DC offset) and we want to use a Discrete Fourier Transform (DFT) notch filter (`cfg.dftfilter = 'yes'`) at 50 Hz (`cfg.dftfreq = [50]`). Basically this converts the time-series information into the frequency domain, takes the amplitude at 50 Hz and convert it to the value 0, then converts the information back into the time domain.  
+
+- The alternative approach mentioned below is to use a band-stop (notch filter) that has a range of 48-52 Hz. 
+
+```
+% Removing line noise 
+cfg = [];
+cfg.channel    = 'all';
+cfg.demean     = 'yes'; % Remove DC offset/mean
+cfg.dftfilter  = 'yes'; % Enable DFT notch filter
+cfg.dftfreq    = [50]; % European
+% cfg.bsfilter  = 'no'; % band-stop method
+% cfg.bsfreq    = [48 52];
+data = ft_preprocessing(cfg,data);
+```
