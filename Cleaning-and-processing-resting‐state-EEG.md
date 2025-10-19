@@ -268,3 +268,160 @@ cfg = [];
 cfg.trl = [min(data.sampleinfo(:,1)) max(data.sampleinfo(:,2)) 0];
 data = ft_redefinetrial(cfg,data);
 ```
+
+- **Part 1**: So here we see the boundaries of the two segments we coded as having bad channel activity. The 'begart' and 'endart' variables are those boundaries after extended both by 0.1 seconds. The output of using `ft_redefinetrial()` is a structure that has two matrices within the `.trials` field. These matrices are those EEG segments. 
+- **Part 2**: At the top we see the end message of the cleaning of the final bad EEG segment (segment 2). Notice that there is a warning message, which indicates it was not able to find any bad EEG channels as defined by our thresholds, thus it chose the noisiest channel to interpolate along with what the threshold was changed to. Then end of the for loop is the 'data_fixed' object, which is essentially a 1x2 cell array. This information can't really be used with other FieldTrip functions, so we convert it back into like an EEG structure using the `ft_appendata()` function and we see now that it is a structure that has two trials rather than just a 1x2 cell array.
+- **Part 3**: Here we see essentially the structure for the cleaned EEG segments, the EEG segments that remained after removing the bad ones from the original recording, and how using the `ft_appenddata()` function ordered these EEG segments within the same structure but did not combine (concatenate) them back into one continuous trial. This is done in part 4 using the `ft_redefinetrial()` function but the output is not shown below due to space issues- but basically within trial it is one segment instead of 5. 
+
+| Part 1 Output | Part 2 Output | Part 3 Output |
+|---------------|---------------|---------------|
+| <img width="319" height="496" alt="Screenshot 2025-10-16 at 7 07 56 PM" src="https://github.com/user-attachments/assets/68a9817e-3cb9-4c4a-8174-43cc28ffd124" /> | <img width="336" height="595" alt="Screenshot 2025-10-16 at 7 09 15 PM" src="https://github.com/user-attachments/assets/e240c1f9-5dfe-4aad-8e5b-148f65257fe9" /> | <img width="333" height="585" alt="Screenshot 2025-10-16 at 7 12 29 PM" src="https://github.com/user-attachments/assets/8a614988-b0ac-433e-a9a4-4dce343e0eb8" /> |
+
+# Part 8: Visualize Rejecting Segment Effect on the EEG Data with `ft_databrowser()`
+
+- We wont need screenshots for this part- but basically the code here highlights the segments that we manually highlighted earlier in the GUI, so we can visually inspect if interpolating made an improvement or not. 
+
+
+```
+% Set configuration for the GUI
+cfg = [];
+cfg.viewmode      = 'vertical';
+cfg.artifactalpha = 0.8;
+cfg.blocksize     = 5;
+
+if isfield(artif.artfctdef,'badchannel')
+    cfg.artfctdef.badchannel.artifact = artif.artfctdef.badchannel.artifact;
+end
+if isfield(artif.artfctdef,'blinks')
+    cfg.artfctdef.visual.artifact     = artif.artfctdef.blinks.artifact;
+end
+if isfield(artif.artfctdef,'muscle')
+    cfg.artfctdef.muscle.artifact     = artif.artfctdef.muscle.artifact;
+end
+ft_databrowser(cfg,data);
+```
+
+# Part 9: Removing Bad Segments Entirely (Eye and Muscle Artifacts)
+
+- This part could have been taken care of using ICA. However, we are building off what we have done manually, which was to identify segments that were related to eye artifacts and muscle artifacts. With that information, we can basically create a configuration object (cfg) where we specify the field names `.artfctdef.visual.artifact` and `.artfctdef.muscle.artifact` and within them insert the latencies that correspond to boundaries of bad segments, in respect to what type. These work as parameters within the `ft_rejectartifact()` function, and the output is a structure that basically has the EEG data segmented, meaning the segments that were kept are now part of their own trials- we will not be concatenating them just yet. 
+
+```
+% Deleting EEG data with Blinks and Muscle Artifacts
+cfg = [];
+cfg.artfctdef.minaccepttim = 0.010;
+cfg.artfctdef.reject       = 'partial';
+if isfield(artif.artfctdef,'blinks')
+    cfg.artfctdef.visual.artifact = artif.artfctdef.blinks.artifact;
+end
+if isfield(artif.artfctdef,'muscle')
+    cfg.artfctdef.muscle.artifact = artif.artfctdef.muscle.artifact;
+end
+data = ft_rejectartifact(cfg, data);
+```
+
+- Below we can see how we specify the fields within the cfg struct, how this produced 3 bad segments (1 for blinks and 2 for muscles), how the `ft_rejectartifact()` produced a log that corresponds with the number and types of bad segments that were removed, and how the resulting EEG structure is fragmented as a byproduct of the function. 
+
+| Removing Blinks and Muscle Segments |
+|-------------------------------------|
+| <img width="343" height="683" alt="Screenshot 2025-10-16 at 9 24 46 PM" src="https://github.com/user-attachments/assets/c859e885-6545-44ed-bbf5-95191864f31e" /> |
+
+
+# Part 10: Detrending the EEG Signal
+
+- We are now ready to detrend the signal which essentially removes slow drift artifacts from the EEG data. Slow drifts are essentially when the activity of channels creates these slow (long) oscillations in the data, usually due to sweating artifacts. We can take care of this by using a high-pass filter of 1 Hz, which essentially attenuates activity that is less than 1 Hz, meaning these slow oscillations would be mostly removed from the data, or we can use detrending which does the same thing but using a different approach. By detrending, we are fitting a first order polynomial regression into the data (a simple regression with a slope), identifying if the slope is non-zero (the oscillation amplitudes are increasing/decreasing over time) and then forcing it to be still! So to do this effectively, we need to center the EEG data (each channel) which we do by `cfg.demean = 'yes'`, specify we want a linear slope with `cfg.polyorder = 1`, and then indicate we want that linear drift to be removed from the data `cfg.polyremoval = 'yes'`.
+
+- Actually wait according to Grok detrending and high-pass filtering do not have the same effect in the sense that the latter can still leave slow drifts in the data! We should read more about it as of right now information seems a bit conflicting online. 
+
+```
+% Detrending the EEG data
+cfg = [];
+cfg.channel = 'all';          % Process all channels
+cfg.demean = 'yes';           % Remove the mean from each channel
+cfg.polyremoval = 'yes';      % Perform polynomial removal
+cfg.polyorder = 1;            % Fit and remove a first-order polynomial (linear trend)
+data = ft_preprocessing(cfg, data);
+```
+
+# Part 11: Re-referencing using Common Average
+
+- In this part we re-reference the EEG data. Basically, EEG data is actually showing a difference in brain activity- it represents the energy being measure by a channel minus that of a reference. What we are doing now that the EEG data is pretty clean is averaging activity from all electrodes and then using that as a reference- thus now EEG channel activity represents the difference between the energy being read by that channel and the average activity from all the EEG channels. 
+
+```
+% Whole head re-referencing
+cfg            = [];
+cfg.channel    = 'all';
+cfg.demean     = 'yes';
+cfg.reref      = 'yes';
+cfg.refchannel = 'all';
+cfg.refmethod  = 'avg';
+data = ft_preprocessing(cfg, data);
+```
+
+# Part 12: Running Independent Component Analysis (ICA)
+
+- Here we are using Independent Component Analysis (ICA) to basically take the signal and separate it into Independent Components (IC) of which many represent brain activity and some represent artifacts (ex: blinks). It is important to note that these ICs are not fully signal and fully artifact, but are made up of both it's just that some ICs have more noise in them than signal and then the researcher needs to decide if removing that noise is worth the amount of signal that is lost from the data. 
+
+- We first start by concatenating the EEG trials (the consequence of using `ft_rejectartifact()` in Part 9) with the `cat()` function. We specify '2' to indicate we want to concatenate by columns. If any amplitudes for some reason are missing within the recording- they would get replace with the value 0 in the next line of code. Then, we get the rank of the EEG signal using the `rank()` function. This number basically tells us the number of linearly independent signals and we will need this when specifying the ICA. This number cannot exceed the total number of EEG trials, but it can be lower if there are redundancies in the EEG channels (probably due to bridging). We basically use this number to tell the ICA code realistically how many IC's we should be able to calculate from the data.
+
+-  Groppe reliability estimate is essentially a **ratio** we are calculating that gives us certainty in how reliable our ICA is going to be. Basically, the more EEG data we have in our signal the better the ICA is going to be. Grok said if the ratio is greater than 1 we are probably good- I however cannot confirm this is true but the original paper covering this is: Identifying reliable independent components via split-half comparisons
+
+- The next part we run ICA using the `ft_componentanalysis()` function. We mention that we want to use the 'Runica' method is which pretty standard and we specify the number of IC's we should be able to calculate based on the rank of the EEG data. 
+
+- It is **VERY IMPORTANT** to note that when we run `ft_componentanalysis()` that it is doing so on the EEG data that is **not concatenated**, notice how the concatenated data is called 'dat' not 'data'. However, according to Grok, the `ft_componentanalysis()` function by default concatenates our EEG data- so it is nothing to worry about but still important to know!
+
+```
+% Concatinating and Obtaining EEG Rank
+dat = cat(2, data.trial{:});
+dat(isnan(dat)) = 0;
+n_ic = rank(dat);
+
+% Groppe et al. reliability estimate
+size(dat,2)/(91^2)
+
+% Running ICA
+cfg = [];
+cfg.method       = 'runica';
+cfg.numcomponent = n_ic;
+comp = ft_componentanalysis(cfg, data);
+```
+
+- Below we record the output from using the `ft_componentanalysis()` function on the EEG data. Again, it says 4 for the number of trials but ICA was not run on each EEG segment, these data were automatically (behind the scenes) concatenated before ICA was done. 
+
+- We start with the sampling rate of the EEG data `fsample`. We then see that the EEG data had four trials, which is evidence by the 1x4 dimensions of `.time` and `.trial`. Again this is not a problem.
+
+- The `.topo` field is the 'mixing matrix', which describes the 90 ICs that contribute to the 91 EEG channels. So basically the rows indicate the number of channels and the columns are the 90 ICs. This basically can be used to show the spatial distribution of each component's contribution across electrodes. Basically we can use this information to make heat maps across the scalp to detect brain and artifact components. 
+
+- The `.unmixing` field represents the transformed EEG channel data into IC time courses. So in this dataset, the rows represent the components while the columns represent the channels. This is important for the ICA but probably not for us.
+
+- The `.label` field contains the names of the components not of the channels, and the `.topolabel` represents the names of the original channels- so this is a bit confusing because typically `.label` is used for the EEG channels but that is not how it works in this struct.
+
+- Lastly, the `.sampleinfo` contains the latency boundaries of the EEG segments. 
+
+| 'comp' output part 1 | 'comp' output part 2 |
+|----------------------|----------------------|
+| <img width="447" height="582" alt="Screenshot 2025-10-16 at 10 33 21 PM" src="https://github.com/user-attachments/assets/a563b87c-7b87-4f15-a6a9-a8d2ae42a443" /> | <img width="386" height="454" alt="Screenshot 2025-10-16 at 10 35 23 PM" src="https://github.com/user-attachments/assets/f14a1d7d-73cd-48ce-9393-334c9065c0f2" /> |
+
+# Part 13: Visualize and Identify Artifact Components and Remove Them
+
+```
+% Add Electrode description
+data.elec = prepare_elec_chennu2016(data.label);
+
+% Visualize the ICs produced by ICA
+cfg = [];
+cfg.layout        = ft_prepare_layout([],data);
+cfg.viewmode      = 'component';
+cfg.zlim          = 'maxmin';
+cfg.compscale     = 'local'; % scale each component separately
+cfg.contournum    = 6;
+cfg.artifactalpha = 0.8;
+cfg.artfctdef     = artif.artfctdef;
+ft_databrowser(cfg, comp);
+
+
+```
+
+
+| Visualizing ICs from ICA |
+|--------------------------|
+| <img width="1027" height="617" alt="Screenshot 2025-10-16 at 11 16 08 PM" src="https://github.com/user-attachments/assets/bebb0157-1ab2-43c3-9fb2-7e2481a2a73e" /> |
