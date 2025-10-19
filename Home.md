@@ -10,6 +10,7 @@ Welcome to the MATLAB/EEG Concepts wiki!
 ## FieldTrip
 - A tutorial for cleaning and generating ERPS from an MMN study: [Preprocessing and event-related potentials in EEG data](https://github.com/Private-Projects237/EEG/wiki/Preprocessing-and-event%E2%80%90related-potentials-in-EEG-data)
 - A tutorial for cleaning and preprocessing resting-state EEG data: [Cleaning and processing resting-state EEG](https://github.com/Private-Projects237/EEG/wiki/Cleaning-and-processing-resting%E2%80%90state-EEG)
+- A tutorial for running for doing Fourier analysis using FieldTrip: [Fourier analysis of neuronal oscillations and synchronization](https://github.com/Private-Projects237/EEG/wiki/Fourier-analysis-of-neuronal-oscillations-and-synchronization)
 
 ## Installing BrainVision Recorder
 - A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
