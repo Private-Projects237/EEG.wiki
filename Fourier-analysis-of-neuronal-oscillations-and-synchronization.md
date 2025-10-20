@@ -302,7 +302,92 @@ grid on;
 | <img width="436" height="388" alt="Screenshot 2025-10-19 at 9 09 45 PM" src="https://github.com/user-attachments/assets/2d60b10c-6047-4f82-8617-287df6f14da9" /> |
 
 
+# Part 7: The Power Spectrum of a More Complicated Sine Wave
 
+- For this section we take it up a notch and generate a sine wave that is more complicated that what we have worked with so far. In the previous sections, we have worked with a simple sine wave that had one frequency, one amplitude and no phase value. Now, we have generated 4 sine waves that differ in these parameters and then summed them together to create a complex sine wave (not sure if this is the correct way). Then using what we have learned, we run `fft()` on the signal and recover the amplitude of the frequencies in the signal and then calculate the power values. 
 
+- The code for this section is now more refined than before, and we can cover the areas of improvement. First lets start by the generation of the 'complex sine wave'. We see that this time instead of using scalers we created vectors for the amplitude, frequency, and for the phase. We left the parameters `len` and `smpfrq` alone however messing with these values should not interfere with the output! Anyway, we use a for loop to generate the different sine waves and then add them together to produce the 'complex sine wave'.
+
+- Next, we use `fft()` on the sine wave to get the complex numbers that have information about the magnitude of different frequencies in the signal. We start by creating the variable `N`, which represents the number of samples in the signal. When we run `fft()` we divide the complex numbers by `N` to normalize the the output. After that, we extract the positive frequencies (the information on the left side), and we do that with the code `ftsin(1:floor(N/2)+1`. Essentially what this is saying is keep the normalized magnitude information from the first value (DC) up to the nyquist (which is essentially the sample number divided by 2, but we add one to include us starting at DC). Then from these values we take their absolute power with `abs()`, thus providing a magnitude that is robust to phase shifting in the signal and then we multiply these values by two to make up for the loss of information from the negative frequencies and we only do this for the values between DC and the Nyquist. After that, we take the square of these values to produce power values. And we are done!
+
+```
+% Calculate the power spectrum
+clear all
+close all
+
+% Define the parameters of the signal 
+len = 1; % seconds
+smpfrq = 1000; % Hz
+amp = [3, 5, 8, 14]; % amplitude
+frq = [20, 15, 10, 30]; % frequency (Hz)
+phs = [0, 0, pi, pi/2]; % phase (radians)
+
+% Generate vectors of interest
+samp = 0:(len*smpfrq-1); % Sample indices (0 to 999)
+time = samp/smpfrq; % Time vector (0 to 0.999 s)
+
+% Generate the sine waves
+sine_wav = zeros(length(amp), length(time));
+for ii = 1:length(amp)
+    sine_wav(ii,:) = amp(ii) * sin(2*pi*frq(ii)*time + phs(ii));
+end
+
+% Combine all the waves into one
+complx_sine = sum(sine_wav, 1); % Sum along rows
+
+% Plot each wave individually
+figure;
+subplot(5,1,1);
+plot(time, sine_wav(1,:));
+title('Wave 1');
+subplot(5,1,2);
+plot(time, sine_wav(2,:));
+title('Wave 2');
+subplot(5,1,3);
+plot(time, sine_wav(3,:));
+title('Wave 3');
+subplot(5,1,4);
+plot(time, sine_wav(4,:));
+title('Wave 4');
+subplot(5,1,5);
+plot(time, complx_sine, 'r');
+title('Wave 1 + Wave 2 + Wave 3 + Wave 4');
+
+% FFT computation
+N = length(complx_sine); % Number of samples (1000)
+fftsin = fft(complx_sine)/N; % Compute FFT and normalize by N
+fftsin = fftsin(1:floor(N/2)+1); % Take positive frequencies (up to Nyquist)
+ampsin = abs(fftsin); % Magnitude of FFT
+ampsin(2:end-1) = 2*ampsin(2:end-1); % Double amplitudes for non-DC, non-Nyquist components
+
+% Frequency vector
+fmax = smpfrq/2; % Nyquist frequency (500 Hz)
+freqs = (0:floor(N/2))*(smpfrq/N); % Frequency bins (0 to 500 Hz)
+
+% Power spectrum
+powsin = ampsin .^ 2; % Power = amplitude squared
+
+% Plot the amplitude and power spectrum
+figure('Name', 'Amplitude and Power Spectrum of Sine Wave');
+subplot(2,1,1);
+plot(freqs, ampsin, 'b-', 'LineWidth', 2);
+xlim([0 35]);
+xlabel('Frequency (Hz)');
+ylabel('Amplitude');
+title('Amplitude Spectrum');
+grid on;
+
+subplot(2,1,2);
+plot(freqs, powsin, 'b-', 'LineWidth', 2);
+xlim([0 35]);
+xlabel('Frequency (Hz)');
+ylabel('Power');
+title('Power Spectrum');
+grid on;
+```
+
+| Simple Sine Waves and the Sum of Them | Amplitude and Power of the Summed Sine Wave |
+|---------------------------------------|---------------------------------------------|
+| <img width="438" height="383" alt="Screenshot 2025-10-19 at 9 42 37 PM" src="https://github.com/user-attachments/assets/a6704c3a-bf1e-4b7d-a3ad-28f9bfac9a73" /> | <img width="438" height="383" alt="Screenshot 2025-10-19 at 9 43 47 PM" src="https://github.com/user-attachments/assets/6bf40cac-8526-4ba1-8d7e-b301be46c5cd" /> |
 
 
