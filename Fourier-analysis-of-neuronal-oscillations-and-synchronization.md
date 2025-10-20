@@ -386,8 +386,14 @@ title('Power Spectrum');
 grid on;
 ```
 
+- The plot to the left shows the four sine waves that we created using the for loop. We see that these waves vary by their amplitude, frequency and phase. The red wave at the bottom is a sum of all these waves- we can see that the peaks now look more irregular- that's because this new sine wave is a combination of the different frequencies and their amplitudes. 
+
+- The plot to the right is the `fft()` normalized output- we can see that we have correctly recaptured the amplitudes of the sine waves that make our 'complex sine wave' and have also plotted the power values. 
+
+
 | Simple Sine Waves and the Sum of Them | Amplitude and Power of the Summed Sine Wave |
 |---------------------------------------|---------------------------------------------|
 | <img width="438" height="383" alt="Screenshot 2025-10-19 at 9 42 37 PM" src="https://github.com/user-attachments/assets/a6704c3a-bf1e-4b7d-a3ad-28f9bfac9a73" /> | <img width="438" height="383" alt="Screenshot 2025-10-19 at 9 43 47 PM" src="https://github.com/user-attachments/assets/6bf40cac-8526-4ba1-8d7e-b301be46c5cd" /> |
+
 
 
