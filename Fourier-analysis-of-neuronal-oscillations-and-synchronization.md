@@ -236,5 +236,73 @@ legend('DFT (by hand)', 'FFT Imaginary (MATLAB)');
 |---------------------------------------------|-----------------------------------------------|
 | <img width="436" height="391" alt="Screenshot 2025-10-19 at 7 53 06 PM" src="https://github.com/user-attachments/assets/994d6d03-ad09-417b-a176-59469eee04ce" /> | <img width="436" height="391" alt="Screenshot 2025-10-19 at 7 52 23 PM" src="https://github.com/user-attachments/assets/2e559e37-d6f9-4057-ad7c-6ee50f1eee19" /> |
 
+# Part 6: The Power Spectrum
+
+- We are deviating again from the original code because there are aspects mentioned here that are redundant and not necessarily needed to understand what is going on. Essentially, this directly builds from the information from part 5, the normalization of the signal to recover the amplitude, except this time we are squaring these values to produce **power values**. Essentially, power values are the original amplitude of the signal squared. This is typically the values that we analyze from resting-state EEG data.
+
+- Actually, the code below completely deviates from the code in the guide but it seems reasonable that it is doing what we think it is doing. So let's start by covering what we should already know. We first start by setting the parameters of the signal and this time we include the parameter `amp`, which represents the amplitude of the signal. Notice that when we use this information in the generation of the sine wave, that is comes **after** the sine wave is created from the information of the angular phase. 
+
+- Next we run `fft()` on the signal like we have done before- again this will produce a vector of the same length as the number of samples in the sine wave (aka number of time points). We then use the length of the sine wave (number of time points), divide it by two to get the Nyquist frequency, and then create a vector which will represent the increase in frequencies from 0 to Nyquist by one (this may not work in other instances- not sure yet). 
+
+- After that, we take the absolute value using `abs()` function on the complex numbers. This is awesome because now we can incorporate information from **both real and imaginary numbers**, which means that the phase of the sin wave **no longer** has any influence on the magnitude of the frequencies. In other words, we will get the same magnitude no matter what phase the signal is in (we can test this by changing the `phs` value to a non zero number). Additionally, we divide by the number of samples to normalize the magnitude, this this takes the sum of the products of the original sine waves with sine waves of different frequencies and divides by the number of elements that were used in the calculate to generate a covariance value rather than a sum. 
+
+- The next part is a little bit tricky- essentially, when we run `fft()` we are splitting the original amplitude of the signal into two parts, one part that is saved on the left side of the frequency spectrum and the second part that is saved on the right side. In our code we used `fftsin(1:fmax+1)`, to basically extract magnitude values starting at 0 Hz and ending at Nyquist `(fmax+1)`, this is the left side of the spectrum and we basically throw out all the information from the right side. To recover that information that we threw out, we can multiply the information on the left size by 2, which is what we did in the section above. However, this only applies to the values that are within the DC value and Nyquist. Thus the `ampsin(2:end-1) = 2 * single_ampsin(2:end-1);` is basically multiplying the magnitude of only those values while leaving the DC and Nyquist values alone. 
+
+- After that, we have our amplitude values again, fully recovered, and to calculate the power values we just take the amplitude and square it. That is how we generate the power spectrum, which is not the same as the power spectrum density!
+
+```
+% calculate the power spectrum
+clear all
+close all
+
+% Define the parameters of the signal 
+len = 1; % seconds
+smpfrq = 1000; % Hz
+amp = 3; % amplitude
+frq = 20; % frequency (Hz)
+phs = 0; % phase (radians)
+
+% Create the vectors of interest
+samp = 0:(len*smpfrq-1); % Create a vector of samples (0 to 999)
+time = samp/smpfrq; % Create the time vector (0 to 0.999 s)
+angf = time *(frq*2*pi); % 20 Hz angular frequency
+sinwav = amp * sin(angf); % 20 Hz sine wave
+
+% Calculate `fft()` from the signal
+fftsin = fft(sinwav);
+
+% Set some parameters to make sense of the `fft()` output
+N = length(sinwav); % Number of samples (1000)
+fmax = N/2; % Nyquist frequency
+freqs = (0:fmax) * smpfrq / N; % Frequencies from 0 to 500 Hz
+
+% Calculate the amplitude of the signal
+single_ampsin = abs(fftsin(1:fmax+1))/N; % Normalize signal by sample Num
+ampsin = single_ampsin;
+ampsin(2:end-1) = 2 * single_ampsin(2:end-1); % Doubles info except DC & Nyquist
+
+% Calculate power 
+powsin = ampsin.^2; % Power values
+
+% Plot the amplitude of the signal signal
+figure('Name', 'Amplitude and Power Spectrum of Sine Wave');
+subplot(2,1,1);
+plot(freqs, ampsin, 'b-', 'LineWidth', 2);
+xlim([0 35]);
+subplot(2,1,2);
+plot(freqs, powsin, 'b-', 'LineWidth', 2);
+xlim([0 35]);
+grid on;
+```
+
+- Below we can see after plotting the amplitude and power values that they represent the same value as the parameter, which is a good thing!
+
+| Amplitude and Power Spectrum |
+|------------------------------|
+| <img width="436" height="388" alt="Screenshot 2025-10-19 at 9 09 45 PM" src="https://github.com/user-attachments/assets/2d60b10c-6047-4f82-8617-287df6f14da9" /> |
+
+
+
+
 
 
