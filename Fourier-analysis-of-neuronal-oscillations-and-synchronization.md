@@ -396,4 +396,120 @@ grid on;
 | <img width="438" height="383" alt="Screenshot 2025-10-19 at 9 42 37 PM" src="https://github.com/user-attachments/assets/a6704c3a-bf1e-4b7d-a3ad-28f9bfac9a73" /> | <img width="438" height="383" alt="Screenshot 2025-10-19 at 9 43 47 PM" src="https://github.com/user-attachments/assets/6bf40cac-8526-4ba1-8d7e-b301be46c5cd" /> |
 
 
+# Part 8: Simulating resting-state EEG data
+
+For this part we are taking things even further and trying to generate resting-state EEG data. This code is kinda long but there is a lot of information here that is pretty useful that we will be covering. First we will start by the parameters that we set up, which there are several:
+
+- `alpha`: This is the **power-law exponent**. It is basically the value that sets the decay, which mirrors real EEG characteristics such as lower frequencies having much higher power than high frequencies. Essentially we are generating **mild pink noise**. 
+- `A`: This is a global amplitude scaling factor for the 1/f^alpha components. It basically takes each value from the decay function and multiplies it by some fixed constant. Changing this value changes how large all of the values are in our simulated data.
+- `B`: This is the scaling factor for the alpha peak. Increasing this value increases the amplitude of the alpha peak- so pretty straight forward.
+- `f0`: This is the location in the x-axis where we want to have the alpha peak. So this value will be represented in Hz in the frequency domain.
+- `sigma`: This controls the width of the gaussian distribution created for the alpha peak.
+
+Those were the parameters that we set up and the remaining functions and generated vectors are dependent on these values. The next thing to cover are some of the **scalars** that are a by product of these parameters. The goal here is to establish just how much information we can extract from a signal based on its duration and sampling rate. 
+
+- `freq_res`: When we run `fft()` on EEG data, we will get the magnitude (complex numbers) that correspond to different frequencies that make up the signal. The number of frequencies that we can calculate the magnitude for is dependent on the length of the EEG recording for a trial (at least one aspect of it). Thus, the rule is the time window of the EEG in seconds divided from 1 will give us the **frequency resolution**, which represents the width in Hz of each frequency bin. When we plot the power spectra, we are kinda plotting like a histogram where the counts represent the occurrence of an event within a specified bin length (or width). By reducing the bin width, we get more bins- this is essentially what is happening here, a smaller frequency resolution means the bin widths are smaller thus we can get more information or have better resolution! We also cannot exceed this value (a value **smaller** than this) or else we would get **spectral leakage** or **artifact aliasing**.
+- `fmax`: This is literally half the sampling rate and represents the highest frequency that we can get a magnitude from. 
+- `wave_num`: So the code for this is dividing the max frequency we can get an accurate magnitude from by the smallest bin we can set our frequencies to have. Thus, when we think about this arithmetic, it is literally producing the max number of frequencies that we can calculate magnitudes from based on the **duration** and **sampling rate** of our signal. In other words, the frequency resolution is telling us how small the bin widths are, with smaller bin widths meaning we can calculate more magnitudes from a signal, however the `fmax` sets the upper boundary for high we can go, restricting the range- thus both give us the number of frequencies we can fully calculate magnitudes from in the signal.
+
+The next part is focused on creating vectors that we need to create the EEG signal. So far, all of the parameters we specified and the scalars we derived are information that we need to understand how to build our complex wave of multiple sine waves that will mirror real EEG activity during rest. 
+- `frq`: This is going to be our vector of frequencies that we can calculate magnitudes for.
+- `ampInv`: This uses the `frq` vector essentially as 'x' and then transforms it to produce 'y'. In this code, we are taking the value 1 and dividing it by each value from the `frq` vector to the alpha power. Essentially what this does is that it reduces the value 1 as the value within `frq` increases but it does at a gradual rate, where larger `frq` values result in the value 1 decreasing at a lesser rate than the smaller values. Essentially this creates an **inverse exponential** function, which is basically **pink noise**.
+- `alphaPeak`: This is a Gaussian function where we create a normal distribution curve, which will represent the influence of the alpha peak in the signal.
+- `amp`: Here we simply add the signal `ampInv` and `alphaPeak` to create our vector of amplitudes that when plotted look like rsEEG power spectra. 
+- `phases`: This is just a vector of values that will represent changes in phases. Since we plan on using `abs()` on our `fft()` this will have no effect on the magnitude of our signal.
+
+Now that we have all of that our of the way, we can now start setting up what is needed to run a for loop that will produce sine waves of different frequencies that will produce magnitudes that will parallel the amplitudes we have pre-specified using the sum of pink noise and a Gaussian distribution. 
+- `samp`: This is the vector of samples. It basically starts as zero and it is the size of the sampling rate and signal duration- so the total number of samples in a trial, except its a vector that goes from the value 0 to this number minus 1 (to account for the 0). 
+- `time`: By taking the sample vector and dividing by the sampling rate, we now have a vector that represents time. This vector is needed to generate the sine waves!
+- The for loop part is pretty straight forward, `wave_num` number of sine waves are created that differ in their amplitudes, frequencies and phases. This information is saved within a matrix and then these waves are summed together (column sums). 
+
+
+```
+% Reset the working environment
+clear all
+close all
+
+% Set up parameters
+len = 2; % seconds (mirrors Welch method)
+smpfrq = 500; % Hz (typical sampling rate to have)
+alpha = 0.5; % Power-law exponent for gradual 1/f^alpha decay
+A = 0.2; % Scaling factor for 1/f^alpha term
+B = 0.1; % Scaling factor for alpha peak (increasing makes it larger)
+f0 = 10; % Center frequency of alpha peak (Hz)
+sigma = 1; % Width of alpha peak (standard deviation in Hz)
+
+% Calculate optimanl number of sine waves we can generate
+freq_res = 1/len; % Frequency resolution - fixed frequency bin width
+fmax = smpfrq/2; % Nyquist frequency
+wave_num = fmax / freq_res; % Max number of sine waves we can make
+
+% Generating vectors for: frequencies, amplitude and phases
+frq = freq_res * (1:wave_num); % 
+ampInv = A ./ frq.^alpha; % The inverse: 1/f^alpha
+alphaPeak = B * exp(-((frq - f0).^2) / (2 * sigma^2)); % alphaPeak
+amp =  ampInv + alphaPeak; % 1/f^alpha + alpha peak
+phases = 2 * pi * rand(1, wave_num); % Random phases (0 to 2π)
+
+% Generate time vector
+samp = 0:(len * smpfrq - 1); % Sample indices
+time = samp / smpfrq; % Time vector
+
+% Generate sine waves
+sine_wav = zeros(wave_num, length(time));
+for ii = 1:wave_num
+    sine_wav(ii, :) = amp(ii) * sin(2 * pi * frq(ii) * time + phases(ii));
+end
+
+% Combine waves (no normalization)
+complx_sine = sum(sine_wav, 1); 
+
+% Parseval's Theorem
+total_power_freq = sum(amp.^2) * freq_res;  % Δf = 1/len = 0.5 Hz
+total_power_time = var(complx_sine);  % Use var()
+total_power_freq
+total_power_time
+```
+
+- Below are the graphs that result from the code above. The first graph is the representation of the amplitudes that we generated- we can see that there is an inverse exponential function taking place (this is due to the 1/f^(0.5)) and an alpha peak at 10 Hz (this is due to the Gaussian). The x-axis shows the frequencies, which represents information from the frequency resolution and the Nyquist frequency (Notice the max Hz is the sampling rate divided by 2, and this is independent of the signal duration). On the right we see essentially like the **inverse Fourier transform** of the amplitude spectra of the signal. Essentially by looking at the time series alone, it is very difficult to tell what frequencies and what amplitudes make up this signal- however I think we did succeed in creating a signal that looks like EEG data. Also notice the x-axis is in time and that we are seeing the full duration of the signal (2 seconds). What is interesting however is how the amplitudes of the signal appear to range from -2 to - 1.5 but our amplitudes highest value is less than 0.3. This is actually **not a problem** and this is to be expected. To double check that the conversion between frequency and time domain was done successfully, we can use **Parseval's Theorem**, where the sum of the power values within the frequency domain times the frequency resolution is roughly equal to the variance of the time-series signal. When we do this we see that we get 0.3213 and 0.3216 respectively. 
+   
+| Amplitude Spectrum of the Signal | Time-Series of the Signal |
+|----------------------------------|---------------------------|
+| <img width="430" height="398" alt="Screenshot 2025-10-20 at 5 17 33 PM" src="https://github.com/user-attachments/assets/8645a1c3-e2e4-49bc-bb5f-b39d3c44d558" /> | <img width="430" height="396" alt="Screenshot 2025-10-20 at 5 17 50 PM" src="https://github.com/user-attachments/assets/50936650-ab95-4410-bbd4-9e9b7f7e6f23" /> |
+
+# Part 9: Running `fft()` on our Simulated rsEEG Signal
+
+- Since we are already familiar with how `fft()` works, this next part does not need that much explanation. Essentially we are doing what we have already been doing before, we start by getting the number of samples that is present in the trial of the signal (`N`) and then run `fft()` on this signal.
+- The output from `fft()` is complex numbers (both real and imaginary), we can divide each complex number (magnitude) by the number of samples in the signal (`N`) to get normalized values. 
+- We can get the frequencies that we obtained magnitude information from by the `freq_axis` vector, where essentially it is a vector going from 1 to the Nyquist values. This vector then gets multiplied by `smpfr / N`, which is like identical to multiplying by the **frequency resolution** (1/duration in seconds). Also we only want the positive part of the frequency axis so we use `1:floor(N/2)+1` to keep that part, aka the left part.
+- We then take the absolute value of the complex numbers to convert them into magnitudes that are robust to phase changes and index these values to only represent the positive part. Since this information represents half of the original information, we need to multiply it by 2 but only for the values within 0 and the Nyquist frequency.   
+
+```
+% Compute FFT
+N = length(complx_sine); % Number of samples
+fft_sine = fft(complx_sine) / N; % Normalized FFT
+freq_axis = (0:N-1) * smpfrq / N; % Frequency axis for FFT
+freq_axis = freq_axis(1:floor(N/2)+1); % Positive frequencies only
+fft_magnitude = abs(fft_sine(1:floor(N/2)+1)); % Magnitude spectrum
+fft_amp = fft_magnitude;
+fft_amp(2:end-1) = 2 * fft_amp(2:end-1); % Account for negative frequencies
+
+% Plot FFT amplitude
+figure;
+stem(freq_axis, fft_amp, 'b', 'LineWidth', 1);
+hold on;
+plot(frq, amp, 'ro', 'MarkerSize', 5, 'LineWidth', 1.5); % Overlay input amplitudes
+xlabel('Frequency (Hz)');
+ylabel('Amplitude');
+title('FFT Amplitude Spectrum (1/f^0.5 + Alpha Peak)');
+xlim([0 50]); % Limit to EEG-relevant range
+grid on;
+legend('FFT Amplitude', 'Input Amplitudes');
+``` 
+
+- Below we see that we were successfully able to retrieve the amplitudes used to generate the original complex sine signal that closely mirrors rsEEG. 
+
+| Specified Amplitudes Overlapped by Calculated Amplitudes from `fft()` |
+|-----------------------------------------------------------------------|
+| <img width="430" height="396" alt="Screenshot 2025-10-20 at 5 42 08 PM" src="https://github.com/user-attachments/assets/b734fca2-d67f-492e-9206-91eff951fcfb" /> |
 
