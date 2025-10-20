@@ -2,7 +2,7 @@
 
 The following wikipage will be discussing information for FieldTrips guide called [Fourier analysis of neuronal oscillations and synchronizations](https://www.fieldtriptoolbox.org/example/spectral/fourier/). This guide covers very surface level information about the fast Fourier Transform, which is done with the `fft()` function. There is emphasis on how to generate a sine or cosine wave, how to transform this information into the frequency domain using `fft()`, what the output of this transformation is (complex numbers aka real and imaginary numbers), how to do `fft()` by hand (sort of) which dives into the dot-product, and understanding how phase of the signal moderates magnitude of the frequencies!
 
-
+I also decided to expand upon this guide and I added my own code with my own logic to explain how to generate complex sine waves that closely resemble resting-state EEG data and how to run `fft()` on it along with the correct transformations to the output to retrieve the amplitudes that were specified. Additionally, there is great detail that was put into important concepts that will come up with spectral analysis such as **frequency resolution**, **pink noise**, **Nyquist frequency**, and how the duration of the signal and sampling rate relate to how much information we can extract from it in the frequency domain. 
 
 
 # Part 1: Creating a sine and cosine wave using parameters and `sin()` and `cos()` 
@@ -24,7 +24,6 @@ After we specify our parameters, we modified the code a bit from the original gu
 - The `sin()` and `cos()` functions take the phase angles in radians present in the `angf` vector (1,000 of them) and computes the sine and cosine of each one (respectively). Essentially we are taking our vector of radians (which for our example ranges from 0 to 125) and restricting these values to be between -1 and 1 (this is because we did not specify a parameter for the amplitude above, so the default is +/- 1). So this means that as the values in our angular vector increases, the transformation from `sin()` or `cos()` will result in a value between -1 and 1, and these values no longer have a linear relationship with the angular vector since the outcome is a set of values that essentially increase and then decrease over and over again.  
 
 ```
-% Remove all objects in the working environment
 clear all
 close all
 
@@ -32,14 +31,16 @@ close all
 frq = 20; % Hz
 len = 1; % seconds
 smpfrq = 1000; % Hz
-phs = 0;
-ind = ((0:(len.*smpfrq-1))./(smpfrq).*(frq.*2.*pi))+(phs.*2.*pi);
-sinwav = sin(ind);
-coswav = cos(ind);
+phs = 0; % phase (in radians)
+samp = 0:(len .* smpfrq-1); % Create a vector of samples
+time = samp ./(smpfrq); % Create the time vector
+angf = time .* (frq .* 2 .* pi)+(phs .* 2 .* pi); % transform time vector into angular frequency
+sinwav = sin(angf);
+coswav = cos(angf);
 figure;
-plot(sinwav);
+plot(time, sinwav);
 hold on;
-plot(coswav,'r');
+plot(time, coswav,'r');
 ```
 
 - Below we have the generated sine and cosine wave. We see that the information from these waves matches that of the parameters we set. For example, there are twenty oscillations (peaks) in the data below, the amplitude ranges between -1 and 1 (because we did not specify this and that's the default), and we see that this is plotted over 1000 samples, which is our sampling rate. Actually, we modified the original code to have the time vector in the x-axis to confirm that we did generate a wave of 20 Hz, meaning that the 20 oscillations occurred within 1 second as demonstrated below. 
@@ -439,7 +440,7 @@ B = 0.1; % Scaling factor for alpha peak (increasing makes it larger)
 f0 = 10; % Center frequency of alpha peak (Hz)
 sigma = 1; % Width of alpha peak (standard deviation in Hz)
 
-% Calculate optimanl number of sine waves we can generate
+% Calculate the optimal number of sine waves we can generate
 freq_res = 1/len; % Frequency resolution - fixed frequency bin width
 fmax = smpfrq/2; % Nyquist frequency
 wave_num = fmax / freq_res; % Max number of sine waves we can make
