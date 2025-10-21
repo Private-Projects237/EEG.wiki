@@ -12,6 +12,8 @@ Welcome to the MATLAB/EEG Concepts wiki!
 - A tutorial for cleaning and preprocessing resting-state EEG data: [Cleaning and processing resting-state EEG](https://github.com/Private-Projects237/EEG/wiki/Cleaning-and-processing-resting%E2%80%90state-EEG)
 - A tutorial for running for doing Fourier analysis using FieldTrip: [Fourier analysis of neuronal oscillations and synchronization](https://github.com/Private-Projects237/EEG/wiki/Fourier-analysis-of-neuronal-oscillations-and-synchronization)
 - This is a guide for running time-frequency analysis and for doing spectral analysis on resting-state EEG data: [Time-frequecy and spectral analysis](https://github.com/Private-Projects237/EEG/wiki/Time%E2%80%90frequency-and-spectral-analysis)
+- This is a guide that I came up to go into detail of the data structure that is used by FieldTrip and how we can generate our own dummy data to be compatible with this structure: [Generating Dummy Data Compatible with FieldTrip](https://github.com/Private-Projects237/EEG/wiki/Generating-Dummy-Data-Compatible-with-FieldTrip)
+
 
 ## Installing BrainVision Recorder
 - A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
