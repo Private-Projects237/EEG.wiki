@@ -10,6 +10,7 @@ Here we will be using the following four functions:
 
 # Part 1: Generating the resting-state EEG data
 
+- Here we will be using the `ft_rseegsimulation()` function to generate relative clean resting-state EEG (rsEEG) data. This function does this by using a 1/f decay function plus a Gaussian to mimic the power spectra that we would see in rsEEG. The parameters to create this function are in the code and each one has a description next to it as a comment. 
 
 ```
 % Here we will be testing the functions that we are generation
@@ -53,6 +54,7 @@ data = ft_rseegsimulation(cfg);
 
 # Part 2: Visualizing Single Trial Amplitudes for Each Channel 
 
+- From the generated data saved in the previous step, we input that along with a new configuration structure to create this plot using the `ft_plotchannelavg()` function. These parameters are mostly cosmetic. 
 
 ```
 % Create a configuration to plot the EEG time data by channel 
@@ -76,6 +78,8 @@ ft_plotchannelavg(cfg, data);
 | <img width="914" height="550" alt="Screenshot 2025-10-22 at 6 35 26 PM" src="https://github.com/user-attachments/assets/e6985150-7986-4145-80cc-65de3cc3df2e" /> |
 
 # Part 3: Visualizing Single Trial Power Spectra for Each Channel
+
+- This function is doing a little bit more than just plotting because it also takes the EEG data and runs `fft()` on it behind the scenes. What we see in the plot is the power spectra shown as amplitudes (not power). Additionally this function returns back the 'data' object with a `.fft` field which has amplitude information for the power spectra. This will become important for the next step. 
 
 ```
 % Create a configuration to plot the EEG frequency data by channel 
@@ -103,6 +107,8 @@ data = ft_plotchannelfft(cfg, data);
 
 # Part 4: Visualizing Variance of Channels and Trials in Time and Frequency Domains (Separately)
 
+- Lastly, here we use the same function twice, the `ft_plotsummarystats()` function to generate summary statistics of the data. To get this function to work, we need to have the `.fft` field in our data object. Since it is the same function, to switch between a summary plot of the time domain to the frequency domain we need to specify that in the `cfg.datatype` field. 
+
 ```
 % Create the configuration to plot summary statistics of the time domain
 cfg = struct();
@@ -123,8 +129,10 @@ cfg.datatype = 'freq';
 ft_plotsummarystats(cfg, data)
 ```
 
-| Summary Statistics for the Time Domain | Summary Statistics for the Frequency Domain |
-|----------------------------------------|---------------------------------------------|
-| <img width="768" height="320" alt="Screenshot 2025-10-22 at 6 37 07 PM" src="https://github.com/user-attachments/assets/204bebd3-b6a5-4562-9115-69e810e7dfb6" /> | <img width="768" height="320" alt="Screenshot 2025-10-22 at 6 37 38 PM" src="https://github.com/user-attachments/assets/66cb97f1-d9b5-4e4b-8bf3-84cca5488d5d" /> |
+| Summary Statistics for the Time Domain | 
+|----------------------------------------|
+| <img width="768" height="410" alt="Screenshot 2025-10-22 at 6 37 07 PM" src="https://github.com/user-attachments/assets/204bebd3-b6a5-4562-9115-69e810e7dfb6" /> |
 
-
+| Summary Statistics for the Frequency Domain |
+|---------------------------------------------|
+| <img width="768" height="410" alt="Screenshot 2025-10-22 at 6 37 38 PM" src="https://github.com/user-attachments/assets/66cb97f1-d9b5-4e4b-8bf3-84cca5488d5d" /> |
