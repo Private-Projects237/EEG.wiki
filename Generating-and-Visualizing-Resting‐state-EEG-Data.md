@@ -4,6 +4,10 @@ This guide will be showing code that will generate dummy resting-state EEG (rsEE
 
 Additionally, a major component will also be in how to **visualize** the EEG data since the EEG data itself is a matrix of a long list of numbers. Having ways to essentially summarizes information from channels and trials will be vital when deciding how much confidence we want to put into the signal representing brain activity rather than artifact.  
 
+Below we are showing the code written out in its entirety- we see that in the initial code chunk the first lines represent information related to parameter specifications while the remaining lines use those parameters produce something- whether that be generating signals or figures. This is by design as it makes the code easier to read. Additionally, this layout also allows us to generate functions that will basically substitute all non-parameter related code lines. Thus, all of these code chunks will be saved as functions and then used in follow-up guides- however here we can familiarize ourselves with the more nitty details. 
+
+To see us using these as functions visit: [Generating and Visualizing Resting‐state EEG Data (Part 2)](https://github.com/Private-Projects237/EEG/wiki/Generating-and-Visualizing-Resting%E2%80%90state-EEG-Data-(Part-2))
+
 # Part 1: Generating clean rsEEG data
 
 - The code is split into two parts. The first is specifying parameters to generate the signal. We are essentially creating EEG data from scratch- so we start by indicating how many channels there will be (`chanNum`), how long we want each trial to be (`len`), how many data points are within each second (`smpfrq`), and how many trials we want to generate (`trialNum`). With this information alone we have the main dimensional structure of the EEG data- what is next is just populating the matrix with values that will represent amplitude changes in voltage with time.
