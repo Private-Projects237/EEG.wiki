@@ -1,0 +1,3 @@
+# Overview
+
+This guide will be showing code that will generate dummy resting-state EEG (rsEEG) data. We will be doing this by essentially generating amplitudes that will have a 1/f decay function. In addition, the vector of amplitudes that we will generate will also have a Gaussian in it to mimic alpha activity seen in the frequency domain of rsEEG. The goal in generating the rsEEG is to get a better feel for how EEG data works and this will all be done by using the FieldTrip framework. Meaning that the data structures we create and their fields will end up being compatible with FieldTrip functions and follow the same data saving format of saving data within cell arrays. For a brief review of EEG data structures and cell arrays within them visit: []()
