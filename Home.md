@@ -14,6 +14,7 @@ Welcome to the MATLAB/EEG Concepts wiki!
 - This is a guide for running time-frequency analysis and for doing spectral analysis on resting-state EEG data: [Time-frequecy and spectral analysis](https://github.com/Private-Projects237/EEG/wiki/Time%E2%80%90frequency-and-spectral-analysis)
 - This is a guide that I came up to go into detail of the data structure that is used by FieldTrip and how we can generate our own dummy data to be compatible with this structure: [Generating Dummy Data Compatible with FieldTrip](https://github.com/Private-Projects237/EEG/wiki/Generating-Dummy-Data-Compatible-with-FieldTrip)
 - This is a comprehensive guide in creating dummy resting-state EEG data in a FieldTrip structure and visualizing it to check for noise. Additionally, we will also be generating an amateur dirty resting-state EEG dataset to see if our visualization techniques can capture it: [Generating and Visualizing Resting-state EEG Data](https://github.com/Private-Projects237/EEG/wiki/Generating-and-Visualizing-Resting%E2%80%90state-EEG-Data)
+- This guide builds on the **Generating and Visualizing Resting-state EEG Data** by using functions to generate and plot data. The advantage is that we can generate several EEG datasets and obtain visualizations from them easily to better understand what is going on: [Generating and Visualizing Resting-state EEG Data (Part 2)](https://github.com/Private-Projects237/EEG/wiki/Generating-and-Visualizing-Resting%E2%80%90state-EEG-Data-(Part-2)) 
 
 
 ## Installing BrainVision Recorder
