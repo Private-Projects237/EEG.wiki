@@ -9,6 +9,7 @@ This guide will be generating common EEG artifacts by using custom made function
 - `ft_adddrift()`: Adds a DC offset 
 - `ft_addheartbeat()`: Adds heart beat noise
 
+
 # Part 1: Setting Up Configurations for Data Visualization
 
 - Below we are setting the configurations for four plotting functions. These are:
@@ -124,11 +125,11 @@ data = rmfield(data, 'fft');
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 30 21 PM" src="https://github.com/user-attachments/assets/2c8670d9-0862-4a51-bb8b-8d72fe08414e" /> |
 
 | Summary Statistics |
 |--------------------|
-|  |
+| <img width="1017" height="388" alt="Screenshot 2025-10-24 at 1 29 14 PM" src="https://github.com/user-attachments/assets/d266fce3-4c69-4a53-9744-87467a2cbf09" /> |
 
 
 # Part 3: Introducing Eye Blinks
@@ -161,7 +162,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_blinks);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 31 02 PM" src="https://github.com/user-attachments/assets/2bbd9da9-0b76-4fce-a302-abfa7f8e1325" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -197,7 +198,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_saccades);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 31 43 PM" src="https://github.com/user-attachments/assets/36a7feb3-6a4a-4eec-a523-5b779b1de317" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -237,7 +238,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_channoise);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 32 40 PM" src="https://github.com/user-attachments/assets/168dde19-21b7-4a18-8cd4-6ea4540e2849" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -280,7 +281,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_partchannoise);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 33 39 PM" src="https://github.com/user-attachments/assets/39690ab7-2cd0-4faf-9106-aa5930e271c6" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -317,7 +318,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_muscle);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 34 52 PM" src="https://github.com/user-attachments/assets/c93dc672-a215-41b0-a11a-3edf86d9d21a" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -352,7 +353,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_linenoise);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 35 41 PM" src="https://github.com/user-attachments/assets/434835a2-9be5-4867-8f15-d1b1bba16a4e" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -390,7 +391,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_sweat);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 36 31 PM" src="https://github.com/user-attachments/assets/3495ba70-feb3-4c30-a692-e5a21c1742e2" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -424,7 +425,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_drift);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 37 11 PM" src="https://github.com/user-attachments/assets/f3dbd494-35c4-40c4-84da-b0f1fe34c1a2" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -459,7 +460,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_heart);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 38 04 PM" src="https://github.com/user-attachments/assets/3b0c49db-9942-4fdf-a0cc-efb3410b2d81" /> |
 
 | Summary Statistics |
 |--------------------|
