@@ -119,7 +119,7 @@ data = rmfield(data, 'fft');
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 32 16 AM" src="https://github.com/user-attachments/assets/ce6deb03-a1e5-4aa2-9fb8-4c9bf79849e6" /> |
 
 
 | Time and Frequency Properties |
@@ -136,15 +136,15 @@ data = rmfield(data, 'fft');
 
 ```
 % Set Configuration for eye blinks
-cfg_blinks = struct();
-cfg_blinks.channels     = [1, 2];  % Channel indices (e.g., [1, 2] for Fp1, Fp2)
-cfg_blinks.amplitude    = 300;  % Peak amplitude (default: 100)
-cfg_blinks.duration     = 0.1;  % Width of each blink (default: 0.3)
-cfg_blinks.shape        = 2; % t-distribution degrees of freedom (default: 2)
-cfg_blinks.proportion   = 0.85;  % Proportion of recording affected 
+cfg = struct();
+cfg.blinks.channels     = [1, 2];  % Channel indices (e.g., [1, 2] for Fp1, Fp2)
+cfg.blinks.amplitude    = 300;  % Peak amplitude (default: 100)
+cfg.blinks.duration     = 0.1;  % Width of each blink (default: 0.3)
+cfg.blinks.shape        = 2; % t-distribution degrees of freedom (default: 2)
+cfg.blinks.proportion   = 0.85;  % Proportion of recording affected 
 
 % Add blinks into the EEG data
-data_blinks = ft_addblinks(cfg_blinks, data);
+data_blinks = ft_addblinks(cfg, data);
 
 % Comprehensively View the Blinks EEG data
 figure; ft_databrowser(cfg_view, data_blinks); 
@@ -156,7 +156,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_blinks);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 33 05 AM" src="https://github.com/user-attachments/assets/8438e76b-178e-44c0-a8c9-266aeb098fd0" /> |
 
 
 | Time and Frequency Properties |
@@ -165,22 +165,22 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_blinks);
 
 | Summary Statistics |
 |--------------------|
-|  |
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 03 39 AM" src="https://github.com/user-attachments/assets/e5ae6a73-b82a-4d16-8a2c-fb88494d07e3" /> |
 
 
 # Part 4: Introducing Eye Horizontal Movements
 
 ```
 % Configure saccade parameters
-cfg_sacc = struct();
-cfg_sacc.channels   = [1, 2];   % Fp1, Fp2
-cfg_sacc.amplitude  = 300;        
-cfg_sacc.duration   = 2.5;      % Seconds
-cfg_sacc.slope      = 0.2;      % Slight upward slant (0.1)
-cfg_sacc.proportion = 0.40;     
+cfg = struct();
+cfg.sacc.channels   = [1, 2];   % Fp1, Fp2
+cfg.sacc.amplitude  = 300;        
+cfg.sacc.duration   = 2.5;      % Seconds
+cfg.sacc.slope      = 0.2;      % Slight upward slant (0.1)
+cfg.sacc.proportion = 0.40;     
 
 % Add saccades to EEG data
-data_saccades = ft_addsaccades(cfg_sacc, data);
+data_saccades = ft_addsaccades(cfg, data);
 
 % Comprehensively View the Saccades EEG data
 figure; ft_databrowser(cfg_view, data_saccades); 
@@ -188,12 +188,11 @@ ft_plotchannelavg(cfg_time, data_saccades);
 data_saccades = ft_plotchannelfft(cfg_fft, data_saccades);
 cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, data_saccades); 
 cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_saccades); 
-
 ```
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 33 44 AM" src="https://github.com/user-attachments/assets/485f2589-c49e-4d2b-a4a3-b51433f6265a" /> |
 
 
 | Time and Frequency Properties |
@@ -202,8 +201,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_saccades);
 
 | Summary Statistics |
 |--------------------|
-|  |
-
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 05 21 AM" src="https://github.com/user-attachments/assets/4d9e8154-dd08-4474-b778-e689d2853f14" /> |
 
 
 # Part 5: Introducing Noisy Channels
@@ -211,18 +209,18 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_saccades);
 
 ```
 % Configure noise parameters
-cfg_noise = struct();
-cfg_noise.channels      = [12, 16, 23];          
-cfg_noise.noisetype     = {'pop', 'flat', 'noisy'};
-cfg_noise.noisemode     = 'full';              % Full noise
-cfg_noise.pop_amplitude = 1500;                  % Large pops
-cfg_noise.pop_freqrange = [0.1 0.5];           % Low frequencies
-cfg_noise.flat_factor   = 0.01;                % Near-flat signal
-cfg_noise.noisy_amplitude = 10;                 % High-frequency noise
-cfg_noise.noisy_freqrange = [40 100];          % High-frequency range
+cfg = struct();
+cfg.chan.channels      = [12, 16, 23];          
+cfg.chan.noisetype     = {'pop', 'flat', 'noisy'};
+cfg.chan.noisemode     = 'full';              % Full noise
+cfg.chan.pop_amplitude = 1500;                  % Large pops
+cfg.chan.pop_freqrange = [0.1 0.5];           % Low frequencies
+cfg.chan.flat_factor   = 0.01;                % Near-flat signal
+cfg.chan.noisy_amplitude = 10;                 % High-frequency noise
+cfg.chan.noisy_freqrange = [40 100];          % High-frequency range
 
 % Add channel noise to EEG data
-data_channoise = ft_addchannoise(cfg_noise, data);
+data_channoise = ft_addchannoise(cfg, data);
 
 % Comprehensively View the Channel Noise EEG data
 figure; ft_databrowser(cfg_view, data_channoise); 
@@ -234,7 +232,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_channoise);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 34 26 AM" src="https://github.com/user-attachments/assets/5f7ce4c7-8cdc-496d-8bcf-8637468bc6e3" /> |
 
 
 | Time and Frequency Properties |
@@ -243,7 +241,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_channoise);
 
 | Summary Statistics |
 |--------------------|
-|  |
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 06 30 AM" src="https://github.com/user-attachments/assets/0ecb3366-0fa2-49c9-9d69-eb1d3f6281b1" /> |
 
 
 
@@ -252,20 +250,20 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_channoise);
 
 ```
 % Configure partial channel noise parameters
-cfg_partnoise = struct();
-cfg_partnoise.channels      = [8, 16, 22];          
-cfg_partnoise.noisetype     = {'pop', 'flat', 'noisy'};
-cfg_partnoise.noisemode     = 'partial';            % Partial noise
-cfg_partnoise.noiseduration = 10;                   % 10-second noise segments
-cfg_partnoise.pop_amplitude = 1500;                  % Large pops
-cfg_partnoise.pop_freqrange = [0.1 0.5];            % Low frequencies
-cfg_partnoise.flat_factor   = 0.01;                 % Near-flat signal
-cfg_partnoise.noisy_amplitude = 10;                 % High-frequency noise
-cfg_partnoise.noisy_freqrange = [40 100];           % High-frequency range
-cfg_partnoise.proportion     = 0.4;                 % Affect 40% of trials
+cfg = struct();
+cfg.chan.channels      = [8, 16, 22];          
+cfg.chan.noisetype     = {'pop', 'flat', 'noisy'};
+cfg.chan.noisemode     = 'partial';            % Partial noise
+cfg.chan.noiseduration = 10;                   % 10-second noise segments
+cfg.chan.pop_amplitude = 1500;                  % Large pops
+cfg.chan.pop_freqrange = [0.1 0.5];            % Low frequencies
+cfg.chan.flat_factor   = 0.01;                 % Near-flat signal
+cfg.chan.noisy_amplitude = 10;                 % High-frequency noise
+cfg.chan.noisy_freqrange = [40 100];           % High-frequency range
+cfg.chan.proportion     = 0.4;                 % Affect 40% of trials
 
 % Add partial channel noise to EEG data
-data_partchannoise = ft_addchannoise(cfg_partnoise, data);
+data_partchannoise = ft_addchannoise(cfg, data);
 
 % Comprehensively View the Partial Channel Noise EEG data
 figure; ft_databrowser(cfg_view, data_partchannoise); 
@@ -277,7 +275,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_partchannoise);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 35 03 AM" src="https://github.com/user-attachments/assets/bc207810-9a44-439d-90d7-ce3c04ef8170" /> |
 
 
 | Time and Frequency Properties |
@@ -286,12 +284,11 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_partchannoise);
 
 | Summary Statistics |
 |--------------------|
-|  |
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 07 29 AM" src="https://github.com/user-attachments/assets/9a170f4d-c246-4b11-baa9-a241dd86f665" /> |
 
 
 
 # Part 7: Introducing Muscle Artifacts
-
 
 ```
 % Create a configuration to add muscle artifacts
@@ -315,7 +312,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_muscle);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 36 01 AM" src="https://github.com/user-attachments/assets/4f472668-54e0-432c-b72d-61887b539d79" /> |
 
 
 | Time and Frequency Properties |
@@ -324,8 +321,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_muscle);
 
 | Summary Statistics |
 |--------------------|
-|  |
-
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 08 42 AM" src="https://github.com/user-attachments/assets/7798ab70-1d0d-4afb-98ea-21c0c7727c37" /> |
 
 
 
@@ -351,7 +347,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_linenoise);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 36 32 AM" src="https://github.com/user-attachments/assets/8298785a-82cd-4e85-aba6-89a79622cafa" /> |
 
 
 | Time and Frequency Properties |
@@ -360,8 +356,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_linenoise);
 
 | Summary Statistics |
 |--------------------|
-|  |
-
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 09 32 AM" src="https://github.com/user-attachments/assets/21a77b04-3e49-4691-b8c2-4f9649a03f1f" /> |
 
 
 # Part 9: Introducing Sweat Artifacts
@@ -390,7 +385,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_sweat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 37 03 AM" src="https://github.com/user-attachments/assets/40e7d2ea-8e25-4739-8433-f6c4cc7a1537" /> |
 
 
 | Time and Frequency Properties |
@@ -399,10 +394,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_sweat);
 
 | Summary Statistics |
 |--------------------|
-|  |
-
-
-
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 11 10 AM" src="https://github.com/user-attachments/assets/d70b9cd9-b4c7-4382-bb2f-652aacb03ab1" /> |
 
 
 # Part 10: Adding Slow Drifts
@@ -427,7 +419,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_drift);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 37 31 AM" src="https://github.com/user-attachments/assets/b98c7335-5687-42b8-b331-ec141b92d8ea" /> |
 
 
 | Time and Frequency Properties |
@@ -436,7 +428,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_drift);
 
 | Summary Statistics |
 |--------------------|
-|  |
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 13 24 AM" src="https://github.com/user-attachments/assets/cfc01ef3-4966-4c10-b7ef-e7575c89a130" /> |
 
 
 # Part 11: Adding Heart Beats
@@ -462,7 +454,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_heart);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-|  |
+| <img width="770" height="572" alt="Screenshot 2025-10-24 at 2 40 01 AM" src="https://github.com/user-attachments/assets/f5877026-f614-425b-a0ae-b602f84ac359" /> |
 
 
 | Time and Frequency Properties |
@@ -471,4 +463,4 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_heart);
 
 | Summary Statistics |
 |--------------------|
-|  |
+| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 23 26 AM" src="https://github.com/user-attachments/assets/09ce4e28-59ad-4ffd-a68c-ac8a07a4e150" /> |
