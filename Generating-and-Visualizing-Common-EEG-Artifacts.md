@@ -118,6 +118,13 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data);
 data = rmfield(data, 'fft');
 ```
 
+- Below we have plots showcasing the clean rsEEG data. Interestingly, it took a while to generate this exact dataset because the majority of seeds produced EEG data that either had at least one channel as an outlier or a few trials as outliers. This may be due to how the data were programmed to introduce variation across channels and trials. 
+
+- Anyway, we see that the continuous data appears to be normal and clean with no indication of artifacts. The single trial graphs in the time and frequency domain also appear to be good. For the time graph we see that some channels produce slightly larger amplitudes than others but it hard to tell just from the graphs alone. We see that the data are **centered**, such that the mean brain activity across channels is 0. In the frequency domain, we see that there is some variability but it is small across trials (grey lining). We also see that while there is minor variability across channels, they all have an alpha peak around 10 Hz. 
+
+- The summary statistics of both the time and frequency domain look pretty good! We have no outliers present (red circles), the distribution of means and variances look to be equally distributed which is great! It is hard to see in these graphs but basically the means of the channels and trials are 0- it does **not** actually range from -4 to 4 microvolts, there is a significant notation expressing this but it overlaps with the title of the plots. When looking at the variance, we have z-scores and MAD values. The latter essentially function as z-scores, but they are more robust! They work best when the data are not normally distributed which is going to make it vital for detecting outlier when detecting noise!
+
+
 | Visualizing The Continuous Data |
 |---------------------------------|
 | <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 32 16 AM" src="https://github.com/user-attachments/assets/ce6deb03-a1e5-4aa2-9fb8-4c9bf79849e6" /> |
@@ -134,6 +141,7 @@ data = rmfield(data, 'fft');
 
 # Part 3: Introducing Eye Blinks
 
+- Eye blinks are a very common EEG artifact. As the name suggests, they are the byproduct of the participant blinking during the EEG recordings. These happen mostly during eyes-open EEG recordings since we can't expect the participant to have their eyes open during the whole recording (~ 3-5 minutes). There are cases where some experiments give participants a blinking time window where that EEG activity gets fully thrown out but that is not common in rsEEG research- mostly done during Oddball paradigms. 
 
 ```
 % Set Configuration for eye blinks
@@ -155,6 +163,15 @@ cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, data_blinks);
 cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_blinks); 
 ```
 
+- Here we simulated eye blinks in the top two channels. In real EEG we would see this artifact more common in several frontal channels with attenuating amplitudes the farther away the electrode is from the frontal region. We see that the artifacts look like very brief spikes in activity.
+
+- Since these artifacts were introduced into the first two electrodes, the other channels remain clean. When looking at the activity across tiles for the time and frequency domain, we see that blinks do influence the data quality for Fp1 and Fp2. In the time domain we can see the blink activity (non-overlapping) is present throughout the whole recording and that it has a clear affect on the amplitude, with the range going from maybe -60 up to 300. In the frequency domain, we see that the amplitude has also increased- the max y-value for Fp1 and Fp2 is now 25 while for the other electrodes it caps at 8 or 10. Additionally we see much more variability (grey lines) in the lower frequencies (1-15 Hz) for these channels. Since the alpha peak was fixed to cap around 6 Hz, we see that now the increase in activity from the lower frequencies masks the peak of alpha. This does not mean that it disappeared, it is still there at the same magnitude (I think) but it is hard to see because of the change in the scaling. 
+
+- In the summary tables we see some interesting results. Starting with the time summary statistics (left table), we see that the channel amplitude means are no longer zero for the first 2 channels (Fp1, Fp2) and that many of the trials now have a mean amplitude of ~ 0.55 instead of 0. What is going on here? Well the information from the blinks is essentially pulling the mean from 0 to a more positive value, which is being capture here. In the channel plots we see that it only affects Fp1 and Fp2, which is to be expected since that is where the noise was introduced. In the trials we see that many trials were affected and that is because we added a lot of blinks into the data, so every trial with a blink had their mean shifted from 0 up to ~ 055. In terms of variability, since the blinks are happening in Fp1 and Fp2- it had the strongest effect on the variability of those channels. Thus we can see that z-scores and MAD detected them as outliers. The variances of the trials did not remain affected by this. In the frequency domain we see that blink artifacts had a much stronger effect on the activity from the channels. This mainly comes from the values in MAD, where here these values are 45 when in the time domain they were around 14. 
+
+- **Summary**: We see that eye blinks are detrimental to the channels that they affect. They seem not not have much of an affect to overall trials activity, probably because it affects 2 out of 32 channels and they are sporadic instead of a consistent noise. They do heavily influence the power spectra, especially for the lower frequencies so this needs to be addressed to get accurate results for frontal electrodes. 
+
+
 | Visualizing The Continuous Data |
 |---------------------------------|
 | <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 33 05 AM" src="https://github.com/user-attachments/assets/8438e76b-178e-44c0-a8c9-266aeb098fd0" /> |
@@ -170,6 +187,8 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_blinks);
 
 
 # Part 4: Introducing Eye Horizontal Movements
+
+- Horizontal eye movements are not as common but they can be if the participant is not wanted in advanced to not do them. This is an artifact that is caused by participants moving their eyes- this can occur while their eyes are open or closed. They essentially look like an increase or decrease (depending on which way they look) in activity that **plateaus**, with this plateau representing the duration that they keep their eyes looking in that direction. 
 
 ```
 % Configure saccade parameters
@@ -191,6 +210,15 @@ cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, data_saccades);
 cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_saccades); 
 ```
 
+- For this simulation we had the first two electrodes be influenced by horizontal artifacts, however in real EEG data it can affect several channels similar to the eye blinks. This noise is characterized by an increase in activity that remains for a second or two- indicated by the plateau. 
+
+- Again since these artifacts were implemented into the first two channels (Fp1, Fp2), we see that those were the only channels that produced abnormal activity in both the time and frequency domain. For the time domain, we see that amplitudes have now increase to around 600 while activity from other electrodes tend to cap at 100. This is also represented in the frequency domain, where the amplitude is much larger! This is because unlike blinks, the increase in activity is sustained, which when calculating an average drastically pulls the mean away from 0! Thus the magnitude in the frequency domain is 100 when in the other channels it caps at 8 or 10- so very problematic!
+
+- Our summary statistics are nicely able to capture the noise in the data. We see that for both time and frequency domains that the Fp1 and Fp2 channels were flagged to be noisy. We also see that their impact was drastic enough to cause trials to produce much larger variances compared to the norm. The means (which have not been programed to highlight outliers), also show that Fp1 and Fp2 have an average activity of 35 in the recording while very other channel is around 0. 
+
+- **Summary**: Horizontal eye movements are much more detrimental to the EEG data than regular eye blinks. They both affect activity in the time and frequency domain. They are almost more likely to cause noise in trials overall than in eye blinks. 
+
+
 | Visualizing The Continuous Data |
 |---------------------------------|
 | <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 33 44 AM" src="https://github.com/user-attachments/assets/485f2589-c49e-4d2b-a4a3-b51433f6265a" /> |
@@ -207,6 +235,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_saccades);
 
 # Part 5: Introducing Noisy Channels
 
+- In the continuous data we can see that there are 3 channels that are problematic (F8, P8, CP1). They all represent different kinds of channel related artifacts. The first is called an electrode pop, this occurs when an electrode is no longer making good contact with the scalp and is unable to read in accurate data. A flatlined electrode is likely due to damage and it would have to be replaced- so it is a hardware related issue. The third artifact is also a by product of poor contact with the scalp but it could also represent line noise too. 
 
 ```
 % Configure noise parameters
@@ -231,6 +260,14 @@ cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, data_channoise);
 cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_channoise); 
 ```
 
+- Looking at the continuous data we can clearly see two of the EEG noisy channels (F8, and CP1). If not careful we could miss the flat lined channel (F8) but it is clearly there- it just does not pop out as much as the other two noisy channels. Here we can clearly see the characteristics of the three. The electrode pop produces amplitudes that well exceed where it should be- causing it to cross over into other electrode positions. The flatline is pretty self-explanatory. The third channel we see higher amplitudes for higher frequencies. 
+
+- Unsurprisingly since we are messing with an entire channel we would see this effect in both the time and frequency domain. In the time domain, we can see how large the amplitudes of the trials get for F8 and CP1. Additionally for P8 we can see how small the range in the y-axis is, but it would be hard to notice if not carefully examining the y-axes across the whole figure. In the frequency domain- we can see F8 and CP1 are definitely different from the rest. For P8 we see again what sets it apart is the range of the y-axis. 
+
+- For the summary statistics we can see that both the time and frequency domains are saying the same thing. Essentially we know that the issues are the channels (so far in all of our artifacts the channels are the direct cause of noisy EEG data), and we can see that relying on **MAD** helped us flagged exactly the channels that are problematic! Notice how well it was able to capture them compared to z-scores, which only captured one of them. The reason why is that the large amplitude generated by F8 is taking all the credit for how 'messy' or 'noisy' the EEG data is- thus the electrodes F8 and P8 are not being captured. With MAD, it is able to ignore the influence of F8 to also identify other channels that differ too much from the mean or in this case the **mean of the variance**. 
+
+- **Summary**: Noisy channels will unsurprisingly cause major issues with the time and frequency domain data. However the damage is fully isolated to those channels- thus if they are not being used for analysis or being used as an aggregate then it really does not matter. 
+
 | Visualizing The Continuous Data |
 |---------------------------------|
 | <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 34 26 AM" src="https://github.com/user-attachments/assets/5f7ce4c7-8cdc-496d-8bcf-8637468bc6e3" /> |
@@ -248,6 +285,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_channoise);
 
 # Part 6: Introducing Partially Noisy Channels
 
+- This is a less severe version of the noisy channel information mentioned in part 5. Really we can consider this more as trial related artifacts- however these artifacts are predominantly related to factors that are influencing specific channels, just at sparse time points (trials). 
 
 ```
 % Configure partial channel noise parameters
@@ -274,6 +312,10 @@ cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, data_partchannoise);
 cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_partchannoise);
 ```
 
+- In the continuous data we can see two types of channel related artifacts occurring within the same segment but at different times (not overlapping). These are the same types of channel artifacts discussed in **part 5**. 
+
+- 
+
 | Visualizing The Continuous Data |
 |---------------------------------|
 | <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 35 03 AM" src="https://github.com/user-attachments/assets/bc207810-9a44-439d-90d7-ce3c04ef8170" /> |
@@ -281,7 +323,7 @@ cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, data_partchannoise);
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 33 39 PM" src="https://github.com/user-attachments/assets/39690ab7-2cd0-4faf-9106-aa5930e271c6" /> |
+| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 39 47 PM" src="https://github.com/user-attachments/assets/ba970914-9439-40b5-9099-5c8b042e9aaa" /> |
 
 | Summary Statistics |
 |--------------------|
