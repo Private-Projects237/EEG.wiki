@@ -45,10 +45,9 @@ cfg.chanvar = 0.08;       % Variability across channels
 cfg.trialvar = 0.08;      % Variability across trials
 
 % Add channel labels
-cfg.label = {'Fp1', 'Fp2', 'F3', 'F4', 'C3', 'C4', 'P3', 'P4', ...
-            'O1', 'O2', 'F7', 'F8', 'T7', 'T8', 'P7', 'P8', ...
-            'Fz', 'Cz', 'Pz', 'Oz', 'FC1', 'FC2', 'CP1', 'CP2', ...
-            'FC5', 'FC6', 'CP5', 'CP6', 'F9', 'F10', 'P9', 'P10'}';
+cfg.label = {'Fp1','Fp2','F7','F3','Fz','F4','F8','F9','F10','FC5','FC1',...
+             'FC2','FC6','T7','C3','Cz','C4','T8','CP5','CP1','CP2','CP6',...
+             'P7','P3','Pz','P4','P8','P9','P10','O1','Oz','O2'}';
 
 % Simulate the EEG data
 data = ft_rseegsimulation(cfg);
@@ -80,7 +79,7 @@ data = ft_plotchannelavg(cfg, data);
 
 | Single Trial Amplitude Across Time for Each Channel |
 |-----------------------------------------------------|
-| <img width="920" height="550" alt="Screenshot 2025-10-27 at 7 04 09 PM" src="https://github.com/user-attachments/assets/59a0e100-11df-459d-be8f-4ab40fec886c" /> |
+| <img width="920" height="609" alt="Screenshot 2025-10-28 at 2 39 10 PM" src="https://github.com/user-attachments/assets/506af8c0-0e4e-4038-ae46-ec9665315d17" /> |
 
 # Part 3: Visualizing Single Trial Power Spectra for Each Channel
 
@@ -112,7 +111,7 @@ data = ft_plotchannelfft(cfg, data);
 
 | Single Trial Amplitude Across Frequencies for Each Channel |
 |------------------------------------------------------------|
-| <img width="920" height="550" alt="Screenshot 2025-10-27 at 7 04 42 PM" src="https://github.com/user-attachments/assets/27231346-7c28-4d72-953b-d6c983651d6b" /> |
+| <img width="920" height="609" alt="Screenshot 2025-10-28 at 2 39 56 PM" src="https://github.com/user-attachments/assets/c8e126e1-fdd9-45a9-939c-cfa61eae47d2" /> |
 
 # Part 4: Visualizing Topography Maps
 
