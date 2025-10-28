@@ -111,10 +111,9 @@ cfg.chanvar = 0.08;       % Variability across channels
 cfg.trialvar = 0.08;      % Variability across trials
 
 % Add channel labels
-cfg.label = {'Fp1', 'Fp2', 'F3', 'F4', 'C3', 'C4', 'P3', 'P4', ...
-            'O1', 'O2', 'F7', 'F8', 'T7', 'T8', 'P7', 'P8', ...
-            'Fz', 'Cz', 'Pz', 'Oz', 'FC1', 'FC2', 'CP1', 'CP2', ...
-            'FC5', 'FC6', 'CP5', 'CP6', 'F9', 'F10', 'P9', 'P10'}';
+cfg.label = {'Fp1','Fp2','F7','F3','Fz','F4','F8','F9','F10','FC5','FC1',...
+             'FC2','FC6','T7','C3','Cz','C4','T8','CP5','CP1','CP2','CP6',...
+             'P7','P3','Pz','P4','P8','P9','P10','O1','Oz','O2'}';
 
 % Simulate the EEG data
 data = ft_rseegsimulation(cfg);
@@ -156,7 +155,6 @@ ft_plottopo(cfg_topo, topo_dat);
 | Summary Statistics |
 |--------------------|
 | <img width="1017" height="388" alt="Screenshot 2025-10-24 at 1 29 14 PM" src="https://github.com/user-attachments/assets/d266fce3-4c69-4a53-9744-87467a2cbf09" /> |
-
 
 
 # Part 3: Introducing Eye Blinks
@@ -215,7 +213,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 03 39 AM" src="https://github.com/user-attachments/assets/e5ae6a73-b82a-4d16-8a2c-fb88494d07e3" /> |
+| <img width="1023" height="387" alt="Screenshot 2025-10-28 at 3 59 09 PM" src="https://github.com/user-attachments/assets/357033f0-285d-4ad3-bc9f-d422df569cfd" /> |
 
 
 # Part 4: Introducing Eye Horizontal Movements
@@ -270,7 +268,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 05 21 AM" src="https://github.com/user-attachments/assets/4d9e8154-dd08-4474-b778-e689d2853f14" /> |
+| <img width="1018" height="387" alt="Screenshot 2025-10-28 at 4 00 22 PM" src="https://github.com/user-attachments/assets/4e53c3dd-1c60-4747-a7ee-82651ea07fc2" /> |
 
 
 # Part 5: Introducing Noisy Channels
@@ -328,8 +326,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 06 30 AM" src="https://github.com/user-attachments/assets/0ecb3366-0fa2-49c9-9d69-eb1d3f6281b1" /> |
-
+| <img width="1018" height="387" alt="Screenshot 2025-10-28 at 4 01 21 PM" src="https://github.com/user-attachments/assets/34aeda89-fb6c-4fa7-9dc8-c5d2855ab179" /> |
 
 
 # Part 6: Introducing Partially Noisy Channels
@@ -385,7 +382,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 07 29 AM" src="https://github.com/user-attachments/assets/9a170f4d-c246-4b11-baa9-a241dd86f665" /> |
+| <img width="1018" height="381" alt="Screenshot 2025-10-28 at 4 02 31 PM" src="https://github.com/user-attachments/assets/8f676f73-70fe-4807-9539-563a1e150690" /> |
 
 
 # Part 7: Introducing Muscle Artifacts
@@ -429,7 +426,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 08 42 AM" src="https://github.com/user-attachments/assets/7798ab70-1d0d-4afb-98ea-21c0c7727c37" /> |
+| <img width="1018" height="381" alt="Screenshot 2025-10-28 at 4 04 38 PM" src="https://github.com/user-attachments/assets/7a189cfb-b959-4a2a-8c08-683aa96cd8aa" /> |
 
 
 # Part 8: Introducing Line Noise
@@ -521,7 +518,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 11 10 AM" src="https://github.com/user-attachments/assets/d70b9cd9-b4c7-4382-bb2f-652aacb03ab1" /> |
+| <img width="1018" height="381" alt="Screenshot 2025-10-28 at 4 06 41 PM" src="https://github.com/user-attachments/assets/6dc69561-0a5d-4986-8dfc-517f2c3a22d0" /> |
 
 
 # Part 10: Adding Slow Drifts
@@ -563,11 +560,10 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 13 24 AM" src="https://github.com/user-attachments/assets/cfc01ef3-4966-4c10-b7ef-e7575c89a130" /> |
+| <img width="1018" height="381" alt="Screenshot 2025-10-28 at 4 07 36 PM" src="https://github.com/user-attachments/assets/d6e0328f-5671-4176-81e8-91d4fd3e8798" /> |
 
 
 # Part 11: Adding Heart Beats
-
 
 ```
 % Create a configuration for heart beat artifacts
@@ -606,4 +602,5 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Summary Statistics |
 |--------------------|
-| <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 23 26 AM" src="https://github.com/user-attachments/assets/09ce4e28-59ad-4ffd-a68c-ac8a07a4e150" /> |
+| <img width="1018" height="381" alt="Screenshot 2025-10-28 at 4 08 27 PM" src="https://github.com/user-attachments/assets/748ac418-2072-4032-bc19-05ed01bd776d" /> |
+
