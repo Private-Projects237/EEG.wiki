@@ -142,12 +142,12 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 32 16 AM" src="https://github.com/user-attachments/assets/ce6deb03-a1e5-4aa2-9fb8-4c9bf79849e6" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 43 17 PM" src="https://github.com/user-attachments/assets/fa4766ad-78c0-4237-a14f-f15adf3eea97" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 30 21 PM" src="https://github.com/user-attachments/assets/2c8670d9-0862-4a51-bb8b-8d72fe08414e" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 2 57 39 PM" src="https://github.com/user-attachments/assets/109f3419-db65-46e9-b4d2-26fd5cc9712d" /> |
 
 | Topography Map |
 |----------------| 
@@ -201,16 +201,17 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 33 05 AM" src="https://github.com/user-attachments/assets/8438e76b-178e-44c0-a8c9-266aeb098fd0" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 44 26 PM" src="https://github.com/user-attachments/assets/7c6fe429-5e63-4ebe-9786-90b3d011359f" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 31 02 PM" src="https://github.com/user-attachments/assets/2bbd9da9-0b76-4fce-a302-abfa7f8e1325" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 04 12 PM" src="https://github.com/user-attachments/assets/346df76d-9a68-416f-847a-48cde34bcea6" /> |
+
 
 | Topography Map |
 |----------------| 
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 10 03 34 AM" src="https://github.com/user-attachments/assets/8b6c9a3c-18f6-4455-91e8-d3e34b4a532f" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 31 22 PM" src="https://github.com/user-attachments/assets/7e504086-3a76-46b2-bfe1-5f5468642cf6" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -256,16 +257,16 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 33 44 AM" src="https://github.com/user-attachments/assets/485f2589-c49e-4d2b-a4a3-b51433f6265a" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 45 57 PM" src="https://github.com/user-attachments/assets/3e6518a3-b87a-4ada-b2fe-5f3e40679a53" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 31 43 PM" src="https://github.com/user-attachments/assets/36a7feb3-6a4a-4eec-a523-5b779b1de317" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 05 02 PM" src="https://github.com/user-attachments/assets/e6361ea7-6ade-40b2-8cf6-5a1e19a95f00" /> |
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 10 52 17 AM" src="https://github.com/user-attachments/assets/07c09312-447e-4427-ae28-80a8d2ad18a5" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 32 15 PM" src="https://github.com/user-attachments/assets/13ddf0e5-4116-4560-8298-87db8a1d0ba7" /> |
 
 | Summary Statistics |
 |--------------------|
@@ -313,16 +314,16 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 34 26 AM" src="https://github.com/user-attachments/assets/5f7ce4c7-8cdc-496d-8bcf-8637468bc6e3" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 46 49 PM" src="https://github.com/user-attachments/assets/e675015f-6329-46d9-9167-03eadf46b581" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 32 40 PM" src="https://github.com/user-attachments/assets/168dde19-21b7-4a18-8cd4-6ea4540e2849" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 05 45 PM" src="https://github.com/user-attachments/assets/014162c4-3975-4c81-8eb6-05fb257a1455" /> |
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 10 54 51 AM" src="https://github.com/user-attachments/assets/8ae15d9e-81d6-45f5-9c44-fdbc80003c3f" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 33 12 PM" src="https://github.com/user-attachments/assets/547e7b68-3f00-4fbe-a223-6bc95e0a8913" /> |
 
 
 | Summary Statistics |
@@ -371,21 +372,20 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 35 03 AM" src="https://github.com/user-attachments/assets/bc207810-9a44-439d-90d7-ce3c04ef8170" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 48 28 PM" src="https://github.com/user-attachments/assets/45bf3b3c-6403-466a-b5c4-b09c6ceb67f5" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 39 47 PM" src="https://github.com/user-attachments/assets/ba970914-9439-40b5-9099-5c8b042e9aaa" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 06 53 PM" src="https://github.com/user-attachments/assets/fb11840e-4d31-4292-a19e-200d17b1bf64" /> |
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 10 56 41 AM" src="https://github.com/user-attachments/assets/bec927d6-3d31-49ee-955e-9409997b9c10" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 39 38 PM" src="https://github.com/user-attachments/assets/23add3f4-144a-4b83-b20c-bf0e211b5f78" /> |
 
 | Summary Statistics |
 |--------------------|
 | <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 07 29 AM" src="https://github.com/user-attachments/assets/9a170f4d-c246-4b11-baa9-a241dd86f665" /> |
-
 
 
 # Part 7: Introducing Muscle Artifacts
@@ -416,21 +416,20 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 36 01 AM" src="https://github.com/user-attachments/assets/4f472668-54e0-432c-b72d-61887b539d79" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 49 43 PM" src="https://github.com/user-attachments/assets/d81d1088-7f39-400d-ab1f-0d1d239eab88" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 34 52 PM" src="https://github.com/user-attachments/assets/c93dc672-a215-41b0-a11a-3edf86d9d21a" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 08 29 PM" src="https://github.com/user-attachments/assets/65da6f86-836c-4b40-873a-6b64c5d43093" /> |
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 10 57 53 AM" src="https://github.com/user-attachments/assets/62df021c-a53c-4675-bcc6-478643d926e1" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 41 05 PM" src="https://github.com/user-attachments/assets/6147fc3b-76d5-4482-a2f6-5beeed133628" /> |
 
 | Summary Statistics |
 |--------------------|
 | <img width="1015" height="385" alt="Screenshot 2025-10-24 at 3 08 42 AM" src="https://github.com/user-attachments/assets/7798ab70-1d0d-4afb-98ea-21c0c7727c37" /> |
-
 
 
 # Part 8: Introducing Line Noise
@@ -459,17 +458,17 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 36 32 AM" src="https://github.com/user-attachments/assets/8298785a-82cd-4e85-aba6-89a79622cafa" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 51 16 PM" src="https://github.com/user-attachments/assets/d3c4c46c-008c-44cd-be62-e82bed27899c" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 35 41 PM" src="https://github.com/user-attachments/assets/434835a2-9be5-4867-8f15-d1b1bba16a4e" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 09 15 PM" src="https://github.com/user-attachments/assets/2e3066e3-ec33-4d11-ae67-ef6fda8d46a8" /> |
 
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 10 57 53 AM" src="https://github.com/user-attachments/assets/62df021c-a53c-4675-bcc6-478643d926e1" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 42 15 PM" src="https://github.com/user-attachments/assets/ced61bbd-c563-4f27-a420-f75b592e8727" /> |
 
 
 | Summary Statistics |
@@ -507,17 +506,17 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 37 03 AM" src="https://github.com/user-attachments/assets/40e7d2ea-8e25-4739-8433-f6c4cc7a1537" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 54 36 PM" src="https://github.com/user-attachments/assets/cb6412c7-fcda-4b3a-9f99-a3e5e035b4a2" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 36 31 PM" src="https://github.com/user-attachments/assets/3495ba70-feb3-4c30-a692-e5a21c1742e2" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 09 59 PM" src="https://github.com/user-attachments/assets/6993cffd-fc0c-4a1f-a028-266a881cf216" /> |
 
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 11 02 26 AM" src="https://github.com/user-attachments/assets/215ca0cd-d4c7-4837-97c9-20d6755eb5dc" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 43 51 PM" src="https://github.com/user-attachments/assets/092df018-169d-4022-88cf-c4e814d00c2c" /> |
 
 
 | Summary Statistics |
@@ -551,16 +550,15 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="769" height="572" alt="Screenshot 2025-10-24 at 2 37 31 AM" src="https://github.com/user-attachments/assets/b98c7335-5687-42b8-b331-ec141b92d8ea" /> |
-
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 55 13 PM" src="https://github.com/user-attachments/assets/a105828c-aca0-4866-bda0-afadfc7d6c31" /> |
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 37 11 PM" src="https://github.com/user-attachments/assets/f3dbd494-35c4-40c4-84da-b0f1fe34c1a2" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 10 53 PM" src="https://github.com/user-attachments/assets/492796a7-d010-4083-9495-d89bff785af9" /> |
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 11 04 26 AM" src="https://github.com/user-attachments/assets/df562f95-0b57-4e5f-8bc6-987ccda837db" /> |
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 44 50 PM" src="https://github.com/user-attachments/assets/4d76fedf-bfc8-454f-9ae9-65d8355e4862" /> |
 
 
 | Summary Statistics |
@@ -595,17 +593,16 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing The Continuous Data |
 |---------------------------------|
-| <img width="770" height="572" alt="Screenshot 2025-10-24 at 2 40 01 AM" src="https://github.com/user-attachments/assets/f5877026-f614-425b-a0ae-b602f84ac359" /> |
+| <img width="786" height="573" alt="Screenshot 2025-10-28 at 2 56 05 PM" src="https://github.com/user-attachments/assets/97b2442f-0319-4661-8ec5-ce30bb8cf450" /> |
 
 
 | Time and Frequency Properties |
 |-------------------------------|
-| <img width="1004" height="612" alt="Screenshot 2025-10-24 at 1 38 04 PM" src="https://github.com/user-attachments/assets/3b0c49db-9942-4fdf-a0cc-efb3410b2d81" /> |
+| <img width="1007" height="616" alt="Screenshot 2025-10-28 at 3 11 41 PM" src="https://github.com/user-attachments/assets/efd23bcc-6060-4a19-a019-6e7a58aa4a4f" /> |
 
 | Topography Map |
 |----------------|
-| <img width="1329" height="563" alt="Screenshot 2025-10-28 at 11 06 10 AM" src="https://github.com/user-attachments/assets/daa4a2fb-758e-44a3-91f8-3886507f96e9" /> |
-
+| <img width="1324" height="586" alt="Screenshot 2025-10-28 at 3 45 42 PM" src="https://github.com/user-attachments/assets/74f147d0-a32f-49c4-a0ec-76989c9be2f6" /> |
 
 | Summary Statistics |
 |--------------------|
