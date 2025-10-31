@@ -3,6 +3,8 @@ In this guide we will be removing artifacts that we simulated in [Generating and
 
 A main takeaway from this guide is not just how to go about cleaning the EEG data, but that cleaning the data is a double edge sword. While it does reduce the effects noise that typically increase the strength of the signal (this biases our results), cleaning the EEG data can either still leave some noise in the signal (attenuated) or remove signal with the noise- thus weakening the effect. Thus, in reality the best possible approach is to mitigate noise entirely during the recording session rather than trying to clean the data in post. 
 
+Additionally, we create a new custom function called `ft_chansegmentrepair()` which is designed to interpolate channels within artifact segments. 
+
 # Prologue: Introduction into the `ft_cleaningmetrics()` function
 - This function only works by creating a configuration structure that contains:
     - `cfg.data_gt`: A data structure with the original simulated EEG data
@@ -197,5 +199,490 @@ S = ft_cleaningmetrics(cfg);
 # Part 3: Interpolating Channels
 
 
+```
+% Have noisy channels ready
+noisy_chann = data_channoise;
 
+% Define neighbors using the standard 10-05 template
+cfg = [];
+cfg.method    = 'distance';        % or 'triangulation'
+cfg.layout    = 'EEG1005.lay';     % Your layout file
+cfg.feedback  = 'yes';             % Optional: shows neighbor plot
+neighbours    = ft_prepare_neighbours(cfg);
+
+% Interpolate bad channels
+cfg = [];
+cfg.badchannel     = {'FC2', 'Cz', 'P7'};  % Channels to interpolate
+cfg.method         = 'average';           % or 'spline', 'nearest'
+cfg.neighbours     = neighbours;
+cfg.layout         = 'EEG1005.lay';       % Helps with plotting (optional)
+
+% Perform interpolation
+denoised_chann = ft_channelrepair(cfg, noisy_chann);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_chann); 
+denoised_chann = ft_plotchannelavg(cfg_time, denoised_chann);
+denoised_chann = ft_plotchannelfft(cfg_fft, denoised_chann);
+```
+
+| Visualizing the Continuous Data        | Interpolated Channels Time and Frequency Domain Information |
+|----------------------------------------|-------------------------------------------------------------|
+| <img width="642" height="504" alt="Screenshot 2025-10-29 at 6 34 43 PM" src="https://github.com/user-attachments/assets/ebecc8ab-b489-4429-b3e3-1103a4135f55" /> | <img width="1005" height="608" alt="Screenshot 2025-10-29 at 6 35 20 PM" src="https://github.com/user-attachments/assets/db9b365d-c5b6-40c7-b5d2-d4b422f5aa15" /> |
+
+| Interpolated Channels Topography Map |
+|--------------------------------------|
+| <img width="1330" height="555" alt="Screenshot 2025-10-29 at 6 36 38 PM" src="https://github.com/user-attachments/assets/aa8ca6c0-9905-4d84-a796-081d4d50d133" /> |
+
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_chann;
+cfg.data_clean    = denoised_chann;
+cfg.affect_chan   = {'FC2', 'Cz', 'P7'};      % soft-coded!
+cfg.unaffect_chan = {};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="384" height="266" alt="Screenshot 2025-10-29 at 6 33 09 PM" src="https://github.com/user-attachments/assets/42eb74c5-b199-4a2d-9b65-554e4469548b" /> |
+
+
+# Part 4: Interpolating Channels at Specific Segments
+
+### Visually Investigating The Data
+```
+% Have partly noisy channels ready
+noisy_partchann = data_partchannoise;
+
+% Add electrode positions into the data (10-05 template)
+elec_file = which('standard_1005.elc');
+noisy_partchann.elec = ft_read_sens(elec_file);
+
+% Define neighbors using the standard 10-05 template
+cfg = [];
+cfg.method    = 'distance';        % or 'triangulation'
+cfg.layout    = 'EEG1005.lay';     % Your layout file
+neighbours    = ft_prepare_neighbours(cfg);
+
+% View the rsEEG data with `ft_databrowser()`
+cfg = [];
+cfg.channel       = 'all';
+cfg_view.layout = 'EEG1005.lay';
+cfg.viewmode      = 'vertical';
+cfg.continuous    = 'yes';  % Allow us to see past 2 seconds
+cfg.blocksize     = 5; % time window to browse
+cfg.artifactalpha = 0.8;  % this make the colors less transparent and thus more vibrant
+cfg.artfctdef.blinks.artifact     = [];
+cfg.artfctdef.badchannel.artifact = [];
+cfg.artfctdef.muscle.artifact     = [];
+artif = ft_databrowser(cfg, noisy_partchann);
+```
+
+| Visually Mark Where the Bad Channels Are |
+|------------------------------------------|
+| <img width="591" height="488" alt="Screenshot 2025-10-31 at 11 34 49 AM" src="https://github.com/user-attachments/assets/466c34ea-2b06-4604-bd2f-3bd7dbfb0cd9" /> |
+
+### Hard Code Bad Segments for Reproducibility and Clean Using `ft_chansegmentrepair()`
+```
+% Hard code the segments for easy replication
+artif.artfctdef.badchannel.artifact = [...
+        1882        4096; ...
+        8966       10020; ...
+       14891       18130; ...
+       28979       31017; ...
+       32973       35065; ...
+       42427       44012; ...
+       53821       56568; ...
+       60906       62972; ...
+       66897       68140; ...
+       70973       72013; ...
+       77409       78153; ...
+       88893       90163; ...
+       91875       92996; ...
+       94992       96032; ...
+       98995      100000];
+
+% Add an offset to the bad segments
+bad_segments = artif.artfctdef.badchannel.artifact;
+
+% Set up configuration to run `ft_chansegmentrepair()`
+cfg = [];
+cfg.artpadding    = 0.1;
+cfg.proportion    = 0.4;
+cfg.thresh        = 3;
+cfg.mad_thresh    = 3;
+cfg.method        = 'weighted';
+cfg.neighbours    = neighbours;
+
+% Run the function
+denoised_partchann = ft_chansegmentrepair(cfg, bad_segments, noisy_partchann);
+
+% Set configuration to demean channels 
+cfg = [];
+cfg.demean = 'yes'; % Remove DC offset
+denoised_partchann = ft_preprocessing(cfg, denoised_partchann);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_partchann); 
+denoised_partchann = ft_plotchannelavg(cfg_time, denoised_partchann);
+denoised_partchann = ft_plotchannelfft(cfg_fft, denoised_partchann);
+cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, denoised_partchann); 
+cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, denoised_partchann);
+
+% Create the topography comprehensive plot
+[topo_dat, denoised_partchann] = ft_plottopoprep(denoised_partchann);
+ft_plottopo(cfg_topo, topo_dat);
+```
+
+| Visualizing the Continuous Data        | Interpolated Channels Time and Frequency Domain Information |
+|----------------------------------------|-------------------------------------------------------------|
+| <img width="784" height="554" alt="Screenshot 2025-10-31 at 5 06 30 PM" src="https://github.com/user-attachments/assets/5acec235-0c5e-47e6-8e9d-3ac1b49a13f5" /> | <img width="1011" height="614" alt="Screenshot 2025-10-31 at 5 07 10 PM" src="https://github.com/user-attachments/assets/bf58deba-b714-406a-a96e-03db4b478160" /> |
+
+| Interpolated Channels Topography Map |
+|--------------------------------------|
+| <img width="1323" height="569" alt="Screenshot 2025-10-31 at 5 05 48 PM" src="https://github.com/user-attachments/assets/4bd75ae4-89df-4f34-9db9-2dc3ff5bd42d" /> |
+
+
+### Denoise the data using `ft_chansegmentrepair()`
+```
+% Set up configuration to run `ft_chansegmentrepair()`
+cfg = [];
+cfg.artpadding    = 0.1;
+cfg.proportion    = 0.4;
+cfg.thresh        = 3;
+cfg.mad_thresh    = 3;
+cfg.method        = 'weighted';
+cfg.neighbours    = neighbours;
+
+% Run the function
+denoised_partchann = ft_chansegmentrepair(cfg, bad_segments, noisy_partchann);
+
+% Set configuration to demean channels 
+cfg = [];
+cfg.demean = 'yes'; % Remove DC offset
+denoised_partchann = ft_preprocessing(cfg, denoised_partchann);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_partchann); 
+denoised_partchann = ft_plotchannelavg(cfg_time, denoised_partchann);
+denoised_partchann = ft_plotchannelfft(cfg_fft, denoised_partchann);
+cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, denoised_partchann); 
+cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, denoised_partchann);
+
+% Create the topography comprehensive plot
+[topo_dat, denoised_partchann] = ft_plottopoprep(denoised_partchann);
+ft_plottopo(cfg_topo, topo_dat);
+```
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_partchann;
+cfg.data_clean    = denoised_partchann;
+cfg.affect_chan   = {'F9', 'CP6', 'Cz'};      % soft-coded!
+cfg.unaffect_chan = {};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="384" height="272" alt="Screenshot 2025-10-31 at 2 56 52 PM" src="https://github.com/user-attachments/assets/a63f1f0e-5b20-4cb6-9b82-e4731205ccf6" /> |
+
+
+# Part 5: Removing Muscle Artifacts
+
+
+```
+% Have data muscles ready
+noisy_muscles = data_muscle;
+
+% Concatinating and Obtaining EEG Rank
+dat = cat(2, noisy_muscles.trial{:});
+dat(isnan(dat)) = 0;
+n_ic = rank(dat);
+
+% Groppe et al. reliability estimate
+size(dat,2)/(91^2)
+
+% Running ICA
+cfg = [];
+cfg.method       = 'runica';
+cfg.numcomponent = n_ic;
+comp = ft_componentanalysis(cfg, noisy_muscles);
+
+% Visualize the ICs produced by ICA
+cfg = [];
+cfg.layout        = 'EEG1005.lay';
+cfg.viewmode      = 'component';
+cfg.zlim          = 'maxmin';
+cfg.compscale     = 'local'; % scale each component separately
+cfg.continuous    = 'yes'  % Allow us to see past 2 seconds
+cfg.blocksize     = 10; % seconds
+cfg.contournum    = 6;
+cfg.artifactalpha = 0.8;
+ft_databrowser(cfg, comp);
+
+% Hard-code rejection of Blink Component (1)
+cfg = [];
+cfg.component = [1]; % Components to reject
+denoised_muscles = ft_rejectcomponent(cfg, comp, noisy_muscles);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_muscles); 
+denoised_muscles = ft_plotchannelavg(cfg_time, denoised_muscles);
+denoised_muscles = ft_plotchannelfft(cfg_fft, denoised_muscles);
+
+% Create the topography comprehensive plot
+[topo_dat, denoised_muscles] = ft_plottopoprep(denoised_muscles);
+ft_plottopo(cfg_topo, topo_dat);
+```
+
+
+| Visualizing the Independent Components | Muscle Denoised Time and Frequency Domain Information |
+|----------------------------------------|-------------------------------------------------------------|
+| <img width="638" height="435" alt="Screenshot 2025-10-31 at 3 07 55 PM" src="https://github.com/user-attachments/assets/c7e51edf-63cb-4bc9-b289-54057bd5c461" /> | <img width="1003" height="608" alt="Screenshot 2025-10-31 at 3 06 43 PM" src="https://github.com/user-attachments/assets/da1d88ea-8ef1-4fd8-aa6e-ce17318516b4" /> |
+
+| Muscle Denoised Topography Map |
+|--------------------------------------|
+| <img width="1326" height="562" alt="Screenshot 2025-10-31 at 3 06 07 PM" src="https://github.com/user-attachments/assets/c62d05f9-879e-4992-b3cc-6248913f496c" /> |
+
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_muscles;
+cfg.data_clean    = denoised_muscles;
+cfg.affect_chan   = {'Fp1', 'Fp2'};      % soft-coded!
+cfg.unaffect_chan = {};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="384" height="272" alt="Screenshot 2025-10-31 at 2 56 52 PM" src="https://github.com/user-attachments/assets/a63f1f0e-5b20-4cb6-9b82-e4731205ccf6" /> |
+
+
+# Part 6: Removing Line Noise
+
+- We decided to this time only add line noise into the first 20 channels- thus allowing us to have a comparison of affected vs unaffected channels. 
+
+```
+% Have data line noise ready
+noisy_linenoise = data_linenoise;
+
+% Configure notch filter for 50 Hz
+cfg = [];
+cfg.demean = 'yes'; % Remove DC offset
+cfg.detrend = 'yes'; % Remove linear trends
+cfg.bsfilter = 'yes'; % Enable band-stop (notch) filter
+cfg.bsfreq = [49 51]; % Target 50 Hz ± 1 Hz to account for slight variations
+cfg.bsfiltord = 4; % Filter order (Butterworth is default for bsfilter)
+denoise_linenoise = ft_preprocessing(cfg, noisy_linenoise);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoise_linenoise); 
+denoise_linenoise = ft_plotchannelavg(cfg_time, denoise_linenoise);
+denoise_linenoise = ft_plotchannelfft(cfg_fft, denoise_linenoise);
+```
+
+| Line Noise Removed Time and Frequency Domain Information |
+|----------------------------------------------------------|
+| <img width="1011" height="614" alt="Screenshot 2025-10-31 at 5 10 11 PM" src="https://github.com/user-attachments/assets/50049899-ba92-4f7b-94da-bab28cf18055" /> |
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_linenoise;
+cfg.data_clean    = denoise_linenoise;
+cfg.affect_chan   = [1:20];      % soft-coded!
+cfg.unaffect_chan = {};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="392" height="274" alt="Screenshot 2025-10-31 at 4 18 36 PM" src="https://github.com/user-attachments/assets/a1054f79-f878-4e98-9b56-09ef3cb7f6d1" /> |
+
+
+# Part 7: Removing Sweat Artifacts
+
+```
+% Have data sweat ready
+noisy_sweat = data_sweat;
+
+% Create a structure to do high pass filter
+cfg = [];
+cfg.hpfilter = 'yes'; % Enable high-pass filter
+cfg.hpfreq = 1; % Cutoff at 1 Hz to remove slow drifts
+cfg.hpfiltord = 4; % Butterworth filter order
+denoised_sweat = ft_preprocessing(cfg, noisy_sweat);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_sweat); 
+denoised_sweat = ft_plotchannelavg(cfg_time, denoised_sweat);
+denoised_sweat = ft_plotchannelfft(cfg_fft, denoised_sweat);
+
+% Create the topography comprehensive plot
+[topo_dat, denoised_sweat] = ft_plottopoprep(denoised_sweat);
+ft_plottopo(cfg_topo, topo_dat);
+```
+
+
+| Sweat Denoised Time and Frequency Domain Information |
+|------------------------------------------------------|
+|  <img width="1011" height="622" alt="Screenshot 2025-10-31 at 4 22 53 PM" src="https://github.com/user-attachments/assets/408d8dd1-b2f7-4873-8d22-e62967052acc" /> |
+
+
+| Sweat Denoised Topography Map |
+|--------------------------------------|
+| <img width="1329" height="560" alt="Screenshot 2025-10-31 at 4 22 17 PM" src="https://github.com/user-attachments/assets/c878d212-71da-41e2-a7ad-8a36e4d61a94" /> |
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_sweat;
+cfg.data_clean    = denoised_sweat;
+cfg.affect_chan   = {};      % soft-coded!
+cfg.unaffect_chan = {'CP1', 'T7', 'FC6'};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="391" height="267" alt="Screenshot 2025-10-31 at 4 24 09 PM" src="https://github.com/user-attachments/assets/b7052337-7269-415a-b734-f8fa4c2e674b" /> |
+
+
+# Part 8: Removing DC Offset
+
+- Changed the dataset so that the first 20 channels have a DC offset.
+
+```
+% Have data sweat ready
+noisy_drift = data_drift;
+
+% Do a linear detrend on the data
+cfg            = [];
+cfg.detrend    = 'yes';
+denoised_drift     = ft_preprocessing(cfg, noisy_drift);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_drift); 
+denoised_drift = ft_plotchannelavg(cfg_time, denoised_drift);
+denoised_drift = ft_plotchannelfft(cfg_fft, denoised_drift);
+```
+
+| Visualizing the Continuous Data | Muscle Denoised Time and Frequency Domain Information |
+|----------------------------------------|-------------------------------------------------------------|
+| <img width="784" height="565" alt="Screenshot 2025-10-31 at 4 28 24 PM" src="https://github.com/user-attachments/assets/892f58ef-9469-446c-b2fa-f10ff84680f4" />| <img width="1015" height="609" alt="Screenshot 2025-10-31 at 4 28 53 PM" src="https://github.com/user-attachments/assets/4693229a-2a47-4b48-9df5-c64a33b4e105" /> |
+
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_drift;
+cfg.data_clean    = denoised_drift;
+cfg.affect_chan   = [1:20];      % soft-coded!
+cfg.unaffect_chan = {};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="391" height="268" alt="Screenshot 2025-10-31 at 4 29 51 PM" src="https://github.com/user-attachments/assets/7616af2f-00a2-4c42-abea-455e7476739e" /> |
+
+
+# Part 9: Removing Heart Beats
+
+```
+% Have data blinks ready
+noisy_heart = data_heart;
+
+% Concatinating and Obtaining EEG Rank
+dat = cat(2, noisy_heart.trial{:});
+dat(isnan(dat)) = 0;
+n_ic = rank(dat);
+
+% Groppe et al. reliability estimate
+size(dat,2)/(91^2)
+
+% Running ICA
+cfg = [];
+cfg.method       = 'runica';
+cfg.numcomponent = n_ic;
+comp = ft_componentanalysis(cfg, noisy_heart);
+
+% Visualize the ICs produced by ICA
+cfg = [];
+cfg.layout        = 'EEG1005.lay';
+cfg.viewmode      = 'component';
+cfg.zlim          = 'maxmin';
+cfg.compscale     = 'local'; % scale each component separately
+cfg.continuous    = 'yes'  % Allow us to see past 2 seconds
+cfg.blocksize     = 10; % seconds
+cfg.contournum    = 6;
+cfg.artifactalpha = 0.8;
+ft_databrowser(cfg, comp);
+
+% Hard-code rejection of Heart Component (1)
+cfg = [];
+cfg.component = [1]; % Components to reject
+denoised_heart = ft_rejectcomponent(cfg, comp, noisy_heart);
+
+% Plot the cleaned EEG data
+figure; ft_databrowser(cfg_view, denoised_heart); 
+denoised_heart = ft_plotchannelavg(cfg_time, denoised_heart);
+denoised_heart = ft_plotchannelfft(cfg_fft, denoised_heart);
+
+% Create the topography comprehensive plot
+[topo_dat, denoised_heart] = ft_plottopoprep(denoised_heart);
+ft_plottopo(cfg_topo, topo_dat);
+
+```
+
+| Visualizing the Independent Components | Heart Beat Denoised Time and Frequency Domain Information |
+|----------------------------------------|-----------------------------------------------------------|
+| <img width="614" height="493" alt="Screenshot 2025-10-31 at 4 48 53 PM" src="https://github.com/user-attachments/assets/2b5e8d71-8b55-46cd-9001-0ef4926dd830" /> | <img width="1012" height="607" alt="Screenshot 2025-10-31 at 4 48 07 PM" src="https://github.com/user-attachments/assets/a0a866b2-472c-4974-bea0-a7ea325e48ec" /> |
+
+
+| Heart Beat Denoised Topography Map |
+|------------------------------------|
+| <img width="1329" height="570" alt="Screenshot 2025-10-31 at 4 47 33 PM" src="https://github.com/user-attachments/assets/0cbe9315-3441-4dfe-8a68-d2740c52e1dd" /> |
+
+```
+% Create a structure
+cfg = [];
+cfg.data_gt       = data;      % ground truth
+cfg.data_noisy    = noisy_heart;
+cfg.data_clean    = denoised_heart;
+cfg.affect_chan   = [1:5, 23:28];      % soft-coded!
+cfg.unaffect_chan = {};  % or leave empty
+
+% Calculate cleaning metrics
+S = ft_cleaningmetrics(cfg);
+```
+
+| Cleaning Metrics Summary Table |
+|--------------------------------|
+| <img width="386" height="267" alt="Screenshot 2025-10-31 at 4 50 13 PM" src="https://github.com/user-attachments/assets/f890e666-0c05-459f-9454-a381a2cc7e36" /> |
 
