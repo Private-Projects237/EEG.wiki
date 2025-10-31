@@ -94,7 +94,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing the Independent Components | Eye Blinks Denoised Time and Frequency Domain Information |
 |----------------------------------------|-----------------------------------------------------------|
-| <img width="619" height="509" alt="Screenshot 2025-10-29 at 3 18 08 PM" src="https://github.com/user-attachments/assets/f6645b84-cea3-4cc8-b017-fa71e3115554" /> | <img width="1009" height="616" alt="Screenshot 2025-10-29 at 3 19 07 PM" src="https://github.com/user-attachments/assets/6042b4ab-53f8-45c6-8478-a45f3f2d5546" /> |
+| <img width="619" height="400" alt="Screenshot 2025-10-29 at 3 18 08 PM" src="https://github.com/user-attachments/assets/f6645b84-cea3-4cc8-b017-fa71e3115554" /> | <img width="1009" height="500" alt="Screenshot 2025-10-29 at 3 19 07 PM" src="https://github.com/user-attachments/assets/6042b4ab-53f8-45c6-8478-a45f3f2d5546" /> |
 
 | Eye Blinks Denoised Topography Map |
 |------------------------------------|
@@ -124,6 +124,9 @@ S = ft_cleaningmetrics(cfg);
 
 
 # Part 2: Removing Eye Saccades
+
+- Now we will be removing the eye saccades movement. There should be a disclaimer that while we are using ICA in this approach- realistically it will not work. In real data it is rare for a participant to move their eyes around several times in the recording for ICA to detect it- however based on how we programmed the noise in our data, here ICA should work very well. 
+
 
 ### Running ICA and Removing Saccade Component
 ```
@@ -171,9 +174,14 @@ denoised_saccades = ft_plotchannelfft(cfg_fft, denoised_saccades);
 ft_plottopo(cfg_topo, topo_dat);
 ```
 
+- So below we can see that the first independent component represents the weird and irregular function we used to model eye saccade movement. The biggest take away here is that the component **is irregular**, which means that ICA is essentially taking the full EEG recording and just compartmentalizing it into components that are made up of highly correlated parts of the signal. What does that mean? Well the irregular function of the eye movements was in both Fp1 and Fp2 and the reason ICA caught it was because that artifact correlated highly in two channels, thus that correlation between the channels- aka the irregular movement, is what happened to be captured and isolated by ICA to make up a component- the first component actually which explains a lot of the variance of the whole signal- this makes sense considering how impactful this type of noise is (large amplitudes). 
+
+- We can also see that by removing the component- the channels were able to be stabilized quite a bit and that variability was introduced across trials- which is to be expected. Visualizing the the **topographical map** showed the same pattern as we saw when removing eye blinks, that not only was the noise removed but it also removed signal, which makes the activity in that channel much weaker than its neighbors. 
+ 
+
 | Visualizing the Independent Components | Eye Saccades Denoised Time and Frequency Domain Information |
 |----------------------------------------|-------------------------------------------------------------|
-| <img width="667" height="548" alt="Screenshot 2025-10-29 at 4 03 52 PM" src="https://github.com/user-attachments/assets/1b1053fb-125d-4092-ac13-033f2aa771e1" /> | <img width="1009" height="618" alt="Screenshot 2025-10-29 at 4 05 30 PM" src="https://github.com/user-attachments/assets/524eb899-24d1-42d6-a5e0-cac23b90068e" /> |
+| <img width="667" height="400" alt="Screenshot 2025-10-29 at 4 03 52 PM" src="https://github.com/user-attachments/assets/1b1053fb-125d-4092-ac13-033f2aa771e1" /> | <img width="1009" height="500" alt="Screenshot 2025-10-29 at 4 05 30 PM" src="https://github.com/user-attachments/assets/524eb899-24d1-42d6-a5e0-cac23b90068e" /> |
 
 | Eye Saccades Denoised Topography Map |
 |--------------------------------------|
@@ -192,30 +200,38 @@ cfg.unaffect_chan = {};  % or leave empty
 S = ft_cleaningmetrics(cfg);
 ```
 
+- Overall in the summary table below we see that the delta SNR is pretty high indicating that cleaning the data produce a much larger signal to noise ratio. 
+
+
 | Cleaning Metrics Summary Table |
 |--------------------------------|
 | <img width="500" height="350" alt="Screenshot 2025-10-29 at 4 07 44 PM" src="https://github.com/user-attachments/assets/e538b05a-b22f-4c1e-8757-6af4203374ef" /> |
 
 # Part 3: Interpolating Channels
 
+- When a channel is bad throughout the entire recording, to deal with this we need to a) delete it and b) recreate the signal using information from its neighbors. In our case we use the `ft_prepare_neighbours()` function and within it we specify a configuration structure with the 'EEG1005.lay' layout. 
+
+- However, before we can use neighbor information we also need to include the positions in space for each of the electrodes, we can do this using the `ft_read_sens()` function and save that within our dataset with a `.elec` field name. 
 
 ```
 % Have noisy channels ready
 noisy_chann = data_channoise;
 
+% Add electrode positions into the data (10-05 template)
+elec_file = which('standard_1005.elc');
+noisy_chann.elec = ft_read_sens(elec_file);
+
 % Define neighbors using the standard 10-05 template
 cfg = [];
 cfg.method    = 'distance';        % or 'triangulation'
 cfg.layout    = 'EEG1005.lay';     % Your layout file
-cfg.feedback  = 'yes';             % Optional: shows neighbor plot
 neighbours    = ft_prepare_neighbours(cfg);
 
 % Interpolate bad channels
 cfg = [];
 cfg.badchannel     = {'FC2', 'Cz', 'P7'};  % Channels to interpolate
-cfg.method         = 'average';           % or 'spline', 'nearest'
+cfg.method         = 'weighted';           % or 'average','spline', 'nearest'
 cfg.neighbours     = neighbours;
-cfg.layout         = 'EEG1005.lay';       % Helps with plotting (optional)
 
 % Perform interpolation
 denoised_chann = ft_channelrepair(cfg, noisy_chann);
@@ -224,11 +240,17 @@ denoised_chann = ft_channelrepair(cfg, noisy_chann);
 figure; ft_databrowser(cfg_view, denoised_chann); 
 denoised_chann = ft_plotchannelavg(cfg_time, denoised_chann);
 denoised_chann = ft_plotchannelfft(cfg_fft, denoised_chann);
+cfg_sum.datatype = 'time'; ft_plotsummarystats(cfg_sum, denoised_chann); 
+cfg_sum.datatype = 'freq'; ft_plotsummarystats(cfg_sum, denoised_chann);
+
+% Create the topography comprehensive plot
+[topo_dat, denoised_chann] = ft_plottopoprep(denoised_chann);
+ft_plottopo(cfg_topo, topo_dat);
 ```
 
 | Visualizing the Continuous Data        | Interpolated Channels Time and Frequency Domain Information |
 |----------------------------------------|-------------------------------------------------------------|
-| <img width="642" height="504" alt="Screenshot 2025-10-29 at 6 34 43 PM" src="https://github.com/user-attachments/assets/ebecc8ab-b489-4429-b3e3-1103a4135f55" /> | <img width="1005" height="608" alt="Screenshot 2025-10-29 at 6 35 20 PM" src="https://github.com/user-attachments/assets/db9b365d-c5b6-40c7-b5d2-d4b422f5aa15" /> |
+| <img width="642" height="400" alt="Screenshot 2025-10-29 at 6 34 43 PM" src="https://github.com/user-attachments/assets/ebecc8ab-b489-4429-b3e3-1103a4135f55" /> | <img width="1005" height="500" alt="Screenshot 2025-10-29 at 6 35 20 PM" src="https://github.com/user-attachments/assets/db9b365d-c5b6-40c7-b5d2-d4b422f5aa15" /> |
 
 | Interpolated Channels Topography Map |
 |--------------------------------------|
@@ -317,8 +339,8 @@ cfg.artpadding    = 0.1;
 cfg.proportion    = 0.4;
 cfg.thresh        = 3;
 cfg.mad_thresh    = 3;
-cfg.method        = 'weighted';
-cfg.neighbours    = neighbours;
+cfg.method        = 'weighted'; % for ft_channelrepair() within function
+cfg.neighbours    = neighbours; % for ft_channelrepair() within function
 
 % Run the function
 denoised_partchann = ft_chansegmentrepair(cfg, bad_segments, noisy_partchann);
@@ -342,7 +364,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing the Continuous Data        | Interpolated Channels Time and Frequency Domain Information |
 |----------------------------------------|-------------------------------------------------------------|
-| <img width="784" height="554" alt="Screenshot 2025-10-31 at 5 06 30 PM" src="https://github.com/user-attachments/assets/5acec235-0c5e-47e6-8e9d-3ac1b49a13f5" /> | <img width="1011" height="614" alt="Screenshot 2025-10-31 at 5 07 10 PM" src="https://github.com/user-attachments/assets/bf58deba-b714-406a-a96e-03db4b478160" /> |
+| <img width="784" height="400" alt="Screenshot 2025-10-31 at 5 06 30 PM" src="https://github.com/user-attachments/assets/5acec235-0c5e-47e6-8e9d-3ac1b49a13f5" /> | <img width="1011" height="500" alt="Screenshot 2025-10-31 at 5 07 10 PM" src="https://github.com/user-attachments/assets/bf58deba-b714-406a-a96e-03db4b478160" /> |
 
 | Interpolated Channels Topography Map |
 |--------------------------------------|
@@ -449,7 +471,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing the Independent Components | Muscle Denoised Time and Frequency Domain Information |
 |----------------------------------------|-------------------------------------------------------------|
-| <img width="638" height="435" alt="Screenshot 2025-10-31 at 3 07 55 PM" src="https://github.com/user-attachments/assets/c7e51edf-63cb-4bc9-b289-54057bd5c461" /> | <img width="1003" height="608" alt="Screenshot 2025-10-31 at 3 06 43 PM" src="https://github.com/user-attachments/assets/da1d88ea-8ef1-4fd8-aa6e-ce17318516b4" /> |
+| <img width="638" height="400" alt="Screenshot 2025-10-31 at 3 07 55 PM" src="https://github.com/user-attachments/assets/c7e51edf-63cb-4bc9-b289-54057bd5c461" /> | <img width="1003" height="500" alt="Screenshot 2025-10-31 at 3 06 43 PM" src="https://github.com/user-attachments/assets/da1d88ea-8ef1-4fd8-aa6e-ce17318516b4" /> |
 
 | Muscle Denoised Topography Map |
 |--------------------------------------|
@@ -542,10 +564,9 @@ denoised_sweat = ft_plotchannelfft(cfg_fft, denoised_sweat);
 ft_plottopo(cfg_topo, topo_dat);
 ```
 
-
-| Sweat Denoised Time and Frequency Domain Information |
-|------------------------------------------------------|
-|  <img width="1011" height="622" alt="Screenshot 2025-10-31 at 4 22 53 PM" src="https://github.com/user-attachments/assets/408d8dd1-b2f7-4873-8d22-e62967052acc" /> |
+| Visualizing the Continuous Data        | Sweat Denoised Time and Frequency Domain Information |
+|----------------------------------------|------------------------------------------------------|
+| <img width="779" height="400" alt="Screenshot 2025-10-31 at 5 16 03 PM" src="https://github.com/user-attachments/assets/288dadba-1b5d-4b81-88e9-b01cd04640ef" /> | <img width="1011" height="500" alt="Screenshot 2025-10-31 at 4 22 53 PM" src="https://github.com/user-attachments/assets/408d8dd1-b2f7-4873-8d22-e62967052acc" />  |
 
 
 | Sweat Denoised Topography Map |
@@ -591,7 +612,7 @@ denoised_drift = ft_plotchannelfft(cfg_fft, denoised_drift);
 
 | Visualizing the Continuous Data | Muscle Denoised Time and Frequency Domain Information |
 |----------------------------------------|-------------------------------------------------------------|
-| <img width="784" height="565" alt="Screenshot 2025-10-31 at 4 28 24 PM" src="https://github.com/user-attachments/assets/892f58ef-9469-446c-b2fa-f10ff84680f4" />| <img width="1015" height="609" alt="Screenshot 2025-10-31 at 4 28 53 PM" src="https://github.com/user-attachments/assets/4693229a-2a47-4b48-9df5-c64a33b4e105" /> |
+| <img width="784" height="400" alt="Screenshot 2025-10-31 at 4 28 24 PM" src="https://github.com/user-attachments/assets/892f58ef-9469-446c-b2fa-f10ff84680f4" />| <img width="1015" height="500" alt="Screenshot 2025-10-31 at 4 28 53 PM" src="https://github.com/user-attachments/assets/4693229a-2a47-4b48-9df5-c64a33b4e105" /> |
 
 
 ```
@@ -662,7 +683,7 @@ ft_plottopo(cfg_topo, topo_dat);
 
 | Visualizing the Independent Components | Heart Beat Denoised Time and Frequency Domain Information |
 |----------------------------------------|-----------------------------------------------------------|
-| <img width="614" height="493" alt="Screenshot 2025-10-31 at 4 48 53 PM" src="https://github.com/user-attachments/assets/2b5e8d71-8b55-46cd-9001-0ef4926dd830" /> | <img width="1012" height="607" alt="Screenshot 2025-10-31 at 4 48 07 PM" src="https://github.com/user-attachments/assets/a0a866b2-472c-4974-bea0-a7ea325e48ec" /> |
+| <img width="614" height="400" alt="Screenshot 2025-10-31 at 4 48 53 PM" src="https://github.com/user-attachments/assets/2b5e8d71-8b55-46cd-9001-0ef4926dd830" /> | <img width="1012" height="500" alt="Screenshot 2025-10-31 at 4 48 07 PM" src="https://github.com/user-attachments/assets/a0a866b2-472c-4974-bea0-a7ea325e48ec" /> |
 
 
 | Heart Beat Denoised Topography Map |
