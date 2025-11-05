@@ -1,0 +1,2 @@
+# Overview
+The goal of this wikipage is document the steps and recommendations from several published articles that processed resting-state EEG data. We will be prioritizing understanding the cleaning steps and the reasoning for the chosen order in the paper. There will be no mention of code in this guide- for that look under the FieldTrip section in the 
