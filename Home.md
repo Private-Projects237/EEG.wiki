@@ -18,6 +18,9 @@ Welcome to the MATLAB/EEG Concepts wiki!
 - This guide will be to familiarize ourselves with common EEG artifacts. We have generated functions that will insert them into EEG data and see how their introduction affects the EEG data in the time and frequency domain: [Generating and Visualizing Common EEG Artifacts](https://github.com/Private-Projects237/EEG/wiki/Generating-and-Visualizing-Common-EEG-Artifacts)
 - This guide will walkthrough ways of removing noise from resting-state EEG data and quantify how well the technique worked: [Removing common artifacts from simulated rsEEG data](https://github.com/Private-Projects237/EEG/wiki/Removing-common-artifacts-from-simulated-rsEEG-data)
 
+## Preprocessing EEG Data Based on the Literature
+- This guide will summarize recommendations from multiple studies on how to clean or preprocess resting-state EEG data: [Literature Review on Preprocessing Resting-State EEG Data](https://github.com/Private-Projects237/EEG/wiki/Literature-Review-on-Preprocessing-Resting%E2%80%90State-EEG-Data)
+
 ## Installing BrainVision Recorder
 - A guide to installing BrainVion Recorder: [Installing BrainVision Recorder](https://github.com/Private-Projects237/EEG/wiki/Installing-BrainVision-Recorder)
 
