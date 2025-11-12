@@ -162,7 +162,12 @@ end
 |--------------------|----------------------------|----------------------------|
 | <img width="361" height="134" alt="Screenshot 2025-11-12 at 4 15 00 PM" src="https://github.com/user-attachments/assets/685af23b-5255-4471-9613-250c7844380a" /> | <img width="384" height="514" alt="Screenshot 2025-11-12 at 4 15 35 PM" src="https://github.com/user-attachments/assets/fa63fcfa-67a6-437c-9b60-1448abd62518" /> | <img width="364" height="201" alt="Screenshot 2025-11-12 at 4 17 13 PM" src="https://github.com/user-attachments/assets/f82e4cbd-e460-4f03-b7e8-d81628344853" /> |
 
-# Part 2: Loading .mat Files and Generating Preprocessing Output Table
+# Part 2: Loading .mat Files and Generating A Preprocessing Output Table
+
+This next section of code can be segmented into three parts.
+- The first is initial for loop, where essentially every single .mat file gets loaded in and only the variable names within the `.summary` field are saved. This was done as a quality control measure, to basically get a sense for what the variable names a fully completed EEG file should have and plays a role in the next step.
+- The next for loop is again loading in every single .mat file except this time it creates an empty table (one row) that contains all of the unique variable names found from the previous for loop. By doing this, we essentially prevent an error when concatenating (combining rows) from `.summary` fields of different lengths, due to maybe an EEG file crashing mid cleaning and not saving all the required field names. After the empty table is created, then each column gets populated with information of the `.summary` field and this is repeated for every single .mat file. Thus a table is created from the `.summary` information.
+- The last step is saving this table as a .csv file which we can later import into R for further descriptive analysis. 
 
 ```
 % .mat file directory
