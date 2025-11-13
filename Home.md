@@ -18,6 +18,7 @@ Welcome to the MATLAB/EEG Concepts wiki!
 - This guide will be to familiarize ourselves with common EEG artifacts. We have generated functions that will insert them into EEG data and see how their introduction affects the EEG data in the time and frequency domain: [Generating and Visualizing Common EEG Artifacts](https://github.com/Private-Projects237/EEG/wiki/Generating-and-Visualizing-Common-EEG-Artifacts)
 - This guide will walkthrough ways of removing noise from resting-state EEG data and quantify how well the technique worked: [Removing common artifacts from simulated rsEEG data](https://github.com/Private-Projects237/EEG/wiki/Removing-common-artifacts-from-simulated-rsEEG-data)
 - This guide will discuss how to save and load the output of the different cleaning functions during the EEG preprocessing period. [Saving Preprocessing Function Outputs and Exporting them into R](https://github.com/Private-Projects237/EEG/wiki/Saving-Preprocessing-Function-Outputs-and-Exporting-them-into-R) 
+- Here we will walk through cleaning a simulated rsEEG dataset that had several types of noise introduce into it [rsEEG Cleaning Pipeline for Simulated Data and Noise](https://github.com/Private-Projects237/EEG/wiki/rsEEG-Cleaning-Pipeline-for-Simulated-Data-and-Noise)
 
 
 ## Preprocessing EEG Data Based on the Literature
